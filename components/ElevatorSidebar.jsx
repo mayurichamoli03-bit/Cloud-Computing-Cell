@@ -6,15 +6,14 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Volume2, VolumeX } from "lucide-react";
+import { navigationLinks } from "../config/siteLinks";
 import "./ElevatorSidebar.css";
 
-const floors = [
-  { floor: "01", name: "HOME", href: "/" },
-  { floor: "02", name: "TEAM", href: "/team" },
-  { floor: "03", name: "EVENTS", href: "/events" },
-  { floor: "04", name: "REGISTER", href: "/register" },
-  { floor: "05", name: "CONTACT US", href: "/contact" },
-];
+const floors = navigationLinks.map(({ floor, label, href }) => ({
+  floor,
+  name: label.toUpperCase(),
+  href,
+}));
 
 function getFloorForPath(pathname) {
   return (
