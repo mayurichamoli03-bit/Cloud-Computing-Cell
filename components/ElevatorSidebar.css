@@ -429,82 +429,9 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 1023px) {
   .elevator-sidebar {
-    left: 8px;
-    width: 124px;
-    height: min(608px, calc(100dvh - 20px));
-    min-height: 460px;
-  }
-
-  .elevator-panel {
-    padding: 11px 9px 9px;
-    border-radius: 21px;
-  }
-
-  .elevator-brand {
-    min-height: 50px;
-    gap: 5px;
-  }
-
-  .elevator-brand-logo {
-    width: 26px;
-    flex-basis: 26px;
-  }
-
-  .elevator-brand-name {
-    font-size: 7.5px;
-    letter-spacing: 0;
-  }
-
-  .elevator-brand-tagline {
-    font-size: 5.5px;
-    letter-spacing: 0;
-  }
-
-  .elevator-display {
-    min-height: 126px;
-    margin-top: 7px;
-  }
-
-  .elevator-floor-number {
-    font-size: 44px;
-  }
-
-  .elevator-divider {
-    gap: 4px;
-    margin-top: 11px;
-    font-size: 5px;
-  }
-
-  .elevator-floor-item,
-  .elevator-floor-link {
-    min-height: 44px;
-  }
-
-  .elevator-floor-link {
-    gap: 7px;
-    padding-right: 1px;
-    padding-left: 2px;
-  }
-
-  .elevator-button {
-    width: 35px;
-    height: 35px;
-    flex-basis: 35px;
-  }
-
-  .elevator-button::before {
-    inset: 3px;
-  }
-
-  .elevator-button-label {
-    font-size: 7.5px;
-    letter-spacing: 0.03em;
-  }
-
-  .elevator-footer {
-    min-height: 35px;
+    display: none;
   }
 }
 
