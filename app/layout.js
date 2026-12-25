@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ElevatorSidebar from "../components/ElevatorSidebar";
+import Footer from "../components/Footer";
 import SocialSidebar from "../components/SocialSidebar";
 
 const geistSans = Geist({
@@ -24,7 +25,10 @@ export default function RootLayout({ children }) {
       <body>
         <ElevatorSidebar />
         <SocialSidebar />
-        <div className="site-content">{children}</div>
+        <div className="site-content">
+          {children}
+          <Footer />
+        </div>
       </body>
     </html>
   );

@@ -33,11 +33,11 @@ body {
 }
 
 .site-content {
-  width: calc(100% - 194px - var(--social-sidebar-width));
+  width: calc(100% - 206px - var(--social-sidebar-width));
   min-width: 0;
   min-height: 100%;
   flex: 1;
-  margin-left: 194px;
+  margin-left: 206px;
   margin-right: var(--social-sidebar-width);
   transition:
     filter 450ms ease,
@@ -72,8 +72,8 @@ a {
   }
 
   .site-content {
-    width: calc(100% - 128px - var(--social-sidebar-width));
-    margin-left: 128px;
+    width: calc(100% - 136px - var(--social-sidebar-width));
+    margin-left: 136px;
     margin-right: var(--social-sidebar-width);
   }
 }
