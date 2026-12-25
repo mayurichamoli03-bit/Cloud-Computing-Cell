@@ -9,7 +9,7 @@
 export const secondYearMembers = [
   {
     name: "Ananya Singh",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/Ananya.jpeg",
     profileKey: "Ananya",
     domain: "Designer",
     github: "https://github.com/ananyaa7099",
@@ -20,7 +20,7 @@ export const secondYearMembers = [
   },
   {
     name: "Anubha Jain",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/ANUBHA.jpg",
     profileKey: "Anubha",
     domain: "ML Developer",
     github: "https://github.com/anubha369",
@@ -31,7 +31,7 @@ export const secondYearMembers = [
   },
   {
     name: "Ashutosh Keshari",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/Ashutosh.jpeg",
     profileKey: "Ashutosh",
     imagePosition: "50% 80%",
     imageScale: 1.5,
@@ -45,7 +45,7 @@ export const secondYearMembers = [
   },
   {
     name: "Janhvi Gupta",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/Janhvi.jpg",
     profileKey: "Janhvi",
     domain: "App Developer",
     github: "https://github.com/Janhvi-Gupta",
@@ -56,7 +56,7 @@ export const secondYearMembers = [
   },
   {
     name: "Mayuri Chamoli",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/mayuri.jpg",
     profileKey: "mayuri",
     domain: "Frontend Developer",
     github: "https://github.com/mayurichamoli03-bit",
@@ -67,7 +67,7 @@ export const secondYearMembers = [
   },
   {
     name: "Muskan Gupta",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/muskan.jpg",
     profileKey: "muskan",
     domain: "Frontend Developer",
     github: "https://github.com/muskanji1007-lang",
@@ -78,7 +78,7 @@ export const secondYearMembers = [
   },
   {
     name: "Navya Chawla",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/navya.jpg",
     profileKey: "navya",
     domain: "Frontend Developer",
     github: "https://github.com/Navya-Chawla18",
@@ -89,7 +89,7 @@ export const secondYearMembers = [
   },
   {
     name: "Nirbhay Gautam",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/Nirbhay.jpg",
     profileKey: "Nirbhay",
     domain: "Designer",
     github: "https://github.com/nirbhay-gautam",
@@ -100,7 +100,7 @@ export const secondYearMembers = [
   },
   {
     name: "Ruby Maurya",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/ruby.JPG",
     profileKey: "ruby",
     domain: "Designer",
     github: "https://github.com/Maurya-ruby12345",
@@ -111,7 +111,7 @@ export const secondYearMembers = [
   },
   {
     name: "Shriyansh Mishra",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/Shriyansh.jpg",
     profileKey: "Shriyansh",
     imagePosition: "50% 8%",
     imageScale: 1.25,
@@ -125,7 +125,7 @@ export const secondYearMembers = [
   },
   {
     name: "Siddharth",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/siddharth.jpeg",
     profileKey: "siddharth",
     domain: "Backend Developer",
     github: "https://github.com/Siddharth01-tech",
@@ -136,7 +136,7 @@ export const secondYearMembers = [
   },
   {
     name: "Sohil Mansoori",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/sohil.jpeg",
     profileKey: "sohil",
     imagePosition: "50% 0%",
     domain: "Backend Developer",
@@ -148,7 +148,7 @@ export const secondYearMembers = [
   },
   {
     name: "Srishti Singh",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/srishti.png",
     profileKey: "srishti",
     domain: "Cloud Developer",
     github: "https://github.com/1767srishtisingh-web",
@@ -159,7 +159,7 @@ export const secondYearMembers = [
   },
   {
     name: "Tanish Kumar",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/tanish.jpeg",
     profileKey: "tanish",
     domain: "ML Developer",
     github: "https://github.com/Tanish-o9",
@@ -170,7 +170,7 @@ export const secondYearMembers = [
   },
   {
     name: "Vanshika Kumari",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/vanshika.jpeg",
     profileKey: "vanshika",
     imagePosition: "50% 0%",
     imageScale: 2.3,
@@ -184,7 +184,7 @@ export const secondYearMembers = [
   },
   {
     name: "Vedika Dubey",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/Vedika.jpg",
     profileKey: "Vedika",
     imagePosition: "50% 45%",
     imageScale: 1.9,
@@ -198,7 +198,7 @@ export const secondYearMembers = [
   },
   {
     name: "Vikalp Upadhyay",
-    profile: "",
+    profile: "/members-photo/2025-2029batchimg/vikalp.jpeg",
     profileKey: "vikalp",
     imagePosition: "50% 100%",
     imageScale: 1.18,

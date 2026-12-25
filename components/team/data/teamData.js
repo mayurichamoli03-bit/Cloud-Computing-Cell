@@ -13,7 +13,7 @@ import { secondYearMembers } from "./secondYearData.js";
 
 const alumni2026Members = [
   {
-    profile: "/3yearImg/adityaKumar.jpeg",
+    profile: "/members-photo/3yearImg/adityaKumar.jpeg",
     name: "Aditya Kumar",
     domain: "Web Developer",
     github: "https://github.com/aditya-Kumar421",
@@ -23,7 +23,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/akhandSingh2.jpg",
+    profile: "/members-photo/3yearImg/akhandSingh2.jpg",
     name: "Akhand Pratap Singh",
     domain: "Web Developer",
     github: "https://github.com/akhand2210093",
@@ -33,7 +33,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/akshatSingh.jpg",
+    profile: "/members-photo/3yearImg/akshatSingh.jpg",
     name: "Akshat Singh",
     domain: "App Developer",
     github: "https://github.com/7singhakshat",
@@ -43,7 +43,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/arpitaAsthana.jpg",
+    profile: "/members-photo/3yearImg/arpitaAsthana.jpg",
     name: "Arpita Asthana",
     domain: "Web Developer",
     github: "https://github.com/arpitaasth0",
@@ -54,7 +54,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/Diya.jpg",
+    profile: "/members-photo/3yearImg/Diya.jpg",
     name: "Diya Sirohi",
     domain: "Cloud developer",
     github: "https://github.com/DiyaSirohi44",
@@ -64,7 +64,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/harshSingh2.jpeg",
+    profile: "/members-photo/3yearImg/harshSingh2.jpeg",
     name: "Harsh Singh",
     domain: "App Developer",
     github: "https://github.com/harshans22",
@@ -74,7 +74,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/kratikaGupta.jpg",
+    profile: "/members-photo/3yearImg/kratikaGupta.jpg",
     name: "Kratika Gupta",
     domain: "Web Developer",
     github: "https://github.com/kratika182004",
@@ -84,7 +84,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/kritika.jpg",
+    profile: "/members-photo/3yearImg/kritika.jpg",
     name: "Kritika Agrawal",
     domain: "Machine Learning",
     github: "https://github.com/kritikaagr0409/",
@@ -94,7 +94,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/manoj.jpg",
+    profile: "/members-photo/3yearImg/manoj.jpg",
     name: "Manoj Samanta",
     domain: " UI/UX Designer",
     github: "https://github.com/TECHNXX",
@@ -104,7 +104,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/prakharSrivastava.jpg",
+    profile: "/members-photo/3yearImg/prakharSrivastava.jpg",
     name: "Prakhar Srivastava",
     domain: "App Developer",
     github: "https://github.com/prakharAKGa",
@@ -114,7 +114,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/sachendraGangwar2.jpg",
+    profile: "/members-photo/3yearImg/sachendraGangwar2.jpg",
     name: "Sachendra Gangwar",
     domain: "Web Developer",
     github: "https://github.com/Sachendra79",
@@ -124,7 +124,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/sahil2.jpg",
+    profile: "/members-photo/3yearImg/sahil2.jpg",
     name: "Sahil Tomar",
     domain: "Machine Learning",
     github: "https://github.com/dev-S-t",
@@ -134,7 +134,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/shreeyaAggarwal.jpg",
+    profile: "/members-photo/3yearImg/shreeyaAggarwal.jpg",
     name: "Shreeya Agarwal",
     domain: "Machine Learning",
     github: "https://github.com/ShreeyaA11",
@@ -144,7 +144,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/shreyaMohan.jpg",
+    profile: "/members-photo/3yearImg/shreyaMohan.jpg",
     name: "Shreya Mohan",
     domain: "Cloud developer",
     github: "https://github.com/Shreyamohan101",
@@ -154,7 +154,7 @@ const alumni2026Members = [
     __v: 0,
   },
   {
-    profile: "/3yearImg/yashMishra.jpg",
+    profile: "/members-photo/3yearImg/yashMishra.jpg",
     name: "Yash Mishra",
     domain: "Web Developer",
     github: "https://github.com/yash-mishra150",
@@ -169,7 +169,7 @@ const alumni2026Members = [
 // Original `year: "4thyear"` property on records is intentionally preserved.
 const alumni2025Members = [
   {
-    profile: "/4yearImg/arpit.png",
+    profile: "/members-photo/4yearImg/arpit.png",
     name: "Arpit Malik",
     domain: "Machine Learning",
     github: "https://github.com/Arpit2221",
@@ -179,7 +179,7 @@ const alumni2025Members = [
     __v: 0,
   },
   {
-    profile: "/4yearImg/atul.jpg",
+    profile: "/members-photo/4yearImg/atul.jpg",
     name: "Atul Kumar",
     domain: "Web developer",
     github: "",
@@ -189,7 +189,7 @@ const alumni2025Members = [
     __v: 0,
   },
   {
-    profile: "/4yearImg/devrat.jpg",
+    profile: "/members-photo/4yearImg/devrat.jpg",
     name: "Dev Brat Tripathi",
     domain: "Machine Learning",
     github: "https://github.com/Desi-Saitama",
@@ -198,7 +198,7 @@ const alumni2025Members = [
     year: "4thyear",
   },
   {
-    profile: "/4yearImg/kartik.jpg",
+    profile: "/members-photo/4yearImg/kartik.jpg",
     name: "Kartik Tyagi",
     domain: "Web developer",
     github: "https://github.com/KartikAKGEC89",
@@ -208,7 +208,7 @@ const alumni2025Members = [
     __v: 0,
   },
   {
-    profile: "/4yearImg/anjani.jpg",
+    profile: "/members-photo/4yearImg/anjani.jpg",
     name: "Priti kapoor",
     domain: "Web developer",
     github: "https://github.com/Priti2078",
@@ -218,7 +218,7 @@ const alumni2025Members = [
     __v: 0,
   },
   {
-    profile: "/4yearImg/priya2.jpg",
+    profile: "/members-photo/4yearImg/priya2.jpg",
     name: "Priya Sharma",
     domain: "Web developer and UI/UX Designer",
     github: "",
@@ -228,7 +228,7 @@ const alumni2025Members = [
     __v: 0,
   },
   {
-    profile: "/4yearImg/raghav3.jpg",
+    profile: "/members-photo/4yearImg/raghav3.jpg",
     name: "Raghav Aggarwal",
     domain: "App developer",
     github: "",
@@ -238,7 +238,7 @@ const alumni2025Members = [
     __v: 0,
   },
   {
-    profile: "/4yearImg/rishabh2.jpg",
+    profile: "/members-photo/4yearImg/rishabh2.jpg",
     name: "Rishabh Gupta",
     domain: "Web developer",
     github: "",
@@ -248,7 +248,7 @@ const alumni2025Members = [
     __v: 0,
   },
   {
-    profile: "/4yearImg/sarthakSrivastava.jpg",
+    profile: "/members-photo/4yearImg/sarthakSrivastava.jpg",
     name: "Sarthak Srivastava",
     domain: "Web developer",
     github: "https://github.com/Sarthaksri4",
@@ -258,7 +258,7 @@ const alumni2025Members = [
     __v: 0,
   },
   {
-    profile: "/4yearImg/saurabh.jpg",
+    profile: "/members-photo/4yearImg/saurabh.jpg",
     name: "Saurabh",
     domain: "Web developer",
     github: "https://github.com/Saurabhrajput1234",
@@ -268,7 +268,7 @@ const alumni2025Members = [
     __v: 0,
   },
   {
-    profile: "/4yearImg/shrasti.jpg",
+    profile: "/members-photo/4yearImg/shrasti.jpg",
     name: "Shrasti yadav",
     domain: "Web developer and  UI/UX Designer",
     github: "",
@@ -278,7 +278,7 @@ const alumni2025Members = [
     __v: 0,
   },
   {
-    profile: "/4yearImg/sonam.jpg",
+    profile: "/members-photo/4yearImg/sonam.jpg",
     name: "Sonam Kumari",
     domain: "Web developer",
     github: "https://github.com/sonamakgec",
@@ -288,7 +288,7 @@ const alumni2025Members = [
     __v: 0,
   },
   {
-    profile: "/4yearImg/taruPathak.jpg",
+    profile: "/members-photo/4yearImg/taruPathak.jpg",
     name: "Taru Pathak",
     domain: "Web developer and  UI/UX Designer",
     github: "https://github.com/tarupathak",
@@ -301,7 +301,7 @@ const alumni2025Members = [
 
 const fourthYearMembers = [
   {
-    profile: "/2yearImg/akshat.jpg",
+    profile: "/members-photo/2yearImg/akshat.jpg",
     name: "Akshat",
     domain: "Machine Learning",
     github: "https://github.com/B4K2",
@@ -311,7 +311,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/Aditya_id.jpg",
+    profile: "/members-photo/2yearImg/Aditya_id.jpg",
     name: "Aditya Srivastava",
     domain: "Web Developer",
     github: "https://github.com/adityasriv2317",
@@ -322,7 +322,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/Akshita.jpg",
+    profile: "/members-photo/2yearImg/Akshita.jpg",
     name: "Akshita Saini ",
     domain: "Web Developer",
     github: "https://github.com/CodeWithAkshi",
@@ -333,7 +333,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/alok.png",
+    profile: "/members-photo/2yearImg/alok.png",
     name: "Alok Kumar Yadav ",
     domain: "App Developer",
     github: "https://github.com/alokyadav686",
@@ -343,7 +343,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/ayush.jpg",
+    profile: "/members-photo/2yearImg/ayush.jpg",
     name: "Ayush Singh",
     domain: "Web Developer",
     github: "https://github.com/AyushInKC",
@@ -355,7 +355,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/harshit.jpg",
+    profile: "/members-photo/2yearImg/harshit.jpg",
     name: "Harshit Gautam ",
     domain: "App Developer",
     github: "https://github.com/harshit2313109",
@@ -365,7 +365,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/jhanvi.jpg",
+    profile: "/members-photo/2yearImg/jhanvi.jpg",
     name: "Jhanvi Awasthi ",
     domain: "Web Developer",
     github: "https://github.com/Jhanviawasthi03",
@@ -375,7 +375,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/samit.jpg",
+    profile: "/members-photo/2yearImg/samit.jpg",
     name: "Samit Srivastava",
     domain: "Web Developer",
     github: "https://github.com/samit18",
@@ -386,7 +386,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/saurabh.jpg",
+    profile: "/members-photo/2yearImg/saurabh.jpg",
     name: "Saurabh Srivastav ",
     domain: "Web Developer",
     github: "https://github.com/Saurabh12325",
@@ -397,7 +397,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/shivamsharma.jpg",
+    profile: "/members-photo/2yearImg/shivamsharma.jpg",
     name: "Shivam Sharma",
     domain: "Web Developer",
     github: "https://github.com/Student-shivamsharma",
@@ -408,7 +408,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/shruti.jpg",
+    profile: "/members-photo/2yearImg/shruti.jpg",
     name: "Shruti Maurya ",
     domain: "Web Developer",
     github: "https://github.com/shrutis44",
@@ -418,7 +418,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/tushar2.png",
+    profile: "/members-photo/2yearImg/tushar2.png",
     name: "Tushar Sharma",
     domain: "UI/UX Designer",
     github: "https://github.com/tushar4758",
@@ -428,7 +428,7 @@ const fourthYearMembers = [
     __v: 0,
   },
   {
-    profile: "/2yearImg/Utkarsh.jpg",
+    profile: "/members-photo/2yearImg/Utkarsh.jpg",
     name: "Utkarsh Tiwari ",
     domain: "UI/UX Designer",
     github: "https://github.com/cosmickdd",
@@ -442,7 +442,7 @@ const fourthYearMembers = [
 const thirdYearMembers = [
   {
     name: "Anurag Gupta",
-    profile: "/2024-2028batchimg/AnuragGupta.png",
+    profile: "/members-photo/2024-2028batchimg/AnuragGupta.png",
     domain: "ML Developer",
     github: "https://github.com/AnuragGupta181",
     linkedin: "https://www.linkedin.com/in/anurag-gupta-a54a17308",
@@ -452,7 +452,7 @@ const thirdYearMembers = [
   },
   {
     name: "Arpan Tiwari",
-    profile: "/2024-2028batchimg/Arpan.jpg",
+    profile: "/members-photo/2024-2028batchimg/Arpan.jpg",
     domain: "Backend Developer",
     github: "https://github.com/Tiwari-Arpan",
     linkedin: "https://www.linkedin.com/in/arpan-tiwari-69bb40328",
@@ -462,7 +462,7 @@ const thirdYearMembers = [
   },
   {
     name: "Aryan Singh",
-    profile: "/2024-2028batchimg/AryanSingh.jpg",
+    profile: "/members-photo/2024-2028batchimg/AryanSingh.jpg",
     domain: "Cloud Developer",
     github: "https://github.com/asvs6634-design",
     linkedin: "https://www.linkedin.com/in/aryan-singh-a45b4037a",
@@ -472,7 +472,7 @@ const thirdYearMembers = [
   },
   {
     name: "Ayush Pratap",
-    profile: "/2024-2028batchimg/AyushPratap.jpg",
+    profile: "/members-photo/2024-2028batchimg/AyushPratap.jpg",
     domain: "ML Developer",
     github: "https://github.com/Ayush9236",
     linkedin: "https://www.linkedin.com/in/ayush-pratap-069845317",
@@ -482,7 +482,7 @@ const thirdYearMembers = [
   },
   {
     name: "Keshav Kumar",
-    profile: "/2024-2028batchimg/Keshavv.jpeg",
+    profile: "/members-photo/2024-2028batchimg/Keshavv.jpeg",
     domain: "UI/UX Designer",
     github: "https://github.com/keshav1818",
     linkedin: "https://www.linkedin.com/in/keshav-kumar-a861a6380",
@@ -492,7 +492,7 @@ const thirdYearMembers = [
   },
   {
     name: "Love Varshney",
-    profile: "/2024-2028batchimg/loveVarshney.jpg",
+    profile: "/members-photo/2024-2028batchimg/LoveVarshney.jpg",
     domain: "Backend Developer",
     github: "https://github.com/lovevarshney2007",
     linkedin: "https://www.linkedin.com/in/love-varshney-195b21342",
@@ -502,7 +502,7 @@ const thirdYearMembers = [
   },
   {
     name: "Manas Sharma",
-    profile: "/2024-2028batchimg/Manas.jpg",
+    profile: "/members-photo/2024-2028batchimg/Manas.jpg",
     domain: "Backend Developer",
     github: "https://github.com/manas0525",
     linkedin:
@@ -514,7 +514,7 @@ const thirdYearMembers = [
   },
   {
     name: "Sanjana",
-    profile: "/2024-2028batchimg/Sanjana.jpeg",
+    profile: "/members-photo/2024-2028batchimg/Sanjana.jpeg",
     domain: "UI/UX Designer",
     github: "https://github.com/sanjana20255",
     linkedin: "https://www.linkedin.com/in/sanjana-1307a4399",
@@ -524,7 +524,7 @@ const thirdYearMembers = [
   },
   {
     name: "Sarthak Sharma",
-    profile: "/2024-2028batchimg/Sarthakk.jpeg",
+    profile: "/members-photo/2024-2028batchimg/Sarthakk.jpeg",
     domain: "Frontend Developer",
     github: "https://github.com/sarthakkaushik927",
     linkedin: "https://www.linkedin.com/in/sarthak-sharma-323652318",
@@ -534,7 +534,7 @@ const thirdYearMembers = [
   },
   {
     name: "Satyam Agrawal",
-    profile: "/2024-2028batchimg/SatyamAgrawal.jpg",
+    profile: "/members-photo/2024-2028batchimg/SatyamAgrawal.jpg",
     domain: "UI/UX Designer",
     github: "https://github.com/Satyam2291",
     linkedin: "https://www.linkedin.com/in/satyam-agrawal-007557316",
@@ -544,7 +544,7 @@ const thirdYearMembers = [
   },
   {
     name: "Shaurya Verma",
-    profile: "/2024-2028batchimg/Shauryaverma.jpg",
+    profile: "/members-photo/2024-2028batchimg/ShauryaVerma.jpg",
     domain: "Frontend Developer",
     github: "https://github.com/i-shaurya1912",
     linkedin: "https://www.linkedin.com/in/shaurya-verma-b76493330",
@@ -554,7 +554,7 @@ const thirdYearMembers = [
   },
   {
     name: "Shubham Pandey",
-    profile: "/2024-2028batchimg/ShubhamPandey.jpg",
+    profile: "/members-photo/2024-2028batchimg/ShubhamPandey.jpg",
     domain: "App Developer",
     github: "https://github.com/shubham-pandey",
     linkedin: "https://www.linkedin.com/in/the-shubham-pandey",
@@ -564,7 +564,7 @@ const thirdYearMembers = [
   },
   {
     name: "Suhani Dubey",
-    profile: "/2024-2028batchimg/Suhani.jpg",
+    profile: "/members-photo/2024-2028batchimg/Suhani.jpg",
     domain: "UI/UX Designer",
     github: "https://github.com/suhani888",
     linkedin: "https://www.linkedin.com/in/suhani-dubey-29694731b",
@@ -574,7 +574,7 @@ const thirdYearMembers = [
   },
   {
     name: "Vaishnavi Krishnan",
-    profile: "/2024-2028batchimg/VaishnaviKrishnan.jpg",
+    profile: "/members-photo/2024-2028batchimg/VaishnaviKrishnan.jpg",
     domain: "Cloud Developer",
     github: "https://github.com/vaikri5020",
     linkedin: "https://www.linkedin.com/in/vaishnavi-krishnan-918587321",
