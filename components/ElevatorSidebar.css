@@ -3,9 +3,9 @@
   z-index: 1000;
   top: 50%;
   left: clamp(12px, 1.25vw, 22px);
-  width: 170px;
-  height: min(620px, calc(100dvh - 40px));
-  min-height: 500px;
+  width: 182px;
+  height: min(650px, calc(100dvh - 36px));
+  min-height: 520px;
   transform: translateY(-50%);
   color: #d7e4eb;
   font-family: var(--font-geist-sans), Arial, sans-serif;
@@ -82,7 +82,7 @@
   min-height: 45px;
   align-items: center;
   gap: 6px;
-  padding: 0 3px;
+  padding: 0 8px 0 3px;
 }
 
 .elevator-brand-logo {
@@ -102,18 +102,18 @@
 }
 
 .elevator-brand-name {
-  color: #a9bac5;
-  font-size: 8px;
-  font-weight: 650;
+  color: #d7e4eb;
+  font-size: 9px;
+  font-weight: 700;
   letter-spacing: 0.015em;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .elevator-brand-tagline {
-  color: #718692;
-  font-size: 6.5px;
-  font-weight: 600;
-  letter-spacing: 0.035em;
+  color: #a9bac5;
+  font-size: 7.5px;
+  font-weight: 650;
+  letter-spacing: 0.025em;
   line-height: 1.15;
   white-space: nowrap;
 }
@@ -322,9 +322,10 @@
 .elevator-button-label {
   overflow: hidden;
   color: inherit;
-  font-size: 8px;
-  font-weight: 650;
-  letter-spacing: 0.065em;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  line-height: 1.15;
   text-overflow: ellipsis;
   white-space: nowrap;
   transition:
@@ -431,9 +432,9 @@
 @media (max-width: 700px) {
   .elevator-sidebar {
     left: 8px;
-    width: 116px;
-    height: min(580px, calc(100dvh - 24px));
-    min-height: 440px;
+    width: 124px;
+    height: min(608px, calc(100dvh - 20px));
+    min-height: 460px;
   }
 
   .elevator-panel {
@@ -452,7 +453,7 @@
   }
 
   .elevator-brand-name {
-    font-size: 7px;
+    font-size: 7.5px;
     letter-spacing: 0;
   }
 
@@ -498,8 +499,8 @@
   }
 
   .elevator-button-label {
-    font-size: 7px;
-    letter-spacing: 0.045em;
+    font-size: 7.5px;
+    letter-spacing: 0.03em;
   }
 
   .elevator-footer {
