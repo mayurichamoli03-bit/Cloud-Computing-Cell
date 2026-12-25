@@ -142,41 +142,6 @@ export default function EventsPage() {
           </Link>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className={styles.footer}>
-        <div>
-          <h3>CLOUD COMPUTING CELL</h3>
-
-          <p>
-            College technical society focused on cloud computing,
-            artificial intelligence, software engineering, and
-            community innovation.
-          </p>
-        </div>
-
-        <div>
-          <span className={styles.eyebrow}>NAVIGATION</span>
-
-          <Link href="/">Home</Link>
-          <Link href="/events">Events</Link>
-          <Link href="/team">Team / Members</Link>
-          <Link href="/register">Recruitment</Link>
-          <Link href="/contact">Contact Us</Link>
-        </div>
-
-        <div>
-          <span className={styles.eyebrow}>CONTACT & SOCIALS</span>
-
-          <p>[contact@cloudcomputingcell.edu]</p>
-          <p>[College Campus Address Placeholder]</p>
-          <p>IG · IN · FB · X · GH</p>
-        </div>
-
-        <div className={styles.footerBottom}>
-          © Cloud Computing Cell. All rights reserved.
-        </div>
-      </footer>
     </main>
   );
 }
