@@ -30,6 +30,7 @@ export default function HangingMemberCard({
   onPreviewPhoto,
 }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const [isClickSwinging, setIsClickSwinging] = useState(false);
   const preset = SWING_PRESETS[index % SWING_PRESETS.length];
   const initials = getMemberInitials(member.name);
   const showImage = Boolean(member.profile) && !imageFailed;
@@ -53,11 +54,32 @@ export default function HangingMemberCard({
     Boolean(member[key]?.trim()),
   );
 
+  function handleCardClick() {
+    setIsClickSwinging(true);
+  }
+
+  function handlePendulumAnimationEnd(event) {
+    if (
+      event.target === event.currentTarget &&
+      event.animationName.includes("cardClickSwing")
+    ) {
+      setIsClickSwinging(false);
+    }
+  }
+
   return (
-    <article className={styles.cardColumn} style={cardStyle}>
+    <article
+      className={styles.cardColumn}
+      style={cardStyle}
+      data-swinging={isClickSwinging ? "true" : undefined}
+      onClick={handleCardClick}
+    >
       <div className={styles.anchorPin} aria-hidden="true" />
 
-      <div className={styles.pendulum}>
+      <div
+        className={`${styles.pendulum}${isClickSwinging ? ` ${styles.pendulumClickSwing}` : ""}`}
+        onAnimationEnd={handlePendulumAnimationEnd}
+      >
         <div className={styles.lanyardAssembly} aria-hidden="true">
           <span className={`${styles.hangingString} ${styles[preset.color]}`} />
           <span className={styles.claspClip}>

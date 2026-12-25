@@ -34,7 +34,7 @@ export default function TeamShowcase() {
 
   return (
     <div className={styles.wrapper}>
-      <div className={styles.dotBackdrop} aria-hidden="true" />
+      <div className={styles.networkBackdrop} aria-hidden="true" />
       <div className={styles.ambientWash} aria-hidden="true" />
 
       <main className={styles.main}>

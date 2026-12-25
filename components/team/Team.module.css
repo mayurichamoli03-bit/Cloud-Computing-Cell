@@ -4,55 +4,67 @@
   container-type: inline-size;
   min-height: 100vh;
   min-height: 100svh;
-  overflow: hidden;
-  background: linear-gradient(180deg, #060912 0%, #090d18 54%, #060911 100%);
+  overflow: clip;
+  background: #060a14;
   color: #f1f5f9;
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
-.dotBackdrop,
+.networkBackdrop {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.networkBackdrop::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background-image: url("/team-network-background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.06) translate3d(-14px, 0, 0);
+  will-change: transform;
+  animation: networkDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes networkDrift {
+  0% {
+    transform: scale(1.06) translate3d(-14px, 0, 0);
+  }
+
+  100% {
+    transform: scale(1.06) translate3d(14px, 0, 0);
+  }
+}
+
 .ambientWash {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-}
-
-/* Subtle dotted texture matching the dark navy reference backdrop */
-.dotBackdrop {
-  background-image: radial-gradient(
-    rgba(148, 163, 184, 0.16) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
-  opacity: 0.72;
-  mask-image: radial-gradient(
-    ellipse 92% 84% at 50% 34%,
-    #000 35%,
-    rgba(0, 0, 0, 0.35) 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 92% 84% at 50% 34%,
-    #000 35%,
-    rgba(0, 0, 0, 0.35) 100%
-  );
-}
-
-.ambientWash {
   background:
     radial-gradient(
-      ellipse 70% 36% at 50% -2%,
-      rgba(99, 102, 241, 0.14),
+      ellipse 70% 34% at 50% -2%,
+      rgba(99, 102, 241, 0.1),
       transparent 64%
     ),
     radial-gradient(
       circle at 14% 48%,
-      rgba(20, 184, 166, 0.06),
+      rgba(20, 184, 166, 0.045),
       transparent 38%
     ),
     radial-gradient(
       circle at 86% 62%,
-      rgba(139, 92, 246, 0.075),
+      rgba(139, 92, 246, 0.055),
       transparent 38%
     );
 }
@@ -63,26 +75,28 @@
   width: 100%;
   max-width: 1220px;
   margin-inline: auto;
-  padding: clamp(2.4rem, 4.5vw, 4rem) clamp(1rem, 2.8vw, 2.25rem)
-    clamp(4rem, 7vw, 6rem);
+  padding: 28px clamp(1rem, 2.8vw, 2.25rem) clamp(3.5rem, 6vw, 5.25rem);
 }
 
 /* ---------- Header ---------- */
 
 .header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  margin-bottom: clamp(1.6rem, 3vw, 2.25rem);
+  margin-bottom: 22px;
 }
 
 .headerEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 10px;
 }
 
 .eyebrowLine {
-  width: clamp(18px, 3.5vw, 38px);
+  width: clamp(18px, 3.5vw, 40px);
   height: 1px;
   background: linear-gradient(
     90deg,
@@ -97,124 +111,238 @@
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
 }
 
 .title {
-  color: #f8fafc;
-  font-size: clamp(1.8rem, 4.6cqw, 3.25rem);
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin: 0;
+  line-height: 1;
+}
+
+.titleSvg {
+  display: block;
+  width: min(100%, 780px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.35));
+}
+
+.titleText {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 58px;
   font-weight: 800;
-  letter-spacing: 0.045em;
-  line-height: 1.08;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
-}
-
-.subtitle {
-  display: inline-block;
-  margin-top: 0.55rem;
-  color: #38bdf8;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: clamp(0.84rem, 1.6cqw, 1.08rem);
-  font-weight: 700;
-  letter-spacing: 0.42em;
-  padding-left: 0.42em;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
+  fill: rgba(255, 255, 255, 0);
+  stroke: url(#ccc-heading-stroke);
+  stroke-width: 1.5;
+  stroke-opacity: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+  animation:
+    headingStrokeDraw 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards,
+    headingFillIn 0.55s ease-out 1.1s forwards;
 }
 
-/* ---------- Year Navigation ---------- */
+.titleLetter {
+  cursor: default;
+  transition:
+    stroke 250ms ease,
+    stroke-width 250ms ease,
+    stroke-opacity 250ms ease,
+    filter 250ms ease;
+}
+
+.titleLetter:hover {
+  stroke: url(#ccc-heading-hover-stroke);
+  stroke-width: 2.6;
+  stroke-opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.65))
+    drop-shadow(0 0 10px rgba(167, 139, 250, 0.5));
+}
+
+@keyframes headingStrokeDraw {
+  0% {
+    stroke-dashoffset: 290;
+    stroke-opacity: 0.95;
+    stroke-width: 1.65;
+  }
+
+  78% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0.95;
+    stroke-width: 1.65;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0.78;
+    stroke-width: 1.6;
+  }
+}
+
+@keyframes headingFillIn {
+  from {
+    fill: rgba(255, 255, 255, 0);
+  }
+
+  to {
+    fill: #ffffff;
+  }
+}
+
+/* ---------- Year Navigation (Border Magic Pills) ---------- */
 
 .yearNav {
   display: flex;
   justify-content: center;
-  margin-bottom: clamp(1.85rem, 3.4vw, 2.75rem);
+  margin-bottom: 22px;
 }
 
 .yearTabs {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.36rem;
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 999px;
-  background: rgba(11, 16, 28, 0.85);
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .yearTab {
+  position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  padding: 0.54rem 1.12rem;
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  height: 38px;
+  align-items: stretch;
+  justify-content: center;
+  padding: 1.5px;
+  border: 0;
   border-radius: 999px;
-  background: transparent;
-  color: #cbd5e1;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.34),
+    rgba(99, 102, 241, 0.3),
+    rgba(167, 139, 250, 0.38)
+  );
+  cursor: pointer;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.yearTab::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.14) 0deg,
+    rgba(59, 130, 246, 0.18) 120deg,
+    #38bdf8 205deg,
+    #3b82f6 250deg,
+    #a855f7 305deg,
+    rgba(167, 139, 250, 0.45) 335deg,
+    rgba(56, 189, 248, 0.14) 360deg
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 240ms ease;
+  animation: borderMagicSpin 2.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.yearTabInner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.32rem;
+  border-radius: 999px;
+  background: #0b1020;
+  color: #e2e8f0;
   font-family: inherit;
   font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  cursor: pointer;
   transition:
-    color 200ms ease,
-    border-color 200ms ease,
-    background-color 200ms ease,
-    box-shadow 200ms ease,
-    transform 180ms ease;
+    background 220ms ease,
+    color 220ms ease;
 }
 
 .yearTab:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 16px rgba(56, 189, 248, 0.28),
+    0 0 26px rgba(139, 92, 246, 0.2);
+}
+
+.yearTab:hover::before,
+.yearTab:focus-visible::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+.yearTab:hover .yearTabInner {
+  background: #0f162c;
   color: #ffffff;
-  border-color: rgba(129, 140, 248, 0.52);
-  background: rgba(99, 102, 241, 0.14);
-  transform: translateY(-1px);
 }
 
 .yearTab:focus-visible {
   outline: 2px solid #818cf8;
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .yearTabActive {
-  border-color: rgba(167, 139, 250, 0.72);
-  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 65%, #4f46e5 100%);
   box-shadow:
-    0 0 18px rgba(124, 58, 237, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 0 18px rgba(99, 102, 241, 0.34),
+    0 0 10px rgba(56, 189, 248, 0.2);
+}
+
+.yearTabActive::before {
+  opacity: 0.95;
+  animation-duration: 3.6s;
+  animation-play-state: running;
+}
+
+.yearTabActive .yearTabInner {
+  background: linear-gradient(135deg, #1b254a 0%, #302268 55%, #1d2d5c 100%);
   color: #ffffff;
 }
 
-.yearTabActive:hover {
-  border-color: rgba(196, 181, 253, 0.85);
-  background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 65%, #6366f1 100%);
+.yearTabActive:hover .yearTabInner {
+  background: linear-gradient(135deg, #212e5a 0%, #3b2a7d 55%, #23376e 100%);
+}
+
+@keyframes borderMagicSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 .yearTabLabel {
   white-space: nowrap;
-}
-
-.yearTabCount {
-  display: inline-grid;
-  min-width: 1.28rem;
-  height: 1.28rem;
-  place-items: center;
-  padding-inline: 0.28rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.66rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.yearTabActive .yearTabCount {
-  background: rgba(6, 9, 18, 0.35);
-  color: #f8fafc;
 }
 
 /* ---------- Panel & Batch Headings ---------- */
@@ -237,16 +365,16 @@
 
 .batchHeader {
   text-align: center;
-  margin-bottom: clamp(1.7rem, 3vw, 2.5rem);
+  margin-bottom: 24px;
 }
 
 .batchPill {
   display: inline-flex;
   align-items: center;
-  padding: 0.28rem 0.82rem;
-  border: 1px solid rgba(56, 189, 248, 0.32);
+  padding: 0.26rem 0.82rem;
+  border: 1px solid rgba(56, 189, 248, 0.36);
   border-radius: 999px;
-  background: rgba(14, 165, 233, 0.1);
+  background: rgba(11, 22, 42, 0.85);
   color: #7dd3fc;
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.7rem;
@@ -256,19 +384,19 @@
 }
 
 .batchTitle {
-  margin-top: 0.65rem;
+  margin-top: 8px;
   color: #f8fafc;
-  font-size: clamp(1.22rem, 2.4cqw, 1.65rem);
-  font-weight: 700;
+  font-size: clamp(1.22rem, 2.2cqw, 1.62rem);
+  font-weight: 800;
   letter-spacing: -0.015em;
 }
 
 .batchDescription {
   max-width: 34rem;
-  margin: 0.4rem auto 0;
-  color: #94a3b8;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  margin: 6px auto 0;
+  color: #aab8cc;
+  font-size: 0.88rem;
+  line-height: 1.48;
 }
 
 /* ---------- Alumni Sub-Batch Sections ---------- */
@@ -432,10 +560,73 @@
   }
 }
 
-.cardColumn:hover .pendulum,
-.cardColumn:focus-within .pendulum {
+.cardColumn:hover,
+.cardColumn[data-swinging="true"] {
+  z-index: 5;
+}
+
+.cardColumn:hover .pendulum {
+  animation: cardHoverSway 2.6s ease-in-out infinite;
+}
+
+.cardColumn:focus-within:not(:hover) .pendulum {
   animation-play-state: paused;
-  transform: rotate(var(--hover-tilt, 1.4deg)) translateY(-4px);
+  transform: rotate(0deg);
+}
+
+.pendulumClickSwing,
+.cardColumn:hover .pendulumClickSwing,
+.cardColumn:focus-within .pendulumClickSwing {
+  animation: cardClickSwing 1.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1
+    forwards;
+}
+
+@keyframes cardHoverSway {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-3.5deg);
+  }
+
+  75% {
+    transform: rotate(3.5deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes cardClickSwing {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  16% {
+    transform: rotate(5.6deg);
+  }
+
+  34% {
+    transform: rotate(-4.5deg);
+  }
+
+  52% {
+    transform: rotate(2.8deg);
+  }
+
+  70% {
+    transform: rotate(-1.5deg);
+  }
+
+  86% {
+    transform: rotate(0.6deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
 }
 
 /* ---------- Colored Hanging Strings & Metallic Clip ---------- */
@@ -951,11 +1142,15 @@
   }
 
   .yearTabs {
-    border-radius: 20px;
+    gap: 0.52rem;
   }
 
   .yearTab {
-    padding: 0.46rem 0.88rem;
+    height: 36px;
+  }
+
+  .yearTabInner {
+    padding-inline: 1rem;
     font-size: 0.78rem;
   }
 }
@@ -963,7 +1158,7 @@
 @container (max-width: 460px) {
   .main {
     padding-inline: 0.7rem;
-    padding-top: 1.85rem;
+    padding-top: 24px;
   }
 
   .teamGrid {
@@ -987,16 +1182,18 @@
 
   .yearTabs {
     width: 100%;
-    border-radius: 18px;
-    gap: 0.32rem;
-    padding: 0.32rem;
+    gap: 0.45rem;
   }
 
   .yearTab {
-    flex: 1 1 calc(50% - 0.32rem);
-    justify-content: center;
-    padding: 0.45rem 0.55rem;
-    font-size: 0.74rem;
+    flex: 1 1 calc(50% - 0.45rem);
+    min-width: 0;
+    height: 36px;
+  }
+
+  .yearTabInner {
+    padding-inline: 0.6rem;
+    font-size: 0.75rem;
   }
 
   .eyebrowLine {
@@ -1015,14 +1212,41 @@
   .panel,
   .pendulum,
   .lightboxBackdrop,
-  .lightboxDialog {
+  .lightboxDialog,
+  .titleText,
+  .yearTab::before,
+  .networkBackdrop::before {
     animation: none !important;
     transform: none !important;
     transition: none !important;
   }
 
+  .networkBackdrop::before {
+    transform: scale(1.04) !important;
+  }
+
+  .titleText {
+    fill: #ffffff !important;
+    stroke-dashoffset: 0 !important;
+    stroke-opacity: 0.78 !important;
+    stroke-width: 1.6 !important;
+  }
+
+  .yearTab::before {
+    opacity: 0 !important;
+  }
+
+  .yearTabActive {
+    background: linear-gradient(135deg, #38bdf8, #6366f1, #a855f7) !important;
+  }
+
+  .yearTab:hover,
   .cardColumn:hover .pendulum,
-  .cardColumn:focus-within .pendulum {
+  .cardColumn:focus-within .pendulum,
+  .pendulumClickSwing,
+  .cardColumn:hover .pendulumClickSwing,
+  .cardColumn:focus-within .pendulumClickSwing {
+    animation: none !important;
     transform: none !important;
   }
 
@@ -1035,6 +1259,8 @@
   }
 
   .yearTab,
+  .yearTabInner,
+  .titleLetter,
   .idCard,
   .hangingString,
   .socialLink,

@@ -1,6 +1,5 @@
 "use client";
 
-import { getYearMemberCount } from "./data/teamData";
 import styles from "./Team.module.css";
 
 export default function YearNavigation({ years, activeYearId, onSelectYear }) {
@@ -9,7 +8,6 @@ export default function YearNavigation({ years, activeYearId, onSelectYear }) {
       <div className={styles.yearTabs} role="tablist" aria-label="Select year">
         {years.map((year) => {
           const isActive = year.id === activeYearId;
-          const count = getYearMemberCount(year);
 
           return (
             <button
@@ -22,15 +20,9 @@ export default function YearNavigation({ years, activeYearId, onSelectYear }) {
               className={`${styles.yearTab}${isActive ? ` ${styles.yearTabActive}` : ""}`}
               onClick={() => onSelectYear(year.id)}
             >
-              <span className={styles.yearTabLabel}>{year.label}</span>
-              {count > 0 && (
-                <span
-                  className={styles.yearTabCount}
-                  aria-label={`${count} members`}
-                >
-                  {count}
-                </span>
-              )}
+              <span className={styles.yearTabInner}>
+                <span className={styles.yearTabLabel}>{year.label}</span>
+              </span>
             </button>
           );
         })}
