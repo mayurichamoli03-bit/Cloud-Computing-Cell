@@ -1,3 +1,8 @@
+.elevator-backdrop,
+.elevator-drawer-header {
+  display: none;
+}
+
 .elevator-sidebar {
   position: fixed;
   z-index: 1000;
@@ -429,82 +434,235 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 1023px) {
+  .elevator-backdrop {
+    position: fixed;
+    z-index: 1150;
+    inset: 0;
+    display: block;
+    background: rgba(3, 6, 12, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 280ms ease,
+      visibility 0ms linear 280ms;
+  }
+
+  .elevator-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 280ms ease,
+      visibility 0ms linear 0ms;
+  }
+
   .elevator-sidebar {
-    left: 8px;
-    width: 124px;
-    height: min(608px, calc(100dvh - 20px));
-    min-height: 460px;
+    top: 0;
+    left: 0;
+    z-index: 1200;
+    width: min(272px, calc(100vw - 44px));
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 12px;
+    transform: translate3d(-105%, 0, 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0ms linear 320ms;
+  }
+
+  .elevator-sidebar.is-open {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0ms linear 0ms;
   }
 
   .elevator-panel {
-    padding: 11px 9px 9px;
-    border-radius: 21px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 12px 14px 14px;
+    border-radius: 22px;
+  }
+
+  .elevator-drawer-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(167, 201, 216, 0.14);
+  }
+
+  .elevator-drawer-title {
+    color: #7c95a3;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  .elevator-drawer-close {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(164, 203, 222, 0.28);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #212e37, #131c22);
+    color: #d7e4eb;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition:
+      border-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .elevator-drawer-close:hover {
+    border-color: rgba(84, 220, 255, 0.78);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 0 12px rgba(63, 209, 250, 0.28);
+    color: #9cecff;
+  }
+
+  .elevator-drawer-close:focus-visible {
+    outline: 2px solid rgba(92, 218, 255, 0.9);
+    outline-offset: 2px;
   }
 
   .elevator-brand {
-    min-height: 50px;
-    gap: 5px;
+    padding-right: 14px;
+    gap: 9px;
   }
 
   .elevator-brand-logo {
-    width: 26px;
-    flex-basis: 26px;
+    width: 40px;
+    flex-basis: 40px;
   }
 
   .elevator-brand-name {
-    font-size: 7.5px;
-    letter-spacing: 0;
+    font-size: 12px;
   }
 
   .elevator-brand-tagline {
-    font-size: 5.5px;
-    letter-spacing: 0;
+    font-size: 9px;
   }
 
   .elevator-display {
-    min-height: 126px;
-    margin-top: 7px;
+    min-height: 124px;
+    margin-top: 10px;
+    padding: 10px 10px 9px;
+  }
+
+  .elevator-display-heading {
+    font-size: 9px;
   }
 
   .elevator-floor-number {
-    font-size: 44px;
+    font-size: 46px;
+  }
+
+  .elevator-floor-name {
+    font-size: 10px;
+  }
+
+  .elevator-status {
+    font-size: 8px;
   }
 
   .elevator-divider {
+    margin: 14px 2px 8px;
+    font-size: 7.5px;
+  }
+
+  .elevator-floor-list {
     gap: 4px;
-    margin-top: 11px;
-    font-size: 5px;
+    justify-content: flex-start;
   }
 
   .elevator-floor-item,
   .elevator-floor-link {
-    min-height: 44px;
+    min-height: 46px;
   }
 
   .elevator-floor-link {
-    gap: 7px;
-    padding-right: 1px;
-    padding-left: 2px;
+    gap: 12px;
+    padding: 3px 6px;
   }
 
   .elevator-button {
-    width: 35px;
-    height: 35px;
-    flex-basis: 35px;
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
   }
 
-  .elevator-button::before {
-    inset: 3px;
+  .elevator-button-number {
+    font-size: 10px;
   }
 
   .elevator-button-label {
-    font-size: 7.5px;
-    letter-spacing: 0.03em;
+    font-size: 11px;
+    letter-spacing: 0.06em;
   }
 
   .elevator-footer {
-    min-height: 35px;
+    min-height: 44px;
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+
+  .elevator-sound-label {
+    font-size: 8.5px;
+  }
+
+  .elevator-sound-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 1023px) and (max-height: 580px) {
+  .elevator-drawer-header {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+  }
+
+  .elevator-display {
+    min-height: 92px;
+    margin-top: 6px;
+    padding: 6px 8px;
+  }
+
+  .elevator-floor-number {
+    font-size: 36px;
+  }
+
+  .elevator-divider {
+    margin: 8px 2px 4px;
+  }
+
+  .elevator-floor-item,
+  .elevator-floor-link {
+    min-height: 40px;
+  }
+
+  .elevator-button {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
   }
 }
 
@@ -567,6 +725,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .elevator-backdrop,
+  .elevator-sidebar,
+  .elevator-drawer-close,
   .elevator-panel,
   .elevator-button,
   .elevator-button-number,
@@ -575,5 +736,6 @@
   .elevator-sound-toggle {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

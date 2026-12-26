@@ -1,17 +1,21 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { getMemberInitials } from "./data/teamData";
 import styles from "./Team.module.css";
 
 export default function PhotoLightbox({ member, batchLabel, onClose }) {
+  const closeButtonRef = useRef(null);
+
   useEffect(() => {
     if (!member) return undefined;
 
+    const previouslyFocused = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
 
     function handleKeyDown(event) {
       if (event.key === "Escape") onClose();
@@ -21,6 +25,9 @@ export default function PhotoLightbox({ member, batchLabel, onClose }) {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      if (previouslyFocused instanceof HTMLElement) {
+        previouslyFocused.focus();
+      }
     };
   }, [member, onClose]);
 
@@ -42,6 +49,7 @@ export default function PhotoLightbox({ member, batchLabel, onClose }) {
         onClick={(event) => event.stopPropagation()}
       >
         <button
+          ref={closeButtonRef}
           type="button"
           className={styles.lightboxClose}
           aria-label="Close photograph preview"

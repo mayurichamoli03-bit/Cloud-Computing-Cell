@@ -578,6 +578,49 @@
   }
 }
 
+@container (max-width: 24rem) {
+  .card {
+    padding: 1.15rem;
+  }
+
+  .rowGrid,
+  .summaryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sectionField,
+  .summaryFull {
+    grid-column: auto;
+  }
+
+  .stepTwoActions {
+    flex-wrap: wrap;
+  }
+
+  .backButton,
+  .submitButton {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .input,
+  .emailReadOnly,
+  .yearReadOnly {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+
+  .primaryButtonFull,
+  .backButton,
+  .submitButton,
+  .copyButton,
+  .printButton,
+  .resetButton {
+    min-height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card,
   .step,
