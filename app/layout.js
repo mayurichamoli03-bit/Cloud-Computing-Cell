@@ -2,7 +2,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ElevatorSidebar from "../components/ElevatorSidebar";
 import Footer from "../components/Footer";
-import MobileHeader from "../components/MobileHeader";
 import SocialSidebar from "../components/SocialSidebar";
 
 const geistSans = Geist({
@@ -24,7 +23,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <MobileHeader />
         <ElevatorSidebar />
         <SocialSidebar />
         <div className="site-content">
