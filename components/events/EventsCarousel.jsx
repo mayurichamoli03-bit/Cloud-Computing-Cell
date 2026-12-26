@@ -40,21 +40,11 @@ export default function EventsCarousel() {
   }
 
   function showNext() {
-    setActiveIndex(
-      (current) => (current + 1) % events.length
-    );
+    setActiveIndex((current) => (current + 1) % events.length);
   }
 
   return (
     <section className={styles.featuredSection}>
-      <div className={styles.sectionHeadingCentered}>
-        <span className={styles.eyebrow}>
-          FEATURED SHOWCASE
-        </span>
-
-        <h2>Flagship Event Carousel</h2>
-      </div>
-
       <div className={styles.carousel}>
         <div className={styles.arcStage}>
           {events.map((event, index) => {
@@ -81,9 +71,7 @@ export default function EventsCarousel() {
                 key={event.image}
                 type="button"
                 className={`${styles.eventCard} ${
-                  isActive
-                    ? styles.activeCard
-                    : styles.sideCard
+                  isActive ? styles.activeCard : styles.sideCard
                 }`}
                 style={{
                   left: `${x}%`,
@@ -91,7 +79,7 @@ export default function EventsCarousel() {
                   zIndex: 10 - Math.abs(offset),
                 }}
                 onClick={() => setActiveIndex(index)}
-                aria-label={`Show image ${index + 1}`}
+                aria-label={`Show image ${index + 1}: ${event.alt}`}
                 aria-pressed={isActive}
               >
                 <div
