@@ -12,9 +12,11 @@
   --text: #edf1f8;
   --muted: #9298a8;
 
+  position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--bg-dark);
   color: var(--text);
   font-family: var(--font-geist-sans), Arial, sans-serif;
@@ -25,7 +27,209 @@
   max-width: 100%;
 }
 
+/* =========================================
+   ANIMATED STARFIELD BACKGROUND
+========================================= */
+
+.starfield {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 75% 20%,
+      rgba(48, 65, 133, 0.12),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 20% 75%,
+      rgba(31, 106, 137, 0.08),
+      transparent 40%
+    );
+}
+
+.starfield canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Keep all page content above the background. */
+.page > section {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   ANIMATED SVG HEADINGS
+========================================= */
+
+.animatedHeading {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: visible;
+  line-height: 1;
+}
+
+.headingSvg {
+  display: block;
+  width: min(100%, var(--heading-natural-width));
+  height: auto;
+  overflow: visible;
+}
+
+.headingText {
+  fill: transparent;
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 2400;
+  animation:
+    headingStrokeDraw 2s ease forwards,
+    headingFillIn 0.8s ease 1.65s forwards;
+  transition:
+    stroke 0.35s ease,
+    filter 0.35s ease;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 70px;
+  font-weight: 650;
+  letter-spacing: -2px;
+  paint-order: stroke fill;
+}
+
+.heroText .heroRevealHeading .headingText {
+  animation: heroHeadingReveal 9.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.heroText .heroImageText {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 70px;
+  font-weight: 650;
+  letter-spacing: -2px;
+  paint-order: stroke fill;
+  opacity: 0;
+  animation: heroImageReveal 9.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.heroText .heroRevealMask {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: heroMaskReveal 9.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.heroHeadingImage {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heroImagePan 9.6s ease-in-out infinite;
+}
+
+.animatedHeading:hover .headingText {
+  stroke: #75dff0;
+  filter: drop-shadow(0 0 7px rgba(83, 225, 237, 0.55));
+}
+
+@keyframes headingStrokeDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes headingFillIn {
+  from {
+    fill: transparent;
+  }
+
+  to {
+    fill: #f1f5f9;
+    stroke: transparent;
+  }
+}
+
+@keyframes heroHeadingReveal {
+  0% {
+    fill: transparent;
+    stroke: #53e1ed;
+    stroke-dasharray: 2400;
+    stroke-dashoffset: 2400;
+  }
+  20% {
+    fill: transparent;
+    stroke-dashoffset: 0;
+  }
+  31% {
+    fill: #f1f5f9;
+    stroke: transparent;
+  }
+  82% {
+    fill: #f1f5f9;
+    stroke: transparent;
+  }
+  92% {
+    fill: transparent;
+    stroke: #53e1ed;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    fill: transparent;
+    stroke-dashoffset: 2400;
+  }
+}
+
+@keyframes heroMaskReveal {
+  0%,
+  12% {
+    transform: scaleX(0);
+  }
+  31%,
+  82% {
+    transform: scaleX(1);
+  }
+  92%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes heroImageReveal {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  31%,
+  82% {
+    opacity: 0.95;
+  }
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes heroImagePan {
+  0%,
+  12% {
+    transform: translateX(-70px) scale(1.04);
+  }
+  31%,
+  82% {
+    transform: translateX(34px) scale(1.04);
+  }
+  100% {
+    transform: translateX(-70px) scale(1.04);
+  }
+}
+
+/* =========================================
+   COMMON SECTIONS
+========================================= */
+
 .section {
+  position: relative;
+  z-index: 1;
   width: 100%;
   padding: 85px 0;
   border-bottom: 1px solid var(--border);
@@ -47,7 +251,7 @@
   letter-spacing: 0.12em;
 }
 
-.section h2 {
+.section h2:not(.statCard h2):not(.expandedDomainContent h2) {
   margin-top: 10px;
   margin-bottom: 12px;
   font-size: 27px;
@@ -57,11 +261,11 @@
 
 .sectionDescription {
   max-width: 600px;
+  margin-top: 14px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.8;
 }
-
 
 /* =========================================
    HERO SECTION
@@ -69,6 +273,7 @@
 
 .hero {
   position: relative;
+  z-index: 1;
   min-height: 490px;
   padding: 0 45px 65px;
   border-bottom: 1px solid var(--border);
@@ -78,59 +283,7 @@
       rgba(20, 72, 112, 0.12),
       transparent 40%
     ),
-    #080910;
-}
-
-.topBar {
-  display: flex;
-  height: 76px;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logo {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
-}
-
-.brand h2 {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.brand span {
-  color: var(--muted);
-  font-size: 8px;
-  letter-spacing: 0.1em;
-}
-
-.systemStatus {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  color: #9ca8b8;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
-}
-
-.statusDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 10px var(--cyan);
+    rgba(8, 9, 16, 0.78);
 }
 
 .heroContent {
@@ -141,7 +294,7 @@
   align-items: center;
   gap: 35px;
   margin: 0 auto;
-  padding-top: 35px;
+  padding-top: 111px;
 }
 
 .heroText {
@@ -149,21 +302,12 @@
   z-index: 2;
 }
 
-.eyebrow {
-  display: inline-block;
-  padding: 6px 11px;
-  border: 1px solid rgba(72, 217, 233, 0.22);
-  border-radius: 20px;
-  background: rgba(26, 130, 144, 0.13);
-  font-size: 9px;
+.heroText .animatedHeading {
+  max-width: 100%;
 }
 
-.heroText h1 {
-  margin-top: 20px;
-  font-size: clamp(32px, 4vw, 46px);
-  font-weight: 750;
-  line-height: 1.15;
-  letter-spacing: -1.7px;
+.heroText .headingSvg {
+  width: 100%;
 }
 
 .heroText p {
@@ -192,6 +336,7 @@
   border-radius: 7px;
   font-size: 11px;
   font-weight: 600;
+  text-decoration: none;
   transition: 0.3s ease;
 }
 
@@ -209,7 +354,7 @@
 }
 
 .secondaryButton {
-  background: #11141d;
+  background: rgba(17, 20, 29, 0.85);
   color: white;
 }
 
@@ -218,7 +363,6 @@
   color: var(--cyan);
   transform: translateY(-2px);
 }
-
 
 /* =========================================
    HERO IMAGE
@@ -287,13 +431,12 @@
   }
 }
 
-
 /* =========================================
    ABOUT SECTION
 ========================================= */
 
 .about {
-  background: #11141e;
+  background: rgba(17, 20, 30, 0.88);
 }
 
 .about .sectionContent {
@@ -328,13 +471,12 @@
   transform: scale(1.05);
 }
 
-
 /* =========================================
    FACULTY COORDINATOR
 ========================================= */
 
 .faculty {
-  background: #080910;
+  background: rgba(8, 9, 16, 0.82);
 }
 
 .facultyCard {
@@ -345,7 +487,11 @@
   padding: 22px;
   border: 1px solid var(--border);
   border-radius: 20px;
-  background: linear-gradient(120deg, #1b1e2b, #191c28);
+  background: linear-gradient(
+    120deg,
+    rgba(27, 30, 43, 0.96),
+    rgba(25, 28, 40, 0.96)
+  );
 }
 
 .facultyImage {
@@ -383,13 +529,12 @@
   line-height: 1.8;
 }
 
-
 /* =========================================
    MISSION AND VISION
 ========================================= */
 
 .mission {
-  background: #11141e;
+  background: rgba(17, 20, 30, 0.88);
 }
 
 .threeColumnGrid {
@@ -397,105 +542,103 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-top: 32px;
-
-  /* Gives the cards room to lift without clipping. */
   padding: 12px 4px 18px;
   perspective: 1000px;
 }
 
 .infoCard {
   position: relative;
-  min-height: 180px;
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: linear-gradient(145deg, #1c1f2c, #191c27);
-
-  transform: translateY(0) rotateX(0) scale(1);
-  transform-style: preserve-3d;
-  transform-origin: center bottom;
-
+  display: flex;
+  min-height: 205px;
+  flex-direction: column;
+  padding: 23px;
+  overflow: hidden;
+  border: 1px solid color-mix(
+    in srgb,
+    var(--card-accent) 28%,
+    transparent
+  );
+  border-radius: 17px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--card-accent) 15%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--card-accent) 12%, #1b1e2a),
+      #171a25
+    );
+  transform: translateY(0) scale(1);
   transition:
-    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.35s ease,
     border-color 0.35s ease,
-    box-shadow 0.4s ease,
-    background 0.4s ease;
+    box-shadow 0.35s ease;
 }
 
 .infoCard:hover {
-  border-color: rgba(72, 217, 233, 0.55);
-
-  background:
-    radial-gradient(
-      circle at 50% 0%,
-      rgba(72, 217, 233, 0.11),
-      transparent 65%
-    ),
-    linear-gradient(145deg, #222a38, #191e2b);
-
-  transform:
-    translateY(-11px)
-    rotateX(4deg)
-    scale(1.025);
-
+  transform: translateY(-9px);
+  border-color: var(--card-accent);
   box-shadow:
-    0 20px 35px rgba(0, 0, 0, 0.38),
-    0 9px 18px rgba(0, 0, 0, 0.25),
-    0 0 20px rgba(72, 217, 233, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 15px 35px rgba(0, 0, 0, 0.3),
+    0 0 22px color-mix(
+      in srgb,
+      var(--card-accent) 12%,
+      transparent
+    );
 }
 
-.cardIcon {
-  display: grid;
-  width: 39px;
-  height: 39px;
-  place-items: center;
-  border: 1px solid rgba(72, 217, 233, 0.18);
-  border-radius: 11px;
-  background: rgba(20, 149, 174, 0.15);
-  color: var(--cyan);
-  font-size: 20px;
-  transition:
-    transform 0.4s ease,
-    box-shadow 0.4s ease,
-    background 0.4s ease;
+.cardNumber {
+  color: var(--card-accent);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.9;
+  transition: transform 0.35s ease;
 }
 
-.infoCard:hover .cardIcon {
-  transform: translateZ(15px) scale(1.1);
-  background: rgba(20, 149, 174, 0.24);
-  box-shadow: 0 5px 18px rgba(72, 217, 233, 0.2);
+.infoCard:hover .cardNumber {
+  transform: translateY(-3px);
 }
 
 .infoCard h3 {
-  margin-top: 15px;
-  font-size: 15px;
-  transition: transform 0.4s ease;
-}
-
-.infoCard:hover h3 {
-  transform: translateZ(10px);
+  margin-top: 22px;
+  color: #edf1f8;
+  font-size: 17px;
+  font-weight: 650;
 }
 
 .infoCard p {
   margin-top: 10px;
-  color: var(--muted);
+  color: #aeb6c5;
   font-size: 11px;
   line-height: 1.8;
-  transition: transform 0.4s ease;
 }
 
-.infoCard:hover p {
-  transform: translateZ(5px);
+.cardAccentLine {
+  position: relative;
+  top: 12px;
+  width: 38px;
+  height: 3px;
+  flex-shrink: 0;
+  margin-top: auto;
+  border-radius: 10px;
+  background: var(--card-accent);
+  transition: width 0.35s ease;
 }
 
+.infoCard:hover .cardAccentLine {
+  width: 75px;
+}
 
 /* =========================================
    DOMAINS SECTION
 ========================================= */
 
 .domains {
-  background: #080910;
+  background: rgba(8, 9, 16, 0.84);
 }
 
 .domainGrid {
@@ -544,9 +687,6 @@
   transition: height 0.35s ease;
 }
 
-/* Hover is now only a subtle visual response.
-   It does NOT open the expanded panel. */
-
 .domainCard:hover {
   border-color: var(--domain-color);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
@@ -575,9 +715,17 @@
   width: 43px;
   height: 43px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--domain-color) 30%, transparent);
+  border: 1px solid color-mix(
+    in srgb,
+    var(--domain-color) 30%,
+    transparent
+  );
   border-radius: 12px;
-  background: color-mix(in srgb, var(--domain-color) 10%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--domain-color) 10%,
+    transparent
+  );
   color: var(--domain-color);
   font-size: 23px;
 }
@@ -636,7 +784,7 @@
   padding: 19px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: #1b1e2a;
+  background: rgba(27, 30, 42, 0.94);
 }
 
 .joinDomain a {
@@ -644,12 +792,12 @@
   color: var(--cyan);
   font-size: 10px;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .joinDomain a:hover {
   text-decoration: underline;
 }
-
 
 /* =========================================
    EXPANDED DOMAIN OVERLAY
@@ -683,9 +831,6 @@
   }
 }
 
-
-/* EXPANDED CARD */
-
 .expandedDomainCard {
   position: relative;
   display: grid;
@@ -693,7 +838,11 @@
   max-height: min(650px, 90vh);
   grid-template-columns: 0.85fr 1.15fr;
   overflow: auto;
-  border: 1px solid color-mix(in srgb, var(--domain-color) 35%, transparent);
+  border: 1px solid color-mix(
+    in srgb,
+    var(--domain-color) 35%,
+    transparent
+  );
   border-radius: 24px;
   background:
     radial-gradient(
@@ -704,7 +853,11 @@
     linear-gradient(145deg, #191d2a, #0d101a 85%);
   box-shadow:
     0 35px 100px rgba(0, 0, 0, 0.7),
-    0 0 50px color-mix(in srgb, var(--domain-color) 12%, transparent),
+    0 0 50px color-mix(
+      in srgb,
+      var(--domain-color) 12%,
+      transparent
+    ),
     inset 0 1px rgba(255, 255, 255, 0.07);
   transform-origin: center;
   animation: domainCardAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -721,7 +874,6 @@
     transform: scale(1) translateY(0);
   }
 }
-
 
 /* CLOSE BUTTON */
 
@@ -751,7 +903,6 @@
   transform: rotate(90deg);
 }
 
-
 /* LEFT SIDE VISUAL */
 
 .expandedDomainVisual {
@@ -776,7 +927,11 @@
   position: absolute;
   width: 250px;
   height: 250px;
-  border: 1px solid color-mix(in srgb, var(--domain-color) 25%, transparent);
+  border: 1px solid color-mix(
+    in srgb,
+    var(--domain-color) 25%,
+    transparent
+  );
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -784,15 +939,27 @@
     transparent 70%
   );
   box-shadow:
-    0 0 60px color-mix(in srgb, var(--domain-color) 13%, transparent),
-    inset 0 0 45px color-mix(in srgb, var(--domain-color) 10%, transparent);
+    0 0 60px color-mix(
+      in srgb,
+      var(--domain-color) 13%,
+      transparent
+    ),
+    inset 0 0 45px color-mix(
+      in srgb,
+      var(--domain-color) 10%,
+      transparent
+    );
   animation: orbPulse 4s ease-in-out infinite;
 }
 
 .expandedOrb::before,
 .expandedOrb::after {
   position: absolute;
-  border: 1px solid color-mix(in srgb, var(--domain-color) 30%, transparent);
+  border: 1px solid color-mix(
+    in srgb,
+    var(--domain-color) 30%,
+    transparent
+  );
   border-radius: 50%;
   content: "";
 }
@@ -832,12 +999,24 @@
   width: 130px;
   height: 130px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--domain-color) 40%, transparent);
+  border: 1px solid color-mix(
+    in srgb,
+    var(--domain-color) 40%,
+    transparent
+  );
   border-radius: 35px;
   background: rgba(14, 21, 36, 0.85);
   box-shadow:
-    0 0 40px color-mix(in srgb, var(--domain-color) 18%, transparent),
-    inset 0 0 30px color-mix(in srgb, var(--domain-color) 8%, transparent);
+    0 0 40px color-mix(
+      in srgb,
+      var(--domain-color) 18%,
+      transparent
+    ),
+    inset 0 0 30px color-mix(
+      in srgb,
+      var(--domain-color) 8%,
+      transparent
+    );
   color: var(--domain-color);
   font-size: 65px;
   animation: symbolFloat 4s ease-in-out infinite;
@@ -863,7 +1042,6 @@
   font-weight: 600;
   letter-spacing: 0.18em;
 }
-
 
 /* RIGHT SIDE CONTENT */
 
@@ -898,7 +1076,6 @@
   font-size: 12px;
   line-height: 1.9;
 }
-
 
 /* HIGHLIGHTS */
 
@@ -936,7 +1113,6 @@
   font-size: 12px;
 }
 
-
 /* TECHNOLOGY TAGS */
 
 .expandedTechnologies {
@@ -951,9 +1127,17 @@
 
 .technologyTags span {
   padding: 7px 10px;
-  border: 1px solid color-mix(in srgb, var(--domain-color) 23%, transparent);
+  border: 1px solid color-mix(
+    in srgb,
+    var(--domain-color) 23%,
+    transparent
+  );
   border-radius: 6px;
-  background: color-mix(in srgb, var(--domain-color) 7%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--domain-color) 7%,
+    transparent
+  );
   color: var(--domain-color);
   font-family: var(--font-geist-mono), monospace;
   font-size: 9px;
@@ -962,9 +1146,12 @@
 
 .technologyTags span:hover {
   border-color: var(--domain-color);
-  background: color-mix(in srgb, var(--domain-color) 16%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--domain-color) 16%,
+    transparent
+  );
 }
-
 
 /* EXPANDED CARD FOOTER */
 
@@ -990,9 +1177,17 @@
   align-items: center;
   gap: 8px;
   padding: 9px 12px;
-  border: 1px solid color-mix(in srgb, var(--domain-color) 35%, transparent);
+  border: 1px solid color-mix(
+    in srgb,
+    var(--domain-color) 35%,
+    transparent
+  );
   border-radius: 6px;
-  background: color-mix(in srgb, var(--domain-color) 9%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--domain-color) 9%,
+    transparent
+  );
   color: var(--domain-color);
   font-family: var(--font-geist-mono), monospace;
   font-size: 8px;
@@ -1002,10 +1197,13 @@
 }
 
 .expandedFooter button:hover {
-  background: color-mix(in srgb, var(--domain-color) 20%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--domain-color) 20%,
+    transparent
+  );
   transform: translateY(-2px);
 }
-
 
 /* =========================================
    STATISTICS
@@ -1013,7 +1211,7 @@
 
 .statistics {
   padding: 55px 0;
-  background: #11141e;
+  background: rgba(17, 20, 30, 0.88);
 }
 
 .statsGrid {
@@ -1074,97 +1272,6 @@
   font-size: 11px;
 }
 
-
-/* =========================================
-   RECENT EVENTS
-========================================= */
-
-.recentEvents {
-  background: #080910;
-}
-
-.eventsHeading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-.viewEvents {
-  padding: 10px 15px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: #171b26;
-  color: white;
-  font-size: 10px;
-  transition: 0.3s ease;
-}
-
-.viewEvents:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
-}
-
-.eventsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
-  margin-top: 30px;
-}
-
-.eventCard {
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: #1b1e2a;
-  transition: 0.3s ease;
-}
-
-.eventCard:hover {
-  border-color: rgba(72, 217, 233, 0.4);
-  transform: translateY(-5px);
-}
-
-.eventImage {
-  height: 150px;
-  overflow: hidden;
-  background: #171b26;
-}
-
-.eventImage img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.eventCard:hover .eventImage img {
-  transform: scale(1.06);
-}
-
-.eventDetails {
-  padding: 15px;
-}
-
-.eventDetails span {
-  color: var(--cyan);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
-}
-
-.eventDetails h3 {
-  margin-top: 9px;
-  font-size: 13px;
-}
-
-.eventDetails p {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.7;
-}
-
-
 /* =========================================
    TABLET RESPONSIVENESS
 ========================================= */
@@ -1179,8 +1286,12 @@
     gap: 20px;
   }
 
-  .heroText h1 {
-    font-size: 35px;
+  .heroText .headingText {
+    font-size: 62px;
+  }
+
+  .heroText .heroImageText {
+    font-size: 62px;
   }
 
   .sectionContent {
@@ -1210,7 +1321,6 @@
   }
 }
 
-
 /* =========================================
    MOBILE RESPONSIVENESS
 ========================================= */
@@ -1224,34 +1334,21 @@
     width: calc(100% - 30px);
   }
 
-  .section h2 {
+  .section h2:not(.statCard h2):not(.expandedDomainContent h2) {
     font-size: 22px;
+  }
+
+  .animatedHeading {
+    max-width: 100%;
+  }
+
+  .headingText {
+    font-size: 62px;
+    letter-spacing: -1.5px;
   }
 
   .hero {
     padding: 0 18px 45px;
-  }
-
-  .topBar {
-    height: 65px;
-  }
-
-  .brand h2 {
-    font-size: 9px;
-  }
-
-  .brand span {
-    font-size: 7px;
-  }
-
-  .logo {
-    width: 28px;
-    height: 28px;
-  }
-
-  .systemStatus {
-    padding: 6px 8px;
-    font-size: 7px;
   }
 
   .heroContent {
@@ -1260,9 +1357,14 @@
     padding-top: 45px;
   }
 
-  .heroText h1 {
-    font-size: 35px;
-    letter-spacing: -1px;
+  .heroText .headingText {
+    font-size: 57px;
+    letter-spacing: -1.3px;
+  }
+
+  .heroText .heroImageText {
+    font-size: 57px;
+    letter-spacing: -1.3px;
   }
 
   .heroText p {
@@ -1308,11 +1410,11 @@
   }
 
   .infoCard {
-    min-height: auto;
+    min-height: 180px;
   }
 
   .infoCard:hover {
-    transform: translateY(-7px) scale(1.015);
+    transform: translateY(-7px);
   }
 
   .domainGrid {
@@ -1456,28 +1558,19 @@
   .statCard p {
     font-size: 9px;
   }
-
-  .eventsHeading {
-    align-items: flex-start;
-  }
-
-  .eventsGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .eventImage {
-    height: 190px;
-  }
 }
-
 
 /* =========================================
    SMALL MOBILE SCREENS
 ========================================= */
 
 @media (max-width: 380px) {
-  .heroText h1 {
-    font-size: 29px;
+  .heroText .headingText {
+    font-size: 49px;
+  }
+
+  .heroText .heroImageText {
+    font-size: 49px;
   }
 
   .heroButtons {
@@ -1491,10 +1584,6 @@
 
   .domainGrid {
     grid-template-columns: 1fr;
-  }
-
-  .eventsHeading {
-    flex-direction: column;
   }
 
   .expandedDomainVisual {
@@ -1530,7 +1619,6 @@
   }
 }
 
-
 /* =========================================
    REDUCED MOTION ACCESSIBILITY
 ========================================= */
@@ -1542,6 +1630,27 @@
     animation: none;
   }
 
+  .headingText {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill: #f1f5f9;
+    stroke: transparent;
+  }
+
+  .heroHeadingImage,
+  .heroRevealMask,
+  .heroImageText {
+    animation: none;
+  }
+
+  .heroRevealMask {
+    transform: scaleX(1);
+  }
+
+  .heroImageText {
+    opacity: 0.95;
+  }
+
   .domainOverlay,
   .expandedDomainCard {
     animation: none;
@@ -1549,7 +1658,7 @@
 
   .domainCard,
   .infoCard,
-  .cardIcon,
+  .cardAccentLine,
   .expandedFooter button,
   .technologyTags span,
   .statCard {

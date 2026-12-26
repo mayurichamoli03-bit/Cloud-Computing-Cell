@@ -1,31 +1,363 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./page.module.css";
 import FloatingImage from "../components/FloatingImage";
 
+/* =========================================
+   ANIMATED SVG HEADING
+========================================= */
+
+function AnimatedHeading({
+  children,
+  className = "",
+  level = "h2",
+  imageReveal = false,
+}) {
+  const gradientId = useId().replace(/:/g, "");
+  const HeadingTag = level;
+  const text = String(children);
+  const viewWidth = Math.max(280, text.length * 48);
+
+  return (
+    <HeadingTag
+      className={`${styles.animatedHeading} ${imageReveal ? styles.heroRevealHeading : ""} ${className}`}
+      aria-label={text}
+    >
+      <svg
+        className={styles.headingSvg}
+        viewBox={`0 0 ${viewWidth} 100`}
+        role="img"
+        aria-hidden="true"
+        style={{ "--heading-natural-width": `${viewWidth}px` }}
+      >
+        <defs>
+          <linearGradient
+            id={`${gradientId}-stroke`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop offset="0%" stopColor="#53e1ed" />
+            <stop offset="50%" stopColor="#8c9cff" />
+            <stop offset="100%" stopColor="#c29aff" />
+          </linearGradient>
+
+          <linearGradient
+            id={`${gradientId}-hover`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="0%"
+          >
+            <stop offset="0%" stopColor="#53e1ed" />
+            <stop offset="100%" stopColor="#b99aff" />
+          </linearGradient>
+
+          {imageReveal && (
+            <pattern
+              id={`${gradientId}-hero-image`}
+              patternUnits="userSpaceOnUse"
+              width={viewWidth}
+              height="100"
+            >
+              <image
+                className={styles.heroHeadingImage}
+                href="/images/HomeHero.png"
+                x="-180"
+                y="-18"
+                width={viewWidth + 360}
+                height="136"
+                preserveAspectRatio="xMidYMid slice"
+              />
+            </pattern>
+          )}
+
+          {imageReveal && (
+            <mask
+              id={`${gradientId}-hero-mask`}
+              maskUnits="userSpaceOnUse"
+              x="0"
+              y="-10"
+              width={viewWidth}
+              height="120"
+            >
+              <rect
+                className={styles.heroRevealMask}
+                x="0"
+                y="-10"
+                width={viewWidth}
+                height="120"
+                fill="white"
+              />
+            </mask>
+          )}
+        </defs>
+
+        <text
+          className={styles.headingText}
+          x="2"
+          y="76"
+          fill="transparent"
+          stroke={`url(#${gradientId}-stroke)`}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {text}
+        </text>
+
+        {imageReveal && (
+          <text
+            className={styles.heroImageText}
+            x="2"
+            y="76"
+            fill={`url(#${gradientId}-hero-image)`}
+            stroke="rgba(83, 225, 237, 0.72)"
+            strokeWidth="0.7"
+            mask={`url(#${gradientId}-hero-mask)`}
+            aria-hidden="true"
+          >
+            {text}
+          </text>
+        )}
+      </svg>
+    </HeadingTag>
+  );
+}
+
+/* =========================================
+   STAR / CONSTELLATION BACKGROUND
+========================================= */
+
+function StarfieldBackground() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let width = 0;
+    let height = 0;
+    let animationFrame = null;
+    let stars = [];
+
+    const pointer = {
+      x: -1000,
+      y: -1000,
+      active: false,
+    };
+
+    const createStars = () => {
+      const count = Math.min(
+        150,
+        Math.max(55, Math.floor((width * height) / 11000))
+      );
+
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.35 + 0.35,
+        alpha: Math.random() * 0.55 + 0.2,
+        speed: Math.random() * 0.18 + 0.04,
+        drift: (Math.random() - 0.5) * 0.15,
+        phase: Math.random() * Math.PI * 2,
+      }));
+    };
+
+    const resizeCanvas = () => {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+      width = window.innerWidth;
+      height = window.innerHeight;
+
+      canvas.width = width * pixelRatio;
+      canvas.height = height * pixelRatio;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      createStars();
+      drawFrame(0, true);
+    };
+
+    const drawFrame = (time = 0, staticFrame = false) => {
+      context.clearRect(0, 0, width, height);
+
+      // Subtle ambient glow behind the constellation.
+      const glow = context.createRadialGradient(
+        width * 0.55,
+        height * 0.4,
+        0,
+        width * 0.55,
+        height * 0.4,
+        Math.max(width, height) * 0.75
+      );
+
+      glow.addColorStop(0, "rgba(35, 69, 125, 0.10)");
+      glow.addColorStop(0.55, "rgba(37, 35, 91, 0.045)");
+      glow.addColorStop(1, "rgba(5, 8, 18, 0)");
+
+      context.fillStyle = glow;
+      context.fillRect(0, 0, width, height);
+
+      // Move and draw stars.
+      stars.forEach((star) => {
+        if (!staticFrame && !reducedMotion) {
+          star.y -= star.speed;
+          star.x += star.drift;
+
+          if (star.y < -5) star.y = height + 5;
+          if (star.x < -5) star.x = width + 5;
+          if (star.x > width + 5) star.x = -5;
+        }
+
+        const twinkle = staticFrame
+          ? 1
+          : 0.75 + Math.sin(time * 0.001 + star.phase) * 0.25;
+
+        context.beginPath();
+        context.arc(
+          star.x,
+          star.y,
+          star.radius,
+          0,
+          Math.PI * 2
+        );
+
+        context.fillStyle = `rgba(194, 218, 255, ${
+          star.alpha * twinkle
+        })`;
+
+        context.fill();
+      });
+
+      // Connect nearby stars.
+      for (let i = 0; i < stars.length; i++) {
+        for (let j = i + 1; j < stars.length; j++) {
+          const first = stars[i];
+          const second = stars[j];
+
+          const dx = first.x - second.x;
+          const dy = first.y - second.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 125) {
+            const opacity = (1 - distance / 125) * 0.19;
+
+            context.beginPath();
+            context.moveTo(first.x, first.y);
+            context.lineTo(second.x, second.y);
+
+            context.strokeStyle = `rgba(106, 164, 224, ${opacity})`;
+            context.lineWidth = 0.65;
+            context.stroke();
+          }
+        }
+      }
+
+      // Pointer-responsive constellation connections.
+      if (pointer.active) {
+        stars.forEach((star) => {
+          const dx = star.x - pointer.x;
+          const dy = star.y - pointer.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 165) {
+            const opacity = (1 - distance / 165) * 0.35;
+
+            context.beginPath();
+            context.moveTo(star.x, star.y);
+            context.lineTo(pointer.x, pointer.y);
+            context.strokeStyle = `rgba(91, 211, 235, ${opacity})`;
+            context.lineWidth = 0.8;
+            context.stroke();
+          }
+        });
+      }
+    };
+
+    const animate = (time) => {
+      drawFrame(time);
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    const handlePointerMove = (event) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      pointer.active = true;
+    };
+
+    const handlePointerLeave = () => {
+      pointer.active = false;
+    };
+
+    resizeCanvas();
+
+    if (!reducedMotion) {
+      animationFrame = window.requestAnimationFrame(animate);
+      window.addEventListener("pointermove", handlePointerMove);
+      window.addEventListener("pointerleave", handlePointerLeave);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    return () => {
+      if (animationFrame) {
+        window.cancelAnimationFrame(animationFrame);
+      }
+
+      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerleave", handlePointerLeave);
+    };
+  }, []);
+
+  return (
+    <div className={styles.starfield} aria-hidden="true">
+      <canvas ref={canvasRef} />
+    </div>
+  );
+}
+
+/* =========================================
+   HOMEPAGE CONTENT
+========================================= */
+
 const missionCards = [
   {
-    icon: "✦",
+    number: "01",
     title: "Innovation",
     description:
       "Exploring emerging cloud-native patterns, AI models, and modern software architectures through hands-on experimentation.",
+    color: "#54D5ED",
   },
   {
-    icon: "♧",
+    number: "02",
     title: "Collaboration",
     description:
       "Cross-disciplinary engineering teams uniting developers, cloud architects, security researchers, and product designers.",
+    color: "#B9A4FF",
   },
   {
-    icon: "⬡",
+    number: "03",
     title: "Learning",
     description:
       "Structured mentorship, peer code reviews, and technical workshops designed to turn curiosity into engineering mastery.",
+    color: "#E9B875",
   },
 ];
 
@@ -135,24 +467,18 @@ const domains = [
 ];
 
 const statistics = [
-  {
-    label: "Total Followers",
-    target: 1300,
-  },
-  {
-    label: "Society Members",
-    target: 40,
-  },
-  {
-    label: "Events Organized",
-    target: 30,
-  },
+  { label: "Total Followers", target: 1300 },
+  { label: "Society Members", target: 40 },
+  { label: "Events Organized", target: 30 },
 ];
 
 export default function HomePage() {
   const pageRef = useRef(null);
   const statsRef = useRef(null);
   const [activeDomain, setActiveDomain] = useState(null);
+
+  // Starfield backdrop and heading animation are independent
+  // of the existing section animations.
 
   // Close the expanded domain panel with Escape.
   useEffect(() => {
@@ -217,7 +543,6 @@ export default function HomePage() {
         );
       };
 
-      // HERO
       gsap.fromTo(
         q("heroText"),
         {
@@ -252,23 +577,9 @@ export default function HomePage() {
         }
       );
 
-      // ABOUT
-      revealSection(
-        `${q("about")} ${q("sectionContent")}`,
-        "right"
-      );
-
-      // FACULTY
-      revealSection(
-        `${q("faculty")} ${q("sectionContent")}`,
-        "left"
-      );
-
-      // MISSION
-      revealSection(
-        `${q("mission")} ${q("sectionContent")}`,
-        "right"
-      );
+      revealSection(`${q("about")} ${q("sectionContent")}`, "right");
+      revealSection(`${q("faculty")} ${q("sectionContent")}`, "left");
+      revealSection(`${q("mission")} ${q("sectionContent")}`, "right");
 
       gsap.fromTo(
         q("infoCard"),
@@ -292,11 +603,7 @@ export default function HomePage() {
         }
       );
 
-      // DOMAINS
-      revealSection(
-        `${q("domains")} ${q("sectionContent")}`,
-        "left"
-      );
+      revealSection(`${q("domains")} ${q("sectionContent")}`, "left");
 
       gsap.fromTo(
         q("domainCard"),
@@ -320,7 +627,6 @@ export default function HomePage() {
         }
       );
 
-      // STATISTICS SECTION
       revealSection(
         `${q("statistics")} ${q("sectionContent")}`,
         "right"
@@ -358,9 +664,7 @@ export default function HomePage() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const elements = statsRef.current?.querySelectorAll(
-      "[data-count]"
-    );
+    const elements = statsRef.current?.querySelectorAll("[data-count]");
 
     if (!elements?.length) return;
 
@@ -371,7 +675,6 @@ export default function HomePage() {
     const ctx = gsap.context(() => {
       elements.forEach((element) => {
         const target = Number(element.dataset.count);
-
         const counter = { value: 0 };
 
         if (prefersReducedMotion) {
@@ -404,37 +707,15 @@ export default function HomePage() {
 
   return (
     <main className={styles.page} ref={pageRef}>
+      <StarfieldBackground />
+
       {/* HERO SECTION */}
       <section className={styles.hero} id="home">
-        <div className={styles.topBar}>
-          <div className={styles.brand}>
-            <img
-              src="/cloud-computing-cell-logo.png"
-              alt="CCC Logo"
-              className={styles.logo}
-            />
-
-            <div>
-              <h2>CLOUD COMPUTING CELL</h2>
-              <span>THINK. DEVELOP. DEPLOY.</span>
-            </div>
-          </div>
-
-          <div className={styles.systemStatus}>
-            <span className={styles.statusDot}></span>
-            PL-01 // HOME
-          </div>
-        </div>
-
         <div className={styles.heroContent}>
           <div className={styles.heroText}>
-            <span className={styles.eyebrow}>
-              ◉ CLOUD COMPUTING CELL // EST.
-            </span>
-
-            <h1>
+            <AnimatedHeading level="h1" imageReveal>
               THINK. DEVELOP. DEPLOY.
-            </h1>
+            </AnimatedHeading>
 
             <p>
               A college technical society advancing cloud architecture,
@@ -444,7 +725,7 @@ export default function HomePage() {
 
             <div className={styles.heroButtons}>
               <a href="#about" className={styles.primaryButton}>
-                ◉ &nbsp; Explore Our Society
+                Explore Our Society
               </a>
 
               <Link href="/events" className={styles.secondaryButton}>
@@ -475,9 +756,9 @@ export default function HomePage() {
       <section className={`${styles.section} ${styles.about}`} id="about">
         <div className={styles.sectionContent}>
           <div className={styles.aboutText}>
-            <span className={styles.sectionLabel}>01 // OVERVIEW</span>
-
-            <h2>About Cloud Computing Cell</h2>
+            <AnimatedHeading>
+              About Cloud Computing Cell
+            </AnimatedHeading>
 
             <p>
               Cloud Computing Cell is a student-driven engineering
@@ -504,9 +785,7 @@ export default function HomePage() {
       {/* FACULTY COORDINATOR SECTION */}
       <section className={`${styles.section} ${styles.faculty}`}>
         <div className={styles.sectionContent}>
-          <span className={styles.sectionLabel}>02 // GUIDANCE</span>
-
-          <h2>Our Faculty Coordinator</h2>
+          <AnimatedHeading>Our Faculty Coordinator</AnimatedHeading>
 
           <div className={styles.facultyCard}>
             <FloatingImage
@@ -537,11 +816,7 @@ export default function HomePage() {
       {/* MISSION AND VISION SECTION */}
       <section className={`${styles.section} ${styles.mission}`}>
         <div className={styles.sectionContent}>
-          <span className={styles.sectionLabel}>
-            03 // MISSION & VISION
-          </span>
-
-          <h2>A Community of Innovators</h2>
+          <AnimatedHeading>A Community of Innovators</AnimatedHeading>
 
           <p className={styles.sectionDescription}>
             Our vision is to cultivate technically fearless builders who
@@ -550,12 +825,18 @@ export default function HomePage() {
 
           <div className={styles.threeColumnGrid}>
             {missionCards.map((card) => (
-              <div className={styles.infoCard} key={card.title}>
-                <div className={styles.cardIcon}>{card.icon}</div>
+              <div
+                className={styles.infoCard}
+                key={card.title}
+                style={{ "--card-accent": card.color }}
+              >
+                <div className={styles.cardNumber}>{card.number}</div>
 
                 <h3>{card.title}</h3>
 
                 <p>{card.description}</p>
+
+                <div className={styles.cardAccentLine}></div>
               </div>
             ))}
           </div>
@@ -565,11 +846,7 @@ export default function HomePage() {
       {/* DOMAINS SECTION */}
       <section className={`${styles.section} ${styles.domains}`}>
         <div className={styles.sectionContent}>
-          <span className={styles.sectionLabel}>
-            04 // SPECIALIZATIONS
-          </span>
-
-          <h2>Explore Our Domains</h2>
+          <AnimatedHeading>Explore Our Domains</AnimatedHeading>
 
           <p className={styles.sectionDescription}>
             Discover the technologies, ideas, and communities driving
