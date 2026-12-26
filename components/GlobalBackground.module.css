@@ -1,0 +1,42 @@
+.backdrop {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #050812;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ambientWash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 68% 36% at 50% -4%,
+      rgba(124, 58, 237, 0.16),
+      transparent 65%
+    ),
+    radial-gradient(
+      circle at 14% 44%,
+      rgba(56, 189, 248, 0.075),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 86% 68%,
+      rgba(168, 85, 247, 0.09),
+      transparent 42%
+    );
+}

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import styles from "./GlobalBackground.module.css";
 
-export default function ContactBackdrop({ className }) {
+export default function GlobalBackground({ className }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
 
@@ -221,9 +222,16 @@ export default function ContactBackdrop({ className }) {
     };
   }, []);
 
+  const backdropClassName = className
+    ? `${styles.backdrop} ${className}`
+    : styles.backdrop;
+
   return (
-    <div ref={containerRef} aria-hidden="true" className={className}>
-      <canvas ref={canvasRef} style={{ width: "100%", height: "100%" }} />
-    </div>
+    <>
+      <div ref={containerRef} aria-hidden="true" className={backdropClassName}>
+        <canvas ref={canvasRef} className={styles.canvas} />
+      </div>
+      <div className={styles.ambientWash} aria-hidden="true" />
+    </>
   );
 }

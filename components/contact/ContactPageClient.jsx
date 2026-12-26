@@ -1,4 +1,4 @@
-import ContactBackdrop from "./ContactBackdrop";
+import GlobalBackground from "../GlobalBackground";
 import ContactForm from "./ContactForm";
 import ContactHeader from "./ContactHeader";
 import ContactInfoCards from "./ContactInfoCards";
@@ -7,8 +7,7 @@ import styles from "./Contact.module.css";
 export default function ContactPageClient() {
   return (
     <div className={styles.wrapper}>
-      <ContactBackdrop className={styles.backdrop} />
-      <div className={styles.ambientWash} aria-hidden="true" />
+      <GlobalBackground />
 
       <main className={styles.main}>
         <ContactHeader />
