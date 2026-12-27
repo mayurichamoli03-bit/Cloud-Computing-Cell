@@ -9,20 +9,11 @@
   --purple: #9b70ff;
 
   min-height: 100vh;
+  position: relative;
+  z-index: 1;
   overflow: hidden;
   color: var(--text);
-  background:
-    radial-gradient(
-      ellipse at 15% 8%,
-      rgba(76, 125, 255, 0.09),
-      transparent 35%
-    ),
-    radial-gradient(
-      ellipse at 85% 30%,
-      rgba(155, 112, 255, 0.07),
-      transparent 32%
-    ),
-    var(--page-bg);
+  background: transparent;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -38,13 +29,9 @@
   isolation: isolate;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 
-  background:
-    radial-gradient(
-      ellipse at 75% 40%,
-      rgba(76, 125, 255, 0.13),
-      transparent 45%
-    ),
-    linear-gradient(115deg, #151923, #0b0d13 75%);
+  justify-content: center;
+  text-align: center;
+  background: transparent;
 }
 
 .hero::before {
@@ -68,12 +55,14 @@
   width: 100%;
   max-width: 950px;
   margin: 0 auto;
+  text-align: center;
 }
 
 .heroTitle {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   margin: 0;
   font-size: clamp(35px, 5.2vw, 66px);
   font-weight: 800;
@@ -149,7 +138,7 @@
 
 .heroDescription {
   max-width: 520px;
-  margin-top: 20px;
+  margin: 20px auto 0;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.8;
@@ -174,7 +163,7 @@
 .featuredSection {
   padding: 58px 5% 48px;
   overflow: hidden;
-  background: rgba(17, 20, 30, 0.92);
+  background: transparent;
 }
 
 .carousel {
@@ -293,11 +282,11 @@
 
 .contentSection {
   padding: 65px 8%;
-  background: rgba(11, 13, 19, 0.78);
+  background: transparent;
 }
 
 .contentSection:nth-of-type(even) {
-  background: rgba(17, 20, 30, 0.88);
+  background: transparent;
 }
 
 .sectionHeading {
@@ -355,6 +344,8 @@
 
 .pastCard {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
@@ -377,43 +368,70 @@
 
 .pastImage {
   position: relative;
+  display: grid;
   height: 175px;
+  place-items: center;
   overflow: hidden;
-  background:
-    linear-gradient(135deg, #293b54, #151d30 65%, #26304c);
-  background-position: center;
-  background-size: cover;
-  transition: background-size 400ms ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    filter 350ms ease,
+    transform 350ms ease;
 }
 
-.pastImage::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: linear-gradient(
-    180deg,
-    rgba(8, 9, 16, 0.05),
-    rgba(8, 9, 16, 0.42)
-  );
-  transition: opacity 300ms ease;
+.pastCard:nth-child(1) .pastImage {
+  background: linear-gradient(135deg, #c7b6ea 0%, #a99bd8 55%, #7f94c7 100%);
 }
 
-.pastCard:hover .pastImage::after {
-  opacity: 0.65;
+.pastCard:nth-child(2) .pastImage {
+  background: linear-gradient(135deg, #b9d9ef 0%, #9abed8 55%, #9ba8d6 100%);
 }
 
-.imageNumber {
-  position: absolute;
-  z-index: 1;
-  top: 12px;
-  right: 13px;
-  color: rgba(255, 255, 255, 0.85);
-  font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 0.1em;
+.pastCard:nth-child(3) .pastImage {
+  background: linear-gradient(135deg, #bfe3d2 0%, #96ccb7 55%, #82b5af 100%);
+}
+
+.pastCard:nth-child(4) .pastImage {
+  background: linear-gradient(135deg, #efc2ba 0%, #dfa8a7 55%, #c99bb7 100%);
+}
+
+.pastCard:nth-child(5) .pastImage {
+  background: linear-gradient(135deg, #f2d39a 0%, #dfb88d 55%, #c9a5a0 100%);
+}
+
+.bannerLabel {
+  display: inline-flex;
+  min-width: 58%;
+  max-width: calc(100% - 36px);
+  min-height: 64px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 10px 28px rgba(58, 62, 96, 0.12),
+    inset 0 1px rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(48, 48, 78, 0.18);
+  backdrop-filter: blur(7px);
+  transition:
+    transform 350ms ease,
+    background 350ms ease;
+}
+
+.pastCard:hover .bannerLabel {
+  background: rgba(255, 255, 255, 0.24);
+  transform: scale(1.025);
 }
 
 .pastContent {
+  flex: 1;
   padding: 18px;
 }
 
@@ -424,23 +442,18 @@
   letter-spacing: 0.08em;
 }
 
-.pastContent h3 {
-  margin-top: 9px;
-  font-size: 16px;
-  font-weight: 750;
-  letter-spacing: 0.025em;
-  transition: color 250ms ease;
-}
-
-.pastCard:hover .pastContent h3 {
-  color: var(--cyan);
-}
-
 .pastContent p {
   margin-top: 9px;
   color: var(--muted);
   font-size: 11px;
   line-height: 1.7;
+}
+
+.pastCard:nth-child(5) .bannerLabel {
+  min-width: 72%;
+  padding: 12px 14px;
+  font-size: clamp(18px, 1.9vw, 24px);
+  white-space: nowrap;
 }
 
 /* EVENT CATEGORIES */

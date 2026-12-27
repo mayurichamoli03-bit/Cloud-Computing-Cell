@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./page.module.css";
 import FloatingImage from "../components/FloatingImage";
+import GlobalBackground from "../components/GlobalBackground";
 
 /* =========================================
    ANIMATED SVG HEADING
@@ -21,7 +22,9 @@ function AnimatedHeading({
   const gradientId = useId().replace(/:/g, "");
   const HeadingTag = level;
   const text = String(children);
-  const viewWidth = Math.max(280, text.length * 48);
+  const viewWidth = imageReveal
+    ? 520
+    : Math.max(280, text.length * 48);
 
   return (
     <HeadingTag
@@ -30,7 +33,7 @@ function AnimatedHeading({
     >
       <svg
         className={styles.headingSvg}
-        viewBox={`0 0 ${viewWidth} 100`}
+        viewBox={`0 0 ${viewWidth} 112`}
         role="img"
         aria-hidden="true"
         style={{ "--heading-natural-width": `${viewWidth}px` }}
@@ -64,15 +67,15 @@ function AnimatedHeading({
               id={`${gradientId}-hero-image`}
               patternUnits="userSpaceOnUse"
               width={viewWidth}
-              height="100"
+              height="112"
             >
               <image
                 className={styles.heroHeadingImage}
                 href="/images/HomeHero.png"
                 x="-180"
-                y="-18"
+                y="-22"
                 width={viewWidth + 360}
-                height="136"
+                height="156"
                 preserveAspectRatio="xMidYMid slice"
               />
             </pattern>
@@ -83,16 +86,16 @@ function AnimatedHeading({
               id={`${gradientId}-hero-mask`}
               maskUnits="userSpaceOnUse"
               x="0"
-              y="-10"
+              y="-12"
               width={viewWidth}
-              height="120"
+              height="132"
             >
               <rect
                 className={styles.heroRevealMask}
                 x="0"
-                y="-10"
+                y="-12"
                 width={viewWidth}
-                height="120"
+                height="132"
                 fill="white"
               />
             </mask>
@@ -102,7 +105,9 @@ function AnimatedHeading({
         <text
           className={styles.headingText}
           x="2"
-          y="76"
+          y="86"
+          textLength={imageReveal ? viewWidth - 4 : undefined}
+          lengthAdjust={imageReveal ? "spacingAndGlyphs" : undefined}
           fill="transparent"
           stroke={`url(#${gradientId}-stroke)`}
           strokeWidth="1.5"
@@ -116,7 +121,9 @@ function AnimatedHeading({
           <text
             className={styles.heroImageText}
             x="2"
-            y="76"
+            y="86"
+            textLength={imageReveal ? viewWidth - 4 : undefined}
+            lengthAdjust={imageReveal ? "spacingAndGlyphs" : undefined}
             fill={`url(#${gradientId}-hero-image)`}
             stroke="rgba(83, 225, 237, 0.72)"
             strokeWidth="0.7"
@@ -128,208 +135,6 @@ function AnimatedHeading({
         )}
       </svg>
     </HeadingTag>
-  );
-}
-
-/* =========================================
-   STAR / CONSTELLATION BACKGROUND
-========================================= */
-
-function StarfieldBackground() {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const context = canvas.getContext("2d");
-    if (!context) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    let width = 0;
-    let height = 0;
-    let animationFrame = null;
-    let stars = [];
-
-    const pointer = {
-      x: -1000,
-      y: -1000,
-      active: false,
-    };
-
-    const createStars = () => {
-      const count = Math.min(
-        150,
-        Math.max(55, Math.floor((width * height) / 11000))
-      );
-
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 1.35 + 0.35,
-        alpha: Math.random() * 0.55 + 0.2,
-        speed: Math.random() * 0.18 + 0.04,
-        drift: (Math.random() - 0.5) * 0.15,
-        phase: Math.random() * Math.PI * 2,
-      }));
-    };
-
-    const resizeCanvas = () => {
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-      width = window.innerWidth;
-      height = window.innerHeight;
-
-      canvas.width = width * pixelRatio;
-      canvas.height = height * pixelRatio;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-      createStars();
-      drawFrame(0, true);
-    };
-
-    const drawFrame = (time = 0, staticFrame = false) => {
-      context.clearRect(0, 0, width, height);
-
-      // Subtle ambient glow behind the constellation.
-      const glow = context.createRadialGradient(
-        width * 0.55,
-        height * 0.4,
-        0,
-        width * 0.55,
-        height * 0.4,
-        Math.max(width, height) * 0.75
-      );
-
-      glow.addColorStop(0, "rgba(35, 69, 125, 0.10)");
-      glow.addColorStop(0.55, "rgba(37, 35, 91, 0.045)");
-      glow.addColorStop(1, "rgba(5, 8, 18, 0)");
-
-      context.fillStyle = glow;
-      context.fillRect(0, 0, width, height);
-
-      // Move and draw stars.
-      stars.forEach((star) => {
-        if (!staticFrame && !reducedMotion) {
-          star.y -= star.speed;
-          star.x += star.drift;
-
-          if (star.y < -5) star.y = height + 5;
-          if (star.x < -5) star.x = width + 5;
-          if (star.x > width + 5) star.x = -5;
-        }
-
-        const twinkle = staticFrame
-          ? 1
-          : 0.75 + Math.sin(time * 0.001 + star.phase) * 0.25;
-
-        context.beginPath();
-        context.arc(
-          star.x,
-          star.y,
-          star.radius,
-          0,
-          Math.PI * 2
-        );
-
-        context.fillStyle = `rgba(194, 218, 255, ${
-          star.alpha * twinkle
-        })`;
-
-        context.fill();
-      });
-
-      // Connect nearby stars.
-      for (let i = 0; i < stars.length; i++) {
-        for (let j = i + 1; j < stars.length; j++) {
-          const first = stars[i];
-          const second = stars[j];
-
-          const dx = first.x - second.x;
-          const dy = first.y - second.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 125) {
-            const opacity = (1 - distance / 125) * 0.19;
-
-            context.beginPath();
-            context.moveTo(first.x, first.y);
-            context.lineTo(second.x, second.y);
-
-            context.strokeStyle = `rgba(106, 164, 224, ${opacity})`;
-            context.lineWidth = 0.65;
-            context.stroke();
-          }
-        }
-      }
-
-      // Pointer-responsive constellation connections.
-      if (pointer.active) {
-        stars.forEach((star) => {
-          const dx = star.x - pointer.x;
-          const dy = star.y - pointer.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 165) {
-            const opacity = (1 - distance / 165) * 0.35;
-
-            context.beginPath();
-            context.moveTo(star.x, star.y);
-            context.lineTo(pointer.x, pointer.y);
-            context.strokeStyle = `rgba(91, 211, 235, ${opacity})`;
-            context.lineWidth = 0.8;
-            context.stroke();
-          }
-        });
-      }
-    };
-
-    const animate = (time) => {
-      drawFrame(time);
-      animationFrame = window.requestAnimationFrame(animate);
-    };
-
-    const handlePointerMove = (event) => {
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
-      pointer.active = true;
-    };
-
-    const handlePointerLeave = () => {
-      pointer.active = false;
-    };
-
-    resizeCanvas();
-
-    if (!reducedMotion) {
-      animationFrame = window.requestAnimationFrame(animate);
-      window.addEventListener("pointermove", handlePointerMove);
-      window.addEventListener("pointerleave", handlePointerLeave);
-    }
-
-    window.addEventListener("resize", resizeCanvas);
-
-    return () => {
-      if (animationFrame) {
-        window.cancelAnimationFrame(animationFrame);
-      }
-
-      window.removeEventListener("resize", resizeCanvas);
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerleave", handlePointerLeave);
-    };
-  }, []);
-
-  return (
-    <div className={styles.starfield} aria-hidden="true">
-      <canvas ref={canvasRef} />
-    </div>
   );
 }
 
@@ -363,8 +168,7 @@ const missionCards = [
 
 const domains = [
   {
-    icon: "☁",
-    symbol: "CLOUD / 01",
+    imageSrc: "/images/cloudcomputing.png",
     title: "Cloud Computing",
     description:
       "Distributed infrastructure, containers, Kubernetes, serverless compute, and multi-cloud architecture.",
@@ -380,8 +184,7 @@ const domains = [
     color: "#48d9e9",
   },
   {
-    icon: "◎",
-    symbol: "DEVELOPMENT / 02",
+    imageSrc: "/images/webdev.png",
     title: "Web Development",
     description:
       "Modern full-stack web applications, scalable APIs, edge rendering, and high-performance interfaces.",
@@ -397,8 +200,7 @@ const domains = [
     color: "#8b9cff",
   },
   {
-    icon: "▯",
-    symbol: "MOBILE / 03",
+    imageSrc: "/images/appdev.png",
     title: "App Development",
     description:
       "Cross-platform and native mobile experiences engineered with responsive state and cloud sync.",
@@ -414,8 +216,7 @@ const domains = [
     color: "#b38cff",
   },
   {
-    icon: "✺",
-    symbol: "INTELLIGENCE / 04",
+    imageSrc: "/images/aiml.png",
     title: "Artificial Intelligence & ML",
     description:
       "Applied machine learning, neural networks, LLM tooling, and scalable MLOps inference pipelines.",
@@ -431,8 +232,7 @@ const domains = [
     color: "#e6a5ff",
   },
   {
-    icon: "⬡",
-    symbol: "DESIGN / 05",
+    imageSrc: "/images/uiuxdesign.png",
     title: "UI/UX Design",
     description:
       "Design systems, interface prototyping, visual identity, and user-centered product architecture.",
@@ -448,8 +248,7 @@ const domains = [
     color: "#f4b86a",
   },
   {
-    icon: "</>",
-    symbol: "ALGORITHMS / 06",
+    imageSrc: "/images/competitiveprog.png",
     title: "Competitive Programming",
     description:
       "Algorithmic problem solving, data structures, and high-efficiency systems coding.",
@@ -707,8 +506,7 @@ export default function HomePage() {
 
   return (
     <main className={styles.page} ref={pageRef}>
-      <StarfieldBackground />
-
+      <GlobalBackground />
       {/* HERO SECTION */}
       <section className={styles.hero} id="home">
         <div className={styles.heroContent}>
@@ -718,9 +516,11 @@ export default function HomePage() {
             </AnimatedHeading>
 
             <p>
-              A college technical society advancing cloud architecture,
-              artificial intelligence, software engineering, and
-              collaborative open-source innovation.
+              The Cloud Computing Cell at Ajay Kumar Garg Engineering College, established in February 2016.
+
+It Provides students with exposure to the latest cloud technologies, enhancing their skills for better placement and research opportunities.
+
+It offers a platform for managing and deploying cloud services, helping students stay competitive in the job market. The Cell is coordinated by Mr. Santosh Kumar Mishra from the IT Department, who guide students in their academin and professional development.
             </p>
 
             <div className={styles.heroButtons}>
@@ -743,10 +543,6 @@ export default function HomePage() {
                 alt="A person working on a laptop while sitting on a cloud"
               />
 
-              <div className={styles.cloudOverlay}>
-                <span>NET-TOPOLOGY // ACTIVE</span>
-                <span>CLOUD NODES</span>
-              </div>
             </div>
           </div>
         </div>
@@ -761,9 +557,7 @@ export default function HomePage() {
             </AnimatedHeading>
 
             <p>
-              Cloud Computing Cell is a student-driven engineering
-              collective dedicated to bridging academic fundamentals
-              with production-grade cloud, AI, and software technologies.
+              We are a team with vibrant mix of individuals from diverse backgrounds, each bringing unique skills and a shared passion for technology. we collaborate to explore and innovate in the fields of Web Development, Machine Learning, Cloud Computing, and UI/UX Design.We believe in supporting one another, sharing knowledge, and working together on real-world projects With a strong focus on growth and collaboration, we aim to empower every member to reach their full potential in the ever-evolving tech landscape.
             </p>
 
             <p>
@@ -865,7 +659,13 @@ export default function HomePage() {
               >
                 <div className={styles.domainCardTop}>
                   <span className={styles.domainIcon}>
-                    {domain.icon}
+                    {domain.imageSrc ? (
+                      <img
+                        src={domain.imageSrc}
+                        alt=""
+                        className={styles.domainImage}
+                      />
+                    ) : null}
                   </span>
 
                   <span className={styles.domainNumber}>
@@ -934,10 +734,13 @@ export default function HomePage() {
 
             <div className={styles.expandedDomainVisual}>
               <div className={styles.expandedOrb}></div>
-
-              <span className={styles.expandedSymbol}>
-                {domains[activeDomain].icon}
-              </span>
+              {domains[activeDomain].imageSrc ? (
+                <img
+                  src={domains[activeDomain].imageSrc}
+                  alt=""
+                  className={styles.expandedSymbolImage}
+                />
+              ) : null}
 
               <span className={styles.expandedVisualLabel}>
                 {domains[activeDomain].symbol}
@@ -945,9 +748,6 @@ export default function HomePage() {
             </div>
 
             <div className={styles.expandedDomainContent}>
-              <span className={styles.expandedEyebrow}>
-                CLOUD COMPUTING CELL / DOMAIN EXPLORER
-              </span>
 
               <h2 id="expanded-domain-title">
                 {domains[activeDomain].title}

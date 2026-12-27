@@ -17,9 +17,19 @@
   width: 100%;
   min-height: 100vh;
   overflow-x: clip;
-  background: var(--bg-dark);
+  background: transparent;
   color: var(--text);
   font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+.heroText .headingText,
+.heroText .heroImageText {
+  font-size: 78px;
+}
+
+.heroText .headingSvg {
+  min-height: 96px;
+  overflow: visible;
 }
 
 .page img {
@@ -30,33 +40,6 @@
 /* =========================================
    ANIMATED STARFIELD BACKGROUND
 ========================================= */
-
-.starfield {
-  position: fixed;
-  z-index: 0;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse at 75% 20%,
-      rgba(48, 65, 133, 0.12),
-      transparent 42%
-    ),
-    radial-gradient(
-      ellipse at 20% 75%,
-      rgba(31, 106, 137, 0.08),
-      transparent 40%
-    );
-}
-
-.starfield canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 
 /* Keep all page content above the background. */
 .page > section {
@@ -277,13 +260,7 @@
   min-height: 490px;
   padding: 0 45px 65px;
   border-bottom: 1px solid var(--border);
-  background:
-    radial-gradient(
-      ellipse at 70% 50%,
-      rgba(20, 72, 112, 0.12),
-      transparent 40%
-    ),
-    rgba(8, 9, 16, 0.78);
+  background: transparent;
 }
 
 .heroContent {
@@ -389,22 +366,20 @@
   z-index: 1;
   width: 100%;
   max-width: 360px;
-  overflow: hidden;
-  padding: 9px;
-  border: 1px solid rgba(111, 153, 190, 0.22);
-  border-radius: 20px;
-  background: linear-gradient(145deg, #192331, #0d111c);
-  box-shadow:
-    0 0 30px rgba(35, 109, 177, 0.15),
-    inset 0 1px rgba(255, 255, 255, 0.08);
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   animation: floating 5s ease-in-out infinite;
 }
 
 .cloudCard img {
   width: 100%;
-  height: 190px;
-  border-radius: 12px;
-  object-fit: cover;
+  height: auto;
+  border-radius: 0;
+  object-fit: contain;
 }
 
 .cloudOverlay {
@@ -436,7 +411,7 @@
 ========================================= */
 
 .about {
-  background: rgba(17, 20, 30, 0.88);
+  background: transparent;
 }
 
 .about .sectionContent {
@@ -476,7 +451,7 @@
 ========================================= */
 
 .faculty {
-  background: rgba(8, 9, 16, 0.82);
+  background: transparent;
 }
 
 .facultyCard {
@@ -534,7 +509,7 @@
 ========================================= */
 
 .mission {
-  background: rgba(17, 20, 30, 0.88);
+  background: transparent;
 }
 
 .threeColumnGrid {
@@ -638,7 +613,7 @@
 ========================================= */
 
 .domains {
-  background: rgba(8, 9, 16, 0.84);
+  background: transparent;
 }
 
 .domainGrid {
@@ -715,6 +690,7 @@
   width: 43px;
   height: 43px;
   place-items: center;
+  overflow: hidden;
   border: 1px solid color-mix(
     in srgb,
     var(--domain-color) 30%,
@@ -728,6 +704,20 @@
   );
   color: var(--domain-color);
   font-size: 23px;
+}
+
+.domainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.expandedSymbolImage {
+  position: relative;
+  z-index: 2;
+  width: 42%;
+  max-height: 75%;
+  object-fit: contain;
 }
 
 .domainNumber {
@@ -1211,7 +1201,7 @@
 
 .statistics {
   padding: 55px 0;
-  background: rgba(17, 20, 30, 0.88);
+  background: transparent;
 }
 
 .statsGrid {
@@ -1380,7 +1370,7 @@
   }
 
   .cloudCard img {
-    height: 190px;
+    height: auto;
   }
 
   .about .sectionContent {
