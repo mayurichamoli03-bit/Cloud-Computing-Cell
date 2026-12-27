@@ -1,10 +1,12 @@
 import ContactPageClient from "../../components/contact/ContactPageClient";
+import { createPageMetadata } from "../../config/siteMetadata";
 
-export const metadata = {
-  title: "Contact Us | Cloud Computing Cell, AKGEC",
+export const metadata = createPageMetadata({
+  title: "Contact Us",
   description:
-    "Reach out to Cloud Computing Cell, AKGEC — Phone, 3rd Floor CSIT Block address, official email, and direct message form.",
-};
+    "Contact Cloud Computing Cell (CCC), AKGEC about workshops, events, and technical collaborations.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return <ContactPageClient />;

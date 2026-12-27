@@ -1,13 +1,15 @@
 import Link from "next/link";
+import { createPageMetadata } from "../../config/siteMetadata";
 import styles from "./register.module.css";
 
 const NIMBUS_REGISTER_URL = "https://nimbus-30.vercel.app/register/embed";
 
-export const metadata = {
-  title: "Register | Cloud Computing Cell, AKGEC",
+export const metadata = createPageMetadata({
+  title: "Register for NIMBUS 3.0",
   description:
     "Register for NIMBUS 3.0 through the live Nimbus registration portal.",
-};
+  path: "/register",
+});
 
 export default function RegisterPage() {
   return (

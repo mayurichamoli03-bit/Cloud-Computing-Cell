@@ -606,7 +606,7 @@ export const TEAM_YEARS = [
     heading: "Alumni Network",
     batch: "Graduated Batches",
     description:
-      "Honoring past contributors and mentors who shaped Illuminate Society.",
+      "Honoring past contributors and mentors who shaped Cloud Computing Cell at AKGEC.",
     members: [],
     batches: [
       {

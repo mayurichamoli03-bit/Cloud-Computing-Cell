@@ -1,6 +1,14 @@
 import Link from "next/link";
 import EventsCarousel from "../../components/events/EventsCarousel";
+import { createPageMetadata } from "../../config/siteMetadata";
 import styles from "./events.module.css";
+
+export const metadata = createPageMetadata({
+  title: "Events",
+  description:
+    "Explore Cloud Computing Cell events at AKGEC, including workshops, hackathons, technical sessions, and competitions.",
+  path: "/events",
+});
 
 const pastEvents = [
   {
@@ -8,35 +16,35 @@ const pastEvents = [
     description:
       "The Cloud Computing Cell, the technical society under the IT Department, successfully organized DevClash, an event designed exclusively for 2nd-year students to showcase their front-end development skills in web and app development.",
     date: "6th December 2024",
-    image: "/images/events/past-event-1.jpg",
+    image: "/images/DEVCLASH.png",
   },
   {
     title: "NIMBUS",
     description:
       "The Cloud Computing Cell successfully conducted NIMBUS, a hands-on introductory workshop covering Git & GitHub, Cloud Computing, Python Programming, Docker, and Machine Learning.",
     date: "24th & 25th May 2024",
-    image: "/images/events/past-event-2.jpg",
+    image: "/images/NIMBUS.png",
   },
   {
     title: "REACT-ION",
     description:
       "Cloud Computing Cell conducted React-ion, a hands-on workshop on the fundamentals of HTML, CSS, and the React framework.",
     date: "10th & 11th June 2023",
-    image: "/images/events/past-event-3.jpg",
+    image: null,
   },
    {
     title: "TECHBUZZ",
     description:
       "The Cloud Computing Cell successfully organized an engaging and insightful event, “TechBuzz, which featured Rohit Negi, a renowned YouTuber, tech enthusiast, and industry expert.",
     date: "15th December 2023",
-    image: "/images/events/past-event-5.jpg",
+    image: null,
   },
   {
     title: "CLOUDSPLORE",
     description:
       "The Cloud Computing Cell has conducted a workshop from 28th to 29th April 2022 titled as “CloudSplore” . The workshop was conducted under the guidance of Dr. Parneet Kaur and Dr. Abhilasha Singh .",
     date: "28th & 29th April 2022",
-    image: "/images/events/past-event-4.jpg",
+    image: null,
   },
  
 ];
@@ -100,7 +108,9 @@ export default function EventsPage() {
               <div
                 className={styles.pastImage}
                 style={{
-                  backgroundImage: `linear-gradient(135deg, rgba(30, 46, 70, 0.2), rgba(15, 20, 35, 0.5)), url("${event.image}")`,
+                  backgroundImage: event.image
+                    ? `linear-gradient(135deg, rgba(30, 46, 70, 0.2), rgba(15, 20, 35, 0.5)), url("${event.image}")`
+                    : undefined,
                 }}
               >
                 <span className={styles.imageNumber}>
