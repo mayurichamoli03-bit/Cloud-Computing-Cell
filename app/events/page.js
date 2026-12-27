@@ -1,5 +1,6 @@
 import Link from "next/link";
 import EventsCarousel from "../../components/events/EventsCarousel";
+import GlobalBackground from "../../components/GlobalBackground";
 import styles from "./events.module.css";
 
 const pastEvents = [
@@ -8,35 +9,30 @@ const pastEvents = [
     description:
       "The Cloud Computing Cell, the technical society under the IT Department, successfully organized DevClash, an event designed exclusively for 2nd-year students to showcase their front-end development skills in web and app development.",
     date: "6th December 2024",
-    image: "/images/events/past-event-1.jpg",
   },
   {
     title: "NIMBUS",
     description:
       "The Cloud Computing Cell successfully conducted NIMBUS, a hands-on introductory workshop covering Git & GitHub, Cloud Computing, Python Programming, Docker, and Machine Learning.",
     date: "24th & 25th May 2024",
-    image: "/images/events/past-event-2.jpg",
   },
   {
     title: "REACT-ION",
     description:
       "Cloud Computing Cell conducted React-ion, a hands-on workshop on the fundamentals of HTML, CSS, and the React framework.",
     date: "10th & 11th June 2023",
-    image: "/images/events/past-event-3.jpg",
   },
    {
     title: "TECHBUZZ",
     description:
       "The Cloud Computing Cell successfully organized an engaging and insightful event, “TechBuzz, which featured Rohit Negi, a renowned YouTuber, tech enthusiast, and industry expert.",
     date: "15th December 2023",
-    image: "/images/events/past-event-5.jpg",
   },
   {
     title: "CLOUDSPLORE",
     description:
       "The Cloud Computing Cell has conducted a workshop from 28th to 29th April 2022 titled as “CloudSplore” . The workshop was conducted under the guidance of Dr. Parneet Kaur and Dr. Abhilasha Singh .",
     date: "28th & 29th April 2022",
-    image: "/images/events/past-event-4.jpg",
   },
  
 ];
@@ -71,6 +67,7 @@ function AnimatedHeading({ text }) {
 export default function EventsPage() {
   return (
     <main className={styles.page}>
+      <GlobalBackground />
       {/* HERO SECTION */}
       <section className={styles.hero}>
         <div className={styles.heroContent}>
@@ -88,7 +85,7 @@ export default function EventsPage() {
       <EventsCarousel />
 
       {/* PAST EVENTS */}
-      <section className={styles.contentSection}>
+      <section className={styles.contentSection} id="past-events">
         <div className={styles.sectionHeading}>
           <h2>Past Events</h2>
           <span className={styles.headingAccent} />
@@ -97,21 +94,12 @@ export default function EventsPage() {
         <div className={styles.pastGrid}>
           {pastEvents.map((event, index) => (
             <article className={styles.pastCard} key={`${event.title}-${index}`}>
-              <div
-                className={styles.pastImage}
-                style={{
-                  backgroundImage: `linear-gradient(135deg, rgba(30, 46, 70, 0.2), rgba(15, 20, 35, 0.5)), url("${event.image}")`,
-                }}
-              >
-                <span className={styles.imageNumber}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+              <div className={styles.pastImage}>
+                <span className={styles.bannerLabel}>{event.title}</span>
               </div>
 
               <div className={styles.pastContent}>
                 <span className={styles.eventMeta}>[{event.date}]</span>
-
-                <h3>{event.title}</h3>
 
                 <p>{event.description}</p>
               </div>
