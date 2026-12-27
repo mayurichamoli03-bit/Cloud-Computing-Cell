@@ -46,20 +46,41 @@ const categories = [
 ];
 
 function AnimatedHeading({ text }) {
+  const words = text.split(" ");
+  let characterIndex = 0;
+
   return (
     <h1 className={styles.heroTitle} aria-label={text}>
-      {Array.from(text).map((letter, index) => (
-        <span
-          key={`${letter}-${index}`}
-          className={`${styles.titleLetter} ${
-            letter === " " ? styles.titleSpace : ""
-          }`}
-          style={{ animationDelay: `${0.55 + index * 0.035}s` }}
-          aria-hidden="true"
-        >
-          {letter === " " ? "\u00A0" : letter}
-        </span>
-      ))}
+      {words.map((word, wordIndex) => {
+        const letters = Array.from(word).map((letter) => {
+          const index = characterIndex++;
+
+          return (
+            <span
+              key={`${letter}-${index}`}
+              className={styles.titleLetter}
+              style={{ animationDelay: `${0.55 + index * 0.035}s` }}
+              aria-hidden="true"
+            >
+              {letter}
+            </span>
+          );
+        });
+
+        if (wordIndex < words.length - 1) {
+          characterIndex++;
+        }
+
+        return (
+          <span
+            key={`${word}-${wordIndex}`}
+            className={styles.titleWord}
+            aria-hidden="true"
+          >
+            {letters}
+          </span>
+        );
+      })}
     </h1>
   );
 }
@@ -67,12 +88,11 @@ function AnimatedHeading({ text }) {
 export default function EventsPage() {
   return (
     <main className={styles.page}>
-      <GlobalBackground />
+      <GlobalBackground className={styles.eventsBackground} />
       {/* HERO SECTION */}
       <section className={styles.hero}>
         <div className={styles.heroContent}>
-          <AnimatedHeading text="Where Ideas Turn Into
-    Experiences" />
+          <AnimatedHeading text="Where Ideas Turn Into Experiences" />
 
           <p className={styles.heroDescription}>
             Celebrating innovation, learning and collaboration through
