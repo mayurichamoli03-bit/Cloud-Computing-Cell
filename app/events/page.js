@@ -150,7 +150,6 @@ export default function EventsPage() {
         {/* CTA */}
         <div className={styles.cta}>
           <div className={styles.ctaContent}>
-            <span className={styles.ctaEyebrow}>YOUR NEXT EXPERIENCE</span>
 
             <h2>Ready to Be Part of Our Next Event?</h2>
 
