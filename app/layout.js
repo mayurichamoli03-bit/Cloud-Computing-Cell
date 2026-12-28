@@ -1,7 +1,8 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import ElevatorSidebar from "../components/ElevatorSidebar";
 import Footer from "../components/Footer";
+import IntroScreen from "../components/IntroScreen";
 import SocialSidebar from "../components/SocialSidebar";
 import { CONTACT_INFO } from "../components/contact/contactConfig";
 import { socialLinks } from "../config/siteLinks";
@@ -21,6 +22,13 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata = {
@@ -118,14 +126,25 @@ const structuredData = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}
+      suppressHydrationWarning
+    >
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('ccc-intro-seen')==='1'){document.documentElement.dataset.cccIntroSeen='1'}}catch(e){}",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
+        <IntroScreen />
         <ElevatorSidebar />
         <SocialSidebar />
         <div className="site-content">
