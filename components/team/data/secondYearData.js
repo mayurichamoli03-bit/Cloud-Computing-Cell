@@ -56,7 +56,7 @@ export const secondYearMembers = [
   },
   {
     name: "Mayuri Chamoli",
-    profile: "/members-photo/2025-2029batchimg/mayuri.jpg",
+    profile: "/members-photo/2025-2029batchimg/mayuri.png",
     profileKey: "mayuri",
     domain: "Frontend Developer",
     github: "https://github.com/mayurichamoli03-bit",
@@ -184,10 +184,10 @@ export const secondYearMembers = [
   },
   {
     name: "Vedika Dubey",
-    profile: "/members-photo/2025-2029batchimg/Vedika.jpg",
+    profile: "/members-photo/2025-2029batchimg/Vedika.jpeg",
     profileKey: "Vedika",
-    imagePosition: "50% 45%",
-    imageScale: 1.9,
+    imagePosition: "50% 30%",
+    imageScale: 1.4,
     imageOrigin: "37% 60%",
     domain: "ML Developer",
     github: "https://github.com/vedikadubey16-crypto",
