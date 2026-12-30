@@ -7,6 +7,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./page.module.css";
 import FloatingImage from "../components/FloatingImage";
+import GlobalBackground from "../components/GlobalBackground";
+import RegisterButton from "../components/RegisterButton";
 
 /* =========================================
    ANIMATED SVG HEADING
@@ -318,7 +320,11 @@ export default function HomePage() {
     const ctx = gsap.context(() => {
       const q = (className) => `.${styles[className]}`;
 
-      const revealSection = (element, direction) => {
+      const revealSection = (element, direction, headingSelector) => {
+        const heading = headingSelector
+          ? pageRef.current?.querySelector(headingSelector)
+          : null;
+
         gsap.fromTo(
           element,
           {
@@ -331,9 +337,12 @@ export default function HomePage() {
             duration: 1.1,
             ease: "power3.out",
             scrollTrigger: {
-              trigger: element,
+              trigger: heading || element,
               start: "top 78%",
               once: true,
+              onEnter: () => {
+                heading?.classList.add(styles.headingInView);
+              },
             },
           }
         );
@@ -369,9 +378,21 @@ export default function HomePage() {
         }
       );
 
-      revealSection(`${q("about")} ${q("sectionContent")}`, "right");
-      revealSection(`${q("faculty")} ${q("sectionContent")}`, "left");
-      revealSection(`${q("mission")} ${q("sectionContent")}`, "right");
+      revealSection(
+        `${q("about")} ${q("sectionContent")}`,
+        "right",
+        `${q("about")} ${q("animatedHeading")}`
+      );
+      revealSection(
+        `${q("faculty")} ${q("sectionContent")}`,
+        "left",
+        `${q("faculty")} ${q("animatedHeading")}`
+      );
+      revealSection(
+        `${q("mission")} ${q("sectionContent")}`,
+        "right",
+        `${q("mission")} ${q("animatedHeading")}`
+      );
 
       gsap.fromTo(
         q("infoCard"),
@@ -393,7 +414,11 @@ export default function HomePage() {
         }
       );
 
-      revealSection(`${q("domains")} ${q("sectionContent")}`, "left");
+      revealSection(
+        `${q("domains")} ${q("sectionContent")}`,
+        "left",
+        `${q("domains")} ${q("animatedHeading")}`
+      );
 
       gsap.fromTo(
         q("domainCard"),
@@ -493,8 +518,13 @@ export default function HomePage() {
 
   return (
     <main className={styles.page} ref={pageRef}>
+      <GlobalBackground />
       {/* HERO SECTION */}
       <section className={styles.hero} id="home">
+        <div className={styles.registerButtonPosition}>
+          <RegisterButton />
+        </div>
+
         <div className={styles.heroContent}>
           <div className={styles.heroText}>
             <AnimatedHeading level="h1" imageReveal>
