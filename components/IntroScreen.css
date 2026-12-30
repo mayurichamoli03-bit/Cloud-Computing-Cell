@@ -1,8 +1,8 @@
 /* ==========================================================
-   CCC INTRO SCREEN — SEPARATE, REUSABLE SPLASH COMPONENT
-   Timing: 0.0–0.4s bg/particles | 0.3–1.0s logo |
-           0.8–1.6s heading | 1.5–2.0s tagline |
-           2.0–4.0s full intro | 4.0–4.7s smooth fade-out
+   CCC INTRO SCREEN â€” SEPARATE, REUSABLE SPLASH COMPONENT
+   Timing: 0.0â€“0.4s bg/particles | 0.3â€“1.0s logo |
+           0.8â€“1.6s heading | 1.5â€“2.0s tagline |
+           2.0â€“4.0s full intro | 4.0â€“4.7s smooth fade-out
 ========================================================== */
 
 /* Instantly skip flash on repeat loads inside the same session */
@@ -217,12 +217,6 @@ html[data-ccc-intro-seen="1"] .intro-screen {
     introOrbitRotateReverse 6.2s linear 400ms infinite;
 }
 
-/*
- * Frame the exact original CCC logo (868x768) to crop out its left edge
- * artifact and center the white glyph (bounds X:[184..784], Y:[136..736]).
- * Luminance masking makes the solid black background 100% transparent so
- * the original white logo floats directly over the halo with a hugging glow.
- */
 .intro-logo-glow {
   position: relative;
   z-index: 2;
@@ -244,17 +238,12 @@ html[data-ccc-intro-seen="1"] .intro-screen {
 
 .intro-logo-img {
   position: absolute;
-  top: -17.284%;
-  left: -24.691%;
+  inset: 0;
   display: block;
-  width: 133.951%;
-  height: 118.519%;
+  width: 100%;
+  height: 100%;
   max-width: none;
-  object-fit: fill;
-  mask-image: url("/cloud-computing-cell-logo.png");
-  mask-mode: luminance;
-  mask-repeat: no-repeat;
-  mask-size: 100% 100%;
+  object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -300,9 +289,6 @@ html[data-ccc-intro-seen="1"] .intro-screen {
   font-weight: 700;
   text-transform: uppercase;
   color: #f8fafc;
-  text-shadow:
-    0 0 28px rgba(56, 189, 248, 0.16),
-    0 12px 36px rgba(0, 0, 0, 0.55);
 }
 
 .intro-line-mask {
@@ -315,7 +301,6 @@ html[data-ccc-intro-seen="1"] .intro-screen {
   display: block;
   opacity: 0;
   transform: translateY(108%);
-  filter: blur(6px);
   will-change: transform, opacity;
 }
 
@@ -366,7 +351,6 @@ html[data-ccc-intro-seen="1"] .intro-screen {
   line-height: 1.2;
   text-transform: uppercase;
   white-space: normal;
-  text-shadow: 0 0 18px rgba(56, 189, 248, 0.32);
 }
 
 .intro-tagline-rule {
@@ -488,16 +472,13 @@ html[data-ccc-intro-seen="1"] .intro-screen {
   0% {
     opacity: 0;
     transform: translateY(108%);
-    filter: blur(6px);
   }
   65% {
     opacity: 1;
-    filter: blur(0px);
   }
   100% {
     opacity: 1;
     transform: translateY(0%);
-    filter: blur(0px);
   }
 }
 

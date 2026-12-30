@@ -8,7 +8,7 @@
   z-index: 1000;
   top: 50%;
   left: clamp(12px, 1.25vw, 22px);
-  width: 182px;
+  width: 158px;
   height: min(650px, calc(100dvh - 36px));
   min-height: 520px;
   transform: translateY(-50%);
@@ -23,7 +23,7 @@
   height: 100%;
   flex-direction: column;
   overflow: hidden;
-  padding: 14px 12px 12px;
+  padding: 14px 10px 12px;
   border: 1px solid rgba(164, 203, 222, 0.26);
   border-radius: 25px;
   background:
@@ -86,15 +86,15 @@
   display: flex;
   min-height: 45px;
   align-items: center;
-  gap: 6px;
-  padding: 0 8px 0 3px;
+  gap: 5px;
+  padding: 0 5px 0 2px;
 }
 
 .elevator-brand-logo {
   display: block;
-  width: 36px;
+  width: 33px;
   height: auto;
-  flex: 0 0 36px;
+  flex: 0 0 33px;
   object-fit: contain;
 }
 
@@ -108,7 +108,7 @@
 
 .elevator-brand-name {
   color: #d7e4eb;
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 0.015em;
   line-height: 1.2;
@@ -116,7 +116,7 @@
 
 .elevator-brand-tagline {
   color: #a9bac5;
-  font-size: 7.5px;
+  font-size: 7px;
   font-weight: 650;
   letter-spacing: 0.025em;
   line-height: 1.15;
@@ -185,9 +185,6 @@
   font-weight: 500;
   letter-spacing: -0.085em;
   line-height: 1.08;
-  text-shadow:
-    0 0 7px rgba(77, 212, 255, 0.88),
-    0 0 23px rgba(31, 173, 226, 0.45);
   will-change: transform, opacity;
 }
 
@@ -263,8 +260,8 @@
   display: flex;
   min-height: 48px;
   align-items: center;
-  gap: 10px;
-  padding: 3px 4px;
+  gap: 8px;
+  padding: 3px 2px;
   border-radius: 30px;
   outline: none;
   color: #81939d;
@@ -327,7 +324,7 @@
 .elevator-button-label {
   overflow: hidden;
   color: inherit;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.055em;
   line-height: 1.15;
@@ -371,7 +368,6 @@
 
 .elevator-floor-link.is-active .elevator-button-label {
   color: #bbf4ff;
-  text-shadow: 0 0 9px rgba(69, 207, 243, 0.35);
 }
 
 .elevator-footer {
@@ -464,7 +460,7 @@
     top: 0;
     left: 0;
     z-index: 1200;
-    width: min(272px, calc(100vw - 44px));
+    width: min(248px, calc(100vw - 44px));
     height: 100vh;
     height: 100dvh;
     min-height: 0;

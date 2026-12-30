@@ -6,7 +6,7 @@
   min-height: 100svh;
   flex-direction: column;
   overflow: clip;
-  background-color: #000000;
+  background-color: transparent;
   color: #f3f6fa;
 }
 
@@ -57,7 +57,7 @@
   flex: 1 0 auto;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.75rem;
-  background-color: #000000;
+  background-color: transparent;
 }
 
 @media (max-width: 1023px) {

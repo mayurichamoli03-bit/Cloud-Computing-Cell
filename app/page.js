@@ -7,7 +7,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./page.module.css";
 import FloatingImage from "../components/FloatingImage";
-import GlobalBackground from "../components/GlobalBackground";
 
 /* =========================================
    ANIMATED SVG HEADING
@@ -325,12 +324,10 @@ export default function HomePage() {
           {
             x: direction === "left" ? -75 : 75,
             opacity: 0,
-            filter: "blur(10px)",
           },
           {
             x: 0,
             opacity: 1,
-            filter: "blur(0px)",
             duration: 1.1,
             ease: "power3.out",
             scrollTrigger: {
@@ -347,12 +344,10 @@ export default function HomePage() {
         {
           x: -80,
           opacity: 0,
-          filter: "blur(10px)",
         },
         {
           x: 0,
           opacity: 1,
-          filter: "blur(0px)",
           duration: 1.2,
           ease: "power3.out",
           delay: 0.2,
@@ -364,12 +359,10 @@ export default function HomePage() {
         {
           x: 80,
           opacity: 0,
-          filter: "blur(10px)",
         },
         {
           x: 0,
           opacity: 1,
-          filter: "blur(0px)",
           duration: 1.3,
           ease: "power3.out",
           delay: 0.4,
@@ -385,12 +378,10 @@ export default function HomePage() {
         {
           y: 40,
           opacity: 0,
-          filter: "blur(7px)",
         },
         {
           y: 0,
           opacity: 1,
-          filter: "blur(0px)",
           duration: 0.8,
           stagger: 0.2,
           ease: "power3.out",
@@ -409,12 +400,10 @@ export default function HomePage() {
         {
           y: 35,
           opacity: 0,
-          filter: "blur(7px)",
         },
         {
           y: 0,
           opacity: 1,
-          filter: "blur(0px)",
           duration: 0.8,
           stagger: 0.13,
           ease: "power3.out",
@@ -436,12 +425,10 @@ export default function HomePage() {
         {
           y: 30,
           opacity: 0,
-          filter: "blur(6px)",
         },
         {
           y: 0,
           opacity: 1,
-          filter: "blur(0px)",
           duration: 0.7,
           stagger: 0.15,
           ease: "power3.out",
@@ -506,7 +493,6 @@ export default function HomePage() {
 
   return (
     <main className={styles.page} ref={pageRef}>
-      <GlobalBackground />
       {/* HERO SECTION */}
       <section className={styles.hero} id="home">
         <div className={styles.heroContent}>

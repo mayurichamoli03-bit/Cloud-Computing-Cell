@@ -1,7 +1,6 @@
 import Link from "next/link";
 import EventsCarousel from "../../components/events/EventsCarousel";
 import { createPageMetadata } from "../../config/siteMetadata";
-import GlobalBackground from "../../components/GlobalBackground";
 import styles from "./events.module.css";
 
 export const metadata = createPageMetadata({
@@ -75,7 +74,6 @@ function AnimatedHeading({ text }) {
 export default function EventsPage() {
   return (
     <main className={styles.page}>
-      <GlobalBackground />
       {/* HERO SECTION */}
       <section className={styles.hero}>
         <div className={styles.heroContent}>
