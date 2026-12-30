@@ -7,14 +7,14 @@ import { getMemberInitials } from "./data/teamData";
 import styles from "./Team.module.css";
 
 const SWING_PRESETS = [
-  { angle: 1.7, rest: -0.6, hover: 1.6, duration: 5.4, delay: -0.8, length: 46, color: "stringBlue" },
-  { angle: 2.1, rest: 0.7, hover: -1.8, duration: 6.2, delay: -2.6, length: 56, color: "stringPurple" },
-  { angle: 1.5, rest: -0.4, hover: 1.4, duration: 4.9, delay: -1.4, length: 42, color: "stringTeal" },
-  { angle: 2.0, rest: 0.5, hover: -1.6, duration: 5.8, delay: -3.5, length: 52, color: "stringBlue" },
-  { angle: 1.6, rest: 0.6, hover: -1.5, duration: 5.2, delay: -2.1, length: 54, color: "stringTeal" },
-  { angle: 1.9, rest: -0.7, hover: 1.9, duration: 6.3, delay: -4.2, length: 44, color: "stringPurple" },
-  { angle: 1.5, rest: 0.4, hover: -1.7, duration: 5.6, delay: -1.1, length: 56, color: "stringBlue" },
-  { angle: 2.2, rest: -0.5, hover: 1.5, duration: 5.1, delay: -3.0, length: 48, color: "stringPurple" },
+  { angle: 0.72, rest: -0.22, duration: 6.8, delay: -0.8, length: 34, shade: 1 },
+  { angle: 0.85, rest: 0.25, duration: 7.6, delay: -2.4, length: 40, shade: 0.92 },
+  { angle: 0.62, rest: -0.18, duration: 6.4, delay: -1.4, length: 30, shade: 1.06 },
+  { angle: 0.78, rest: 0.2, duration: 7.2, delay: -3.5, length: 37, shade: 0.96 },
+  { angle: 0.68, rest: 0.24, duration: 6.9, delay: -2.1, length: 39, shade: 1.04 },
+  { angle: 0.82, rest: -0.26, duration: 7.8, delay: -4.2, length: 32, shade: 0.9 },
+  { angle: 0.65, rest: 0.18, duration: 7.1, delay: -1.1, length: 38, shade: 1.02 },
+  { angle: 0.86, rest: -0.2, duration: 6.6, delay: -3.0, length: 35, shade: 0.95 },
 ];
 
 const SOCIAL_CONFIG = [
@@ -28,20 +28,29 @@ export default function HangingMemberCard({
   index,
   batchLabel,
   onPreviewPhoto,
+  rowIndex = 0,
+  colIndex = 0,
+  colsCount = 4,
+  isRevealed = true,
 }) {
   const [imageFailed, setImageFailed] = useState(false);
   const [isClickSwinging, setIsClickSwinging] = useState(false);
   const preset = SWING_PRESETS[index % SWING_PRESETS.length];
   const initials = getMemberInitials(member.name);
   const showImage = Boolean(member.profile) && !imageFailed;
+  const entersFromLeft = rowIndex % 2 === 0;
+  const staggerIndex = entersFromLeft
+    ? colIndex
+    : Math.max(0, colsCount - 1 - colIndex);
 
   const cardStyle = {
     "--swing-angle": `${preset.angle}deg`,
     "--rest-tilt": `${preset.rest}deg`,
-    "--hover-tilt": `${preset.hover}deg`,
     "--swing-duration": `${preset.duration}s`,
     "--swing-delay": `${preset.delay}s`,
     "--string-length": `${preset.length}px`,
+    "--string-shade": String(preset.shade),
+    "--reveal-delay": `${staggerIndex * 55}ms`,
   };
 
   const photoStyle = {
@@ -54,7 +63,8 @@ export default function HangingMemberCard({
     Boolean(member[key]?.trim()),
   );
 
-  function handleCardClick() {
+  function handleCardClick(event) {
+    if (event.target.closest("a, button")) return;
     setIsClickSwinging(true);
   }
 
@@ -71,6 +81,8 @@ export default function HangingMemberCard({
     <article
       className={styles.cardColumn}
       style={cardStyle}
+      data-reveal-dir={entersFromLeft ? "left" : "right"}
+      data-revealed={isRevealed ? "true" : "false"}
       data-swinging={isClickSwinging ? "true" : undefined}
       onClick={handleCardClick}
     >
@@ -81,7 +93,7 @@ export default function HangingMemberCard({
         onAnimationEnd={handlePendulumAnimationEnd}
       >
         <div className={styles.lanyardAssembly} aria-hidden="true">
-          <span className={`${styles.hangingString} ${styles[preset.color]}`} />
+          <span className={styles.hangingString} />
           <span className={styles.claspClip}>
             <span className={styles.claspRing} />
             <span className={styles.claspBody} />
@@ -106,7 +118,7 @@ export default function HangingMemberCard({
                   src={member.profile}
                   alt={member.name}
                   fill
-                  sizes="(max-width: 500px) 84vw, (max-width: 900px) 42vw, 250px"
+                  sizes="(max-width: 480px) 72vw, (max-width: 740px) 42vw, (max-width: 980px) 28vw, 204px"
                   unoptimized
                   className={styles.photoImg}
                   style={photoStyle}

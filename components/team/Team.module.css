@@ -1,79 +1,151 @@
 .wrapper {
+  /* Default theme tokens (3rd Year Cyan / Electric Blue) */
+  --accent-light: #7dd3fc;
+  --accent-mid: #0ea5e9;
+  --accent-text: #0369a1;
+  --accent-border-soft: rgba(56, 189, 248, 0.42);
+  --accent-border-strong: rgba(125, 211, 252, 0.82);
+  --accent-bg-soft: rgba(14, 165, 233, 0.11);
+  --accent-glow: 0 0 20px rgba(14, 165, 233, 0.13);
+  --accent-glow-hover: 0 0 26px rgba(56, 189, 248, 0.24);
+  --card-surface: linear-gradient(168deg, #f3f9fd 0%, #e7f1fa 58%, #dbe9f6 100%);
+  --card-surface-hover: linear-gradient(168deg, #f8fcff 0%, #ecf5fc 58%, #e2eef8 100%);
+  --card-divider: rgba(3, 105, 161, 0.15);
+  --card-outline-photo: rgba(2, 132, 199, 0.34);
+  --string-gradient: linear-gradient(180deg, #bae6fd 0%, #0ea5e9 55%, #0369a1 100%);
+  --pin-border: rgba(186, 230, 253, 0.72);
+  --rail-accent: rgba(56, 189, 248, 0.28);
+  --focus-ring: #38bdf8;
+  --tab-border-inactive: rgba(56, 189, 248, 0.34);
+  --tab-border-hover: rgba(125, 211, 252, 0.78);
+  --tab-border-active: rgba(125, 211, 252, 0.9);
+  --tab-bg-active: linear-gradient(135deg, #0d233a 0%, #133b60 55%, #0d2138 100%);
+  --tab-bg-hover: transparent;
+  --tab-glow-hover: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 0 10px rgba(56, 189, 248, 0.2);
+  --tab-glow-active: 0 0 18px rgba(56, 189, 248, 0.28);
+
   position: relative;
   isolation: isolate;
   container-type: inline-size;
   min-height: 100vh;
   min-height: 100svh;
   overflow: clip;
-  background: #060a14;
+  background: transparent;
   color: #f1f5f9;
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
-.networkBackdrop {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  margin-bottom: -100vh;
-  margin-bottom: -100svh;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+/* ---------- Coordinated Academic-Year Themes ---------- */
+
+.wrapper [data-year-theme="alumni"] {
+  --accent-light: #fcd34d;
+  --accent-mid: #f59e0b;
+  --accent-text: #a16207;
+  --accent-border-soft: rgba(245, 158, 11, 0.44);
+  --accent-border-strong: rgba(252, 211, 77, 0.84);
+  --accent-bg-soft: rgba(245, 158, 11, 0.11);
+  --accent-glow: 0 0 20px rgba(245, 158, 11, 0.13);
+  --accent-glow-hover: 0 0 26px rgba(251, 191, 36, 0.24);
+  --card-surface: linear-gradient(168deg, #fdfaf2 0%, #f5efe0 58%, #ece3cb 100%);
+  --card-surface-hover: linear-gradient(168deg, #fffdf7 0%, #f9f3e5 58%, #f1e9d4 100%);
+  --card-divider: rgba(180, 83, 9, 0.16);
+  --card-outline-photo: rgba(217, 119, 6, 0.34);
+  --string-gradient: linear-gradient(180deg, #fde68a 0%, #f59e0b 55%, #b45309 100%);
+  --pin-border: rgba(253, 230, 138, 0.75);
+  --rail-accent: rgba(245, 158, 11, 0.28);
+  --focus-ring: #fbbf24;
+  --tab-border-inactive: rgba(245, 158, 11, 0.36);
+  --tab-border-hover: rgba(252, 211, 77, 0.78);
+  --tab-border-active: rgba(252, 211, 77, 0.9);
+  --tab-bg-active: linear-gradient(135deg, #2b200e 0%, #46320e 55%, #241a0b 100%);
+  --tab-bg-hover: transparent;
+  --tab-glow-hover: 0 0 0 1px rgba(245, 158, 11, 0.22), 0 0 10px rgba(245, 158, 11, 0.2);
+  --tab-glow-active: 0 0 18px rgba(245, 158, 11, 0.28);
 }
 
-.networkBackdrop::before {
-  content: "";
-  position: absolute;
-  inset: -24px;
-  background-image: url("/team-network-background.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  transform: scale(1.06) translate3d(-14px, 0, 0);
-  will-change: transform;
-  animation: networkDrift 22s ease-in-out infinite alternate;
+.wrapper [data-year-theme="4thyear"] {
+  --accent-light: #c4b5fd;
+  --accent-mid: #8b5cf6;
+  --accent-text: #6d28d9;
+  --accent-border-soft: rgba(139, 92, 246, 0.44);
+  --accent-border-strong: rgba(196, 181, 253, 0.84);
+  --accent-bg-soft: rgba(139, 92, 246, 0.12);
+  --accent-glow: 0 0 20px rgba(139, 92, 246, 0.15);
+  --accent-glow-hover: 0 0 26px rgba(167, 139, 250, 0.25);
+  --card-surface: linear-gradient(168deg, #f8f5fd 0%, #eee9f8 58%, #e4dcf3 100%);
+  --card-surface-hover: linear-gradient(168deg, #fcfaff 0%, #f3effb 58%, #eae4f6 100%);
+  --card-divider: rgba(109, 40, 217, 0.15);
+  --card-outline-photo: rgba(124, 58, 237, 0.32);
+  --string-gradient: linear-gradient(180deg, #ddd6fe 0%, #8b5cf6 55%, #5b21b6 100%);
+  --pin-border: rgba(221, 214, 254, 0.74);
+  --rail-accent: rgba(139, 92, 246, 0.28);
+  --focus-ring: #a78bfa;
+  --tab-border-inactive: rgba(139, 92, 246, 0.38);
+  --tab-border-hover: rgba(196, 181, 253, 0.8);
+  --tab-border-active: rgba(196, 181, 253, 0.9);
+  --tab-bg-active: linear-gradient(135deg, #1f163b 0%, #342168 55%, #1c1434 100%);
+  --tab-bg-hover: transparent;
+  --tab-glow-hover: 0 0 0 1px rgba(139, 92, 246, 0.24), 0 0 10px rgba(139, 92, 246, 0.22);
+  --tab-glow-active: 0 0 18px rgba(139, 92, 246, 0.3);
 }
 
-@keyframes networkDrift {
-  0% {
-    transform: scale(1.06) translate3d(-14px, 0, 0);
-  }
-
-  100% {
-    transform: scale(1.06) translate3d(14px, 0, 0);
-  }
+.wrapper [data-year-theme="3rdyear"] {
+  --accent-light: #7dd3fc;
+  --accent-mid: #0ea5e9;
+  --accent-text: #0369a1;
+  --accent-border-soft: rgba(56, 189, 248, 0.42);
+  --accent-border-strong: rgba(125, 211, 252, 0.82);
+  --accent-bg-soft: rgba(14, 165, 233, 0.11);
+  --accent-glow: 0 0 20px rgba(14, 165, 233, 0.13);
+  --accent-glow-hover: 0 0 26px rgba(56, 189, 248, 0.24);
+  --card-surface: linear-gradient(168deg, #f3f9fd 0%, #e7f1fa 58%, #dbe9f6 100%);
+  --card-surface-hover: linear-gradient(168deg, #f8fcff 0%, #ecf5fc 58%, #e2eef8 100%);
+  --card-divider: rgba(3, 105, 161, 0.15);
+  --card-outline-photo: rgba(2, 132, 199, 0.34);
+  --string-gradient: linear-gradient(180deg, #bae6fd 0%, #0ea5e9 55%, #0369a1 100%);
+  --pin-border: rgba(186, 230, 253, 0.72);
+  --rail-accent: rgba(56, 189, 248, 0.28);
+  --focus-ring: #38bdf8;
+  --tab-border-inactive: rgba(56, 189, 248, 0.34);
+  --tab-border-hover: rgba(125, 211, 252, 0.78);
+  --tab-border-active: rgba(125, 211, 252, 0.9);
+  --tab-bg-active: linear-gradient(135deg, #0d233a 0%, #133b60 55%, #0d2138 100%);
+  --tab-bg-hover: transparent;
+  --tab-glow-hover: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 0 10px rgba(56, 189, 248, 0.2);
+  --tab-glow-active: 0 0 18px rgba(56, 189, 248, 0.28);
 }
 
-.ambientWash {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(
-      ellipse 70% 34% at 50% -2%,
-      rgba(99, 102, 241, 0.1),
-      transparent 64%
-    ),
-    radial-gradient(
-      circle at 14% 48%,
-      rgba(20, 184, 166, 0.045),
-      transparent 38%
-    ),
-    radial-gradient(
-      circle at 86% 62%,
-      rgba(139, 92, 246, 0.055),
-      transparent 38%
-    );
+.wrapper [data-year-theme="2ndyear"] {
+  --accent-light: #5eead4;
+  --accent-mid: #14b8a6;
+  --accent-text: #0f766e;
+  --accent-border-soft: rgba(20, 184, 166, 0.44);
+  --accent-border-strong: rgba(94, 234, 212, 0.82);
+  --accent-bg-soft: rgba(20, 184, 166, 0.11);
+  --accent-glow: 0 0 20px rgba(20, 184, 166, 0.14);
+  --accent-glow-hover: 0 0 26px rgba(45, 212, 191, 0.24);
+  --card-surface: linear-gradient(168deg, #f2fbf9 0%, #e5f5f2 58%, #d7ede8 100%);
+  --card-surface-hover: linear-gradient(168deg, #f8fdfc 0%, #ecf9f6 58%, #e0f2ee 100%);
+  --card-divider: rgba(15, 118, 110, 0.15);
+  --card-outline-photo: rgba(13, 148, 136, 0.34);
+  --string-gradient: linear-gradient(180deg, #99f6e4 0%, #14b8a6 55%, #0f766e 100%);
+  --pin-border: rgba(153, 246, 228, 0.72);
+  --rail-accent: rgba(20, 184, 166, 0.28);
+  --focus-ring: #2dd4bf;
+  --tab-border-inactive: rgba(20, 184, 166, 0.36);
+  --tab-border-hover: rgba(94, 234, 212, 0.78);
+  --tab-border-active: rgba(94, 234, 212, 0.9);
+  --tab-bg-active: linear-gradient(135deg, #0b2624 0%, #11413d 55%, #0a2321 100%);
+  --tab-bg-hover: transparent;
+  --tab-glow-hover: 0 0 0 1px rgba(20, 184, 166, 0.22), 0 0 10px rgba(20, 184, 166, 0.2);
+  --tab-glow-active: 0 0 18px rgba(20, 184, 166, 0.28);
 }
 
 .main {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1220px;
+  max-width: 1120px;
   margin-inline: auto;
   padding: 28px clamp(1rem, 2.8vw, 2.25rem) clamp(3.5rem, 6vw, 5.25rem);
 }
@@ -128,7 +200,6 @@
   width: min(100%, 780px);
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.35));
 }
 
 .titleText {
@@ -156,16 +227,13 @@
   transition:
     stroke 250ms ease,
     stroke-width 250ms ease,
-    stroke-opacity 250ms ease,
-    filter 250ms ease;
+    stroke-opacity 250ms ease;
 }
 
 .titleLetter:hover {
   stroke: url(#ccc-heading-hover-stroke);
   stroke-width: 2.6;
   stroke-opacity: 1;
-  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.65))
-    drop-shadow(0 0 10px rgba(167, 139, 250, 0.5));
 }
 
 @keyframes headingStrokeDraw {
@@ -198,12 +266,12 @@
   }
 }
 
-/* ---------- Year Navigation (Border Magic Pills) ---------- */
+/* ---------- Year Navigation (Coordinated Accent Pills) ---------- */
 
 .yearNav {
   display: flex;
   justify-content: center;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .yearTabs {
@@ -211,7 +279,7 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.72rem;
+  gap: 0.7rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -220,125 +288,76 @@
 .yearTab {
   position: relative;
   display: inline-flex;
-  height: 38px;
+  height: 36px;
   align-items: stretch;
   justify-content: center;
-  padding: 1.5px;
-  border: 0;
+  padding: 0;
+  border: 1px solid var(--tab-border-inactive);
   border-radius: 999px;
   overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(
-    135deg,
-    rgba(56, 189, 248, 0.34),
-    rgba(99, 102, 241, 0.3),
-    rgba(167, 139, 250, 0.38)
-  );
+  background: rgba(5, 8, 18, 0.38);
   cursor: pointer;
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms ease;
-}
-
-.yearTab::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 240%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%) rotate(0deg);
-  background: conic-gradient(
-    from 0deg,
-    rgba(56, 189, 248, 0.14) 0deg,
-    rgba(59, 130, 246, 0.18) 120deg,
-    #38bdf8 205deg,
-    #3b82f6 250deg,
-    #a855f7 305deg,
-    rgba(167, 139, 250, 0.45) 335deg,
-    rgba(56, 189, 248, 0.14) 360deg
-  );
-  opacity: 0;
-  pointer-events: none;
-  z-index: 0;
-  transition: opacity 240ms ease;
-  animation: borderMagicSpin 2.8s linear infinite;
-  animation-play-state: paused;
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease;
 }
 
 .yearTabInner {
   position: relative;
-  z-index: 1;
   display: inline-flex;
   width: 100%;
   height: 100%;
   align-items: center;
   justify-content: center;
-  padding-inline: 1.32rem;
+  padding-inline: 1.28rem;
   border-radius: 999px;
-  background: #0b1020;
-  color: #e2e8f0;
+  background: transparent;
+  color: #cbd5e1;
   font-family: inherit;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  transition:
-    background 220ms ease,
-    color 220ms ease;
+  transition: color 220ms ease;
 }
 
 .yearTab:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 0 16px rgba(56, 189, 248, 0.28),
-    0 0 26px rgba(139, 92, 246, 0.2);
-}
-
-.yearTab:hover::before,
-.yearTab:focus-visible::before {
-  opacity: 1;
-  animation-play-state: running;
+  border-color: var(--tab-border-hover);
+  box-shadow: var(--tab-glow-hover);
 }
 
 .yearTab:hover .yearTabInner {
-  background: #0f162c;
-  color: #ffffff;
+  background: transparent;
+  color: #f8fafc;
 }
 
 .yearTab:focus-visible {
-  outline: 2px solid #818cf8;
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
 .yearTabActive {
+  border-color: var(--tab-border-active);
   box-shadow:
-    0 0 18px rgba(99, 102, 241, 0.34),
-    0 0 10px rgba(56, 189, 248, 0.2);
-}
-
-.yearTabActive::before {
-  opacity: 0.95;
-  animation-duration: 3.6s;
-  animation-play-state: running;
+    var(--tab-glow-active),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .yearTabActive .yearTabInner {
-  background: linear-gradient(135deg, #1b254a 0%, #302268 55%, #1d2d5c 100%);
+  background: var(--tab-bg-active);
   color: #ffffff;
 }
 
-.yearTabActive:hover .yearTabInner {
-  background: linear-gradient(135deg, #212e5a 0%, #3b2a7d 55%, #23376e 100%);
+.yearTabActive:hover {
+  border-color: var(--tab-border-active);
+  box-shadow:
+    var(--tab-glow-hover),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-@keyframes borderMagicSpin {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
+.yearTabActive:hover .yearTabInner {
+  background: var(--tab-bg-active);
+  color: #ffffff;
 }
 
 .yearTabLabel {
@@ -348,36 +367,34 @@
 /* ---------- Panel & Batch Headings ---------- */
 
 .panel {
-  animation: panelFadeIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: panelFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes panelFadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .batchHeader {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .batchPill {
   display: inline-flex;
   align-items: center;
-  padding: 0.26rem 0.82rem;
-  border: 1px solid rgba(56, 189, 248, 0.36);
+  padding: 0.24rem 0.78rem;
+  border: 1px solid var(--accent-border-soft);
   border-radius: 999px;
-  background: rgba(11, 22, 42, 0.85);
-  color: #7dd3fc;
+  background: var(--accent-bg-soft);
+  color: var(--accent-light);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -386,16 +403,16 @@
 .batchTitle {
   margin-top: 8px;
   color: #f8fafc;
-  font-size: clamp(1.22rem, 2.2cqw, 1.62rem);
+  font-size: clamp(1.18rem, 2cqw, 1.54rem);
   font-weight: 800;
   letter-spacing: -0.015em;
 }
 
 .batchDescription {
   max-width: 34rem;
-  margin: 6px auto 0;
+  margin: 5px auto 0;
   color: #aab8cc;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   line-height: 1.48;
 }
 
@@ -404,7 +421,7 @@
 .alumniGroups {
   display: flex;
   flex-direction: column;
-  gap: clamp(3rem, 5vw, 4.5rem);
+  gap: clamp(2.75rem, 4.5vw, 4rem);
 }
 
 .alumniBatchSection {
@@ -417,7 +434,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  margin-bottom: clamp(1.35rem, 2.6vw, 2rem);
+  margin-bottom: clamp(1.2rem, 2.2vw, 1.75rem);
 }
 
 .subBatchLine {
@@ -427,7 +444,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(148, 163, 184, 0.38),
+    var(--accent-border-soft),
     transparent
   );
 }
@@ -435,7 +452,7 @@
 .subBatchTitle {
   color: #e2e8f0;
   font-family: var(--font-geist-mono), monospace;
-  font-size: clamp(0.86rem, 1.4cqw, 1rem);
+  font-size: clamp(0.84rem, 1.3cqw, 0.96rem);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -444,96 +461,135 @@
 
 .subBatchCount {
   display: inline-grid;
-  min-width: 1.45rem;
-  height: 1.45rem;
+  min-width: 1.42rem;
+  height: 1.42rem;
   place-items: center;
-  padding-inline: 0.36rem;
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding-inline: 0.34rem;
+  border: 1px solid var(--accent-border-soft);
   border-radius: 999px;
-  background: rgba(14, 165, 233, 0.12);
-  color: #7dd3fc;
+  background: var(--accent-bg-soft);
+  color: var(--accent-light);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
 }
 
-/* ---------- Gallery Stage & Responsive Grid ---------- */
+/* ---------- Gallery Stage & Responsive 4-Column Max Grid ---------- */
 
 .galleryStage {
   position: relative;
-  padding-top: 0.45rem;
+  padding-top: 0.35rem;
+  overflow-x: clip;
 }
 
-.suspensionRail {
+.rowsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.85rem, 2.8vw, 2.45rem);
+  overflow-x: clip;
+}
+
+.teamRow {
+  position: relative;
+  width: 100%;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.teamRow[data-reveal-dir="left"][data-revealed="false"] {
+  opacity: 0;
+  transform: translate3d(-48px, 0, 0);
+  will-change: transform, opacity;
+}
+
+.teamRow[data-reveal-dir="right"][data-revealed="false"] {
+  opacity: 0;
+  transform: translate3d(48px, 0, 0);
+  will-change: transform, opacity;
+}
+
+.teamRow[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+.rowRail {
   position: absolute;
-  top: 6px;
+  top: 5px;
   left: 0;
   right: 0;
   height: 1px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(148, 163, 184, 0.24) 15%,
-    rgba(226, 232, 240, 0.26) 50%,
-    rgba(148, 163, 184, 0.24) 85%,
+    var(--rail-accent) 10%,
+    rgba(226, 232, 240, 0.38) 50%,
+    var(--rail-accent) 90%,
     transparent 100%
   );
   pointer-events: none;
-  opacity: 0.45;
+  z-index: 1;
 }
 
 .teamGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: clamp(1.1rem, 2cqw, 1.75rem);
-  row-gap: clamp(2rem, 3.2vw, 2.75rem);
+  column-gap: clamp(1.35rem, 2.5cqw, 2.15rem);
   align-items: start;
+  justify-items: center;
 }
 
-/* ---------- Hanging Card Column & Pendulum ---------- */
+/* ---------- Hanging Card Column, Scroll Reveal & Pendulum ---------- */
 
 .cardColumn {
   position: relative;
   display: flex;
+  width: 100%;
   flex-direction: column;
   align-items: center;
-  padding-top: 6px;
+  padding-top: 5px;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
-.cardColumn::before {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(148, 163, 184, 0.32) 26%,
-    rgba(226, 232, 240, 0.45) 50%,
-    rgba(148, 163, 184, 0.32) 74%,
-    transparent 100%
-  );
-  pointer-events: none;
+.cardColumn[data-reveal-dir="left"][data-revealed="false"] {
+  opacity: 0;
+  transform: translate3d(-10px, 0, 0);
+}
+
+.cardColumn[data-reveal-dir="right"][data-revealed="false"] {
+  opacity: 0;
+  transform: translate3d(10px, 0, 0);
+}
+
+.cardColumn[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .anchorPin {
   position: absolute;
   top: 1px;
   left: 50%;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   transform: translateX(-50%);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--pin-border);
   border-radius: 50%;
   background: radial-gradient(
     circle at 35% 32%,
     #f8fafc 0%,
-    #94a3b8 55%,
+    #94a3b8 58%,
     #334155 100%
   );
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.72);
   z-index: 3;
 }
 
@@ -544,19 +600,18 @@
   flex-direction: column;
   align-items: center;
   transform-origin: 50% 0%;
-  will-change: transform;
-  animation: cardSwing var(--swing-duration, 5.4s) ease-in-out
+  animation: cardSwing var(--swing-duration, 7s) ease-in-out
     var(--swing-delay, 0s) infinite alternate;
-  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes cardSwing {
   0% {
-    transform: rotate(calc(var(--rest-tilt, 0deg) - var(--swing-angle, 1.7deg)));
+    transform: rotate(calc(var(--rest-tilt, 0deg) - var(--swing-angle, 0.72deg)));
   }
 
   100% {
-    transform: rotate(calc(var(--rest-tilt, 0deg) + var(--swing-angle, 1.7deg)));
+    transform: rotate(calc(var(--rest-tilt, 0deg) + var(--swing-angle, 0.72deg)));
   }
 }
 
@@ -565,11 +620,9 @@
   z-index: 5;
 }
 
-.cardColumn:hover .pendulum {
-  animation: cardHoverSway 2.6s ease-in-out infinite;
-}
-
-.cardColumn:focus-within:not(:hover) .pendulum {
+/* Settle smoothly on hover/focus — no wild swinging or shifting */
+.cardColumn:hover .pendulum,
+.cardColumn:focus-within .pendulum {
   animation-play-state: paused;
   transform: rotate(0deg);
 }
@@ -577,26 +630,8 @@
 .pendulumClickSwing,
 .cardColumn:hover .pendulumClickSwing,
 .cardColumn:focus-within .pendulumClickSwing {
-  animation: cardClickSwing 1.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1
+  animation: cardClickSwing 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1
     forwards;
-}
-
-@keyframes cardHoverSway {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  25% {
-    transform: rotate(-3.5deg);
-  }
-
-  75% {
-    transform: rotate(3.5deg);
-  }
-
-  100% {
-    transform: rotate(0deg);
-  }
 }
 
 @keyframes cardClickSwing {
@@ -604,24 +639,16 @@
     transform: rotate(0deg);
   }
 
-  16% {
-    transform: rotate(5.6deg);
+  22% {
+    transform: rotate(1.5deg);
   }
 
-  34% {
-    transform: rotate(-4.5deg);
+  48% {
+    transform: rotate(-1.1deg);
   }
 
-  52% {
-    transform: rotate(2.8deg);
-  }
-
-  70% {
-    transform: rotate(-1.5deg);
-  }
-
-  86% {
-    transform: rotate(0.6deg);
+  74% {
+    transform: rotate(0.45deg);
   }
 
   100% {
@@ -629,7 +656,7 @@
   }
 }
 
-/* ---------- Colored Hanging Strings & Metallic Clip ---------- */
+/* ---------- Coordinated Hanging Strings & Proportionate Metallic Clip ---------- */
 
 .lanyardAssembly {
   display: flex;
@@ -641,26 +668,16 @@
 
 .hangingString {
   display: block;
-  width: 2px;
-  height: var(--string-length, 48px);
-  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.5);
-  transition: filter 240ms ease;
-}
-
-.stringBlue {
-  background: linear-gradient(180deg, #93c5fd 0%, #3b82f6 55%, #1d4ed8 100%);
-}
-
-.stringPurple {
-  background: linear-gradient(180deg, #c4b5fd 0%, #8b5cf6 55%, #6d28d9 100%);
-}
-
-.stringTeal {
-  background: linear-gradient(180deg, #99f6e4 0%, #14b8a6 55%, #0f766e 100%);
+  width: 1.75px;
+  height: var(--string-length, 36px);
+  background: var(--string-gradient);
+  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.48);
+  filter: brightness(var(--string-shade, 1));
+  transition: filter 220ms ease;
 }
 
 .cardColumn:hover .hangingString {
-  filter: brightness(1.18);
+  filter: brightness(calc(var(--string-shade, 1) * 1.12));
 }
 
 .claspClip {
@@ -669,24 +686,24 @@
   flex-direction: column;
   align-items: center;
   margin-top: -1px;
-  margin-bottom: -14px;
+  margin-bottom: -11px;
   z-index: 4;
 }
 
 .claspRing {
-  width: 9px;
-  height: 9px;
-  border: 2px solid #cbd5e1;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #cbd5e1;
   border-radius: 50%;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .claspBody {
-  width: 15px;
-  height: 12px;
-  margin-top: -2px;
-  border: 1px solid rgba(255, 255, 255, 0.52);
-  border-radius: 3px 3px 4px 4px;
+  width: 12px;
+  height: 10px;
+  margin-top: -1.5px;
+  border: 1px solid var(--pin-border);
+  border-radius: 2.5px 2.5px 3.5px 3.5px;
   background: linear-gradient(
     90deg,
     #475569 0%,
@@ -695,105 +712,109 @@
     #94a3b8 78%,
     #334155 100%
   );
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .claspHook {
-  width: 7px;
-  height: 9px;
+  width: 6px;
+  height: 7px;
   margin-top: -1px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   border-top: none;
-  border-radius: 0 0 3px 3px;
+  border-radius: 0 0 2.5px 2.5px;
   background: linear-gradient(90deg, #64748b 0%, #e2e8f0 50%, #475569 100%);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.42);
 }
 
-/* ---------- Light Grey / Off-White Employee ID Card ---------- */
+/* ---------- Compact, Year-Tinted Hanging ID Card ---------- */
 
 .idCard {
   position: relative;
   display: flex;
   width: 100%;
-  max-width: 264px;
+  max-width: 214px;
   flex-direction: column;
   align-items: center;
-  padding: 15px 12px 12px;
-  border: 1px solid rgba(226, 232, 240, 0.65);
-  border-radius: 14px;
-  background: linear-gradient(172deg, #f8f9fc 0%, #eef0f5 58%, #e4e7ef 100%);
+  padding: 11px 9px 10px;
+  border: 1px solid var(--accent-border-soft);
+  border-radius: 12px;
+  background: var(--card-surface);
   box-shadow:
-    0 18px 36px rgba(0, 0, 0, 0.55),
-    0 4px 10px rgba(0, 0, 0, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    0 14px 30px rgba(0, 0, 0, 0.52),
+    0 3px 8px rgba(0, 0, 0, 0.34),
+    var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
   color: #111827;
   transition:
-    box-shadow 280ms ease,
-    border-color 280ms ease;
+    border-color 240ms ease,
+    box-shadow 260ms ease,
+    background 240ms ease;
 }
 
 .cardColumn:hover .idCard,
 .cardColumn:focus-within .idCard {
-  border-color: rgba(255, 255, 255, 0.92);
+  border-color: var(--accent-border-strong);
+  background: var(--card-surface-hover);
   box-shadow:
-    0 28px 50px rgba(0, 0, 0, 0.68),
-    0 0 28px rgba(99, 102, 241, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    0 18px 36px rgba(0, 0, 0, 0.58),
+    0 4px 10px rgba(0, 0, 0, 0.36),
+    var(--accent-glow-hover),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 .punchSlot {
-  width: 38px;
-  height: 7px;
-  margin-bottom: 11px;
-  border: 1px solid rgba(15, 23, 42, 0.2);
+  width: 30px;
+  height: 5px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.22);
   border-radius: 999px;
   background: #0a0f1c;
   box-shadow:
-    inset 0 2px 3px rgba(0, 0, 0, 0.8),
-    0 1px 0 rgba(255, 255, 255, 0.85);
+    inset 0 1.5px 2.5px rgba(0, 0, 0, 0.82),
+    0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-/* ---------- Dominant Rectangular Photograph (~58% of card area) ---------- */
+/* ---------- Dominant Rectangular Photograph ---------- */
 
 .photoButton {
   display: block;
   width: 100%;
   padding: 0;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   background: transparent;
   cursor: zoom-in;
   outline: none;
 }
 
 .photoButton:focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
 .photoFrame {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.25;
+  aspect-ratio: 4 / 4.28;
   overflow: hidden;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  border-radius: 10px;
+  border: 1px solid var(--card-outline-photo);
+  border-radius: 8px;
   background: linear-gradient(155deg, #111827 0%, #1e293b 58%, #0f172a 100%);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.26);
 }
 
 .photoImg {
   object-fit: cover;
   transform: scale(var(--img-scale, 1));
   transition:
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 280ms ease;
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 240ms ease;
 }
 
 .photoButton:hover .photoImg,
 .photoButton:focus-visible .photoImg {
-  transform: scale(calc(var(--img-scale, 1) * 1.055));
-  filter: brightness(1.05) contrast(1.02);
+  transform: scale(calc(var(--img-scale, 1) * 1.028));
+  filter: brightness(1.03) contrast(1.02);
 }
 
 .photoSheen {
@@ -801,9 +822,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    transparent 35%,
-    rgba(2, 6, 23, 0.12) 100%
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 34%,
+    rgba(2, 6, 23, 0.1) 100%
   );
   pointer-events: none;
 }
@@ -814,62 +835,58 @@
   height: 100%;
   place-items: center;
   background:
-    radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.18), transparent 58%),
+    radial-gradient(circle at 50% 25%, var(--accent-bg-soft), transparent 60%),
     linear-gradient(160deg, #111827 0%, #1e293b 62%, #0f172a 100%);
-  transition:
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 280ms ease;
+  transition: filter 240ms ease;
 }
 
 .photoButton:hover .photoFallback,
 .photoButton:focus-visible .photoFallback {
-  transform: scale(1.03);
-  filter: brightness(1.08);
+  filter: brightness(1.06);
 }
 
 .photoInitials {
   color: #e2e8f0;
   font-family: var(--font-geist-sans), Arial, sans-serif;
-  font-size: 2.35rem;
+  font-size: 2rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
   user-select: none;
 }
 
-/* ---------- Compact Member Name & Domain ---------- */
+/* ---------- Compact Member Name & Role ---------- */
 
 .memberDetails {
   display: flex;
   width: 100%;
-  min-height: 44px;
+  min-height: 36px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.22rem;
-  margin-top: 10px;
+  gap: 0.16rem;
+  margin-top: 8px;
   padding-inline: 2px;
   text-align: center;
 }
 
 .memberName {
   color: #0f172a;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  line-height: 1.22;
+  line-height: 1.2;
 }
 
 .memberDomain {
-  color: #0284c7;
-  font-size: 0.61rem;
+  color: var(--accent-text);
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
-  line-height: 1.3;
+  letter-spacing: 0.085em;
+  line-height: 1.28;
   text-transform: uppercase;
 }
 
-/* ---------- Compact Social Icons (replaces barcode area) ---------- */
+/* ---------- Compact Social Icons ---------- */
 
 .socialList {
   display: flex;
@@ -877,42 +894,40 @@
   align-items: center;
   justify-content: center;
   gap: 0.42rem;
-  margin: 8px 0 0;
-  padding: 8px 0 0;
-  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  margin: 7px 0 0;
+  padding: 7px 0 0;
+  border-top: 1px solid var(--card-divider);
   list-style: none;
 }
 
 .socialLink {
   display: grid;
-  width: 26px;
-  height: 26px;
+  width: 23px;
+  height: 23px;
   place-items: center;
   border: 1px solid rgba(15, 23, 42, 0.14);
   border-radius: 50%;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.92);
   color: #1e293b;
   transition:
     color 180ms ease,
     border-color 180ms ease,
     background-color 180ms ease,
-    transform 180ms ease,
     box-shadow 180ms ease;
 }
 
 .socialLink svg {
-  width: 12.5px;
-  height: 12.5px;
+  width: 11px;
+  height: 11px;
 }
 
 .socialLink:hover {
-  transform: translateY(-1.5px);
   color: #ffffff;
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.2);
 }
 
 .socialLink:focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -964,17 +979,19 @@
   max-height: calc(100dvh - 2rem);
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  border: 1px solid var(--accent-border-soft, rgba(148, 163, 184, 0.28));
   border-radius: 18px;
   background: #0d1322;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.72),
+    var(--accent-glow, none);
   animation: lightboxScaleIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes lightboxScaleIn {
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(8px);
+    transform: scale(0.96) translateY(6px);
   }
 
   to {
@@ -999,18 +1016,16 @@
   cursor: pointer;
   transition:
     background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
+    border-color 180ms ease;
 }
 
 .lightboxClose:hover {
-  border-color: rgba(255, 255, 255, 0.65);
+  border-color: var(--accent-border-strong, rgba(255, 255, 255, 0.65));
   background: rgba(15, 23, 42, 0.94);
-  transform: scale(1.06);
 }
 
 .lightboxClose:focus-visible {
-  outline: 2px solid #38bdf8;
+  outline: 2px solid var(--focus-ring, #38bdf8);
   outline-offset: 2px;
 }
 
@@ -1038,7 +1053,7 @@
   gap: 0.65rem;
   background: radial-gradient(
     circle at 50% 35%,
-    rgba(56, 189, 248, 0.16),
+    var(--accent-bg-soft, rgba(56, 189, 248, 0.16)),
     transparent 62%
   );
   color: #e2e8f0;
@@ -1076,7 +1091,7 @@
   justify-content: center;
   gap: 0.4rem;
   margin-top: 0.25rem;
-  color: #7dd3fc;
+  color: var(--accent-light, #7dd3fc);
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.7rem;
   font-weight: 600;
@@ -1100,7 +1115,7 @@
   align-items: center;
   text-align: center;
   padding: 2.25rem 1.75rem;
-  border: 1px dashed rgba(148, 163, 184, 0.3);
+  border: 1px dashed var(--accent-border-soft);
   border-radius: 16px;
   background: rgba(11, 16, 28, 0.7);
 }
@@ -1111,10 +1126,10 @@
   height: 52px;
   place-items: center;
   margin-bottom: 0.9rem;
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  border: 1px solid var(--accent-border-soft);
   border-radius: 50%;
-  background: rgba(56, 189, 248, 0.1);
-  color: #7dd3fc;
+  background: var(--accent-bg-soft);
+  color: var(--accent-light);
 }
 
 .emptyTitle {
@@ -1132,17 +1147,21 @@
 
 /* ---------- Container-Query Responsiveness ---------- */
 
-@container (max-width: 1000px) {
+@container (max-width: 980px) {
   .teamGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.2rem, 2.6cqw, 1.75rem);
   }
 }
 
-@container (max-width: 710px) {
+@container (max-width: 720px) {
+  .rowsContainer {
+    gap: 1.75rem;
+  }
+
   .teamGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1rem;
-    row-gap: 1.85rem;
+    column-gap: clamp(1rem, 3cqw, 1.4rem);
   }
 
   .yearTabs {
@@ -1150,7 +1169,7 @@
   }
 
   .yearTab {
-    height: 40px;
+    height: 38px;
   }
 
   .yearTabInner {
@@ -1159,17 +1178,17 @@
   }
 
   .socialLink {
-    width: 34px;
-    height: 34px;
+    width: 28px;
+    height: 28px;
   }
 
   .socialLink svg {
-    width: 15px;
-    height: 15px;
+    width: 12.5px;
+    height: 12.5px;
   }
 }
 
-@container (max-width: 460px) {
+@container (max-width: 440px) {
   .main {
     padding-inline: 0.85rem;
     padding-top: 24px;
@@ -1189,23 +1208,34 @@
     text-align: center;
   }
 
+  .rowsContainer {
+    gap: 1.6rem;
+  }
+
+  .rowRail {
+    left: 6%;
+    right: 6%;
+  }
+
   .teamGrid {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    row-gap: 1.75rem;
   }
 
   .cardColumn {
-    width: 100%;
-    max-width: min(260px, 84%);
+    max-width: min(228px, 82%);
+  }
+
+  .idCard {
+    max-width: 228px;
   }
 
   .hangingString {
-    height: min(var(--string-length, 40px), 38px);
+    height: min(var(--string-length, 32px), 30px);
   }
 
   .pendulum {
-    --swing-angle: 1.05deg;
+    --swing-angle: 0.5deg;
   }
 
   .yearTabs {
@@ -1216,7 +1246,7 @@
   .yearTab {
     flex: 1 1 calc(50% - 0.5rem);
     min-width: 0;
-    height: 42px;
+    height: 40px;
   }
 
   .yearTabInner {
@@ -1240,35 +1270,30 @@
   .panel,
   .pendulum,
   .lightboxBackdrop,
-  .lightboxDialog,
-  .titleText,
-  .yearTab::before,
-  .networkBackdrop::before {
+  .lightboxDialog {
     animation: none !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .networkBackdrop::before {
-    transform: scale(1.04) !important;
   }
 
   .titleText {
+    animation: none !important;
     fill: #ffffff !important;
     stroke-dashoffset: 0 !important;
     stroke-opacity: 0.78 !important;
     stroke-width: 1.6 !important;
   }
 
-  .yearTab::before {
-    opacity: 0 !important;
+  .teamRow,
+  .teamRow[data-reveal-dir="left"][data-revealed="false"],
+  .teamRow[data-reveal-dir="right"][data-revealed="false"],
+  .cardColumn,
+  .cardColumn[data-reveal-dir="left"][data-revealed="false"],
+  .cardColumn[data-reveal-dir="right"][data-revealed="false"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
   }
 
-  .yearTabActive {
-    background: linear-gradient(135deg, #38bdf8, #6366f1, #a855f7) !important;
-  }
-
-  .yearTab:hover,
   .cardColumn:hover .pendulum,
   .cardColumn:focus-within .pendulum,
   .pendulumClickSwing,

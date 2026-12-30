@@ -17,6 +17,7 @@ export default function YearNavigation({ years, activeYearId, onSelectYear }) {
               role="tab"
               aria-selected={isActive}
               aria-controls={`panel-${year.id}`}
+              data-year-theme={year.id}
               className={`${styles.yearTab}${isActive ? ` ${styles.yearTabActive}` : ""}`}
               onClick={() => onSelectYear(year.id)}
             >

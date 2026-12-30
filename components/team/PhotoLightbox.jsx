@@ -6,7 +6,12 @@ import { X } from "lucide-react";
 import { getMemberInitials } from "./data/teamData";
 import styles from "./Team.module.css";
 
-export default function PhotoLightbox({ member, batchLabel, onClose }) {
+export default function PhotoLightbox({
+  member,
+  batchLabel,
+  yearId,
+  onClose,
+}) {
   const closeButtonRef = useRef(null);
 
   useEffect(() => {
@@ -46,6 +51,7 @@ export default function PhotoLightbox({ member, batchLabel, onClose }) {
     >
       <div
         className={styles.lightboxDialog}
+        data-year-theme={yearId}
         onClick={(event) => event.stopPropagation()}
       >
         <button

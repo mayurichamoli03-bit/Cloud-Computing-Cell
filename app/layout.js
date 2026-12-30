@@ -3,7 +3,7 @@ import "./globals.css";
 import ElevatorSidebar from "../components/ElevatorSidebar";
 import Footer from "../components/Footer";
 import IntroScreen from "../components/IntroScreen";
-import SocialSidebar from "../components/SocialSidebar";
+import GlobalBackground from "../components/GlobalBackground";
 import { CONTACT_INFO } from "../components/contact/contactConfig";
 import { socialLinks } from "../config/siteLinks";
 import {
@@ -144,9 +144,9 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
+        <GlobalBackground />
         <IntroScreen />
         <ElevatorSidebar />
-        <SocialSidebar />
         <div className="site-content">
           {children}
           <Footer />

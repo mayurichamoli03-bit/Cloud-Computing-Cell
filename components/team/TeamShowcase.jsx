@@ -5,7 +5,7 @@ import { Users } from "lucide-react";
 import { DEFAULT_YEAR_ID, TEAM_YEARS } from "./data/teamData";
 import TeamHeader from "./TeamHeader";
 import YearNavigation from "./YearNavigation";
-import HangingMemberCard from "./HangingMemberCard";
+import TeamGrid from "./TeamGrid";
 import PhotoLightbox from "./PhotoLightbox";
 import styles from "./Team.module.css";
 
@@ -33,10 +33,7 @@ export default function TeamShowcase() {
       : activeYear.batch.replace("Batch ", "");
 
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.networkBackdrop} aria-hidden="true" />
-      <div className={styles.ambientWash} aria-hidden="true" />
-
+    <div className={styles.wrapper} data-team-wrapper="">
       <main className={styles.main}>
         <TeamHeader />
 
@@ -51,6 +48,7 @@ export default function TeamShowcase() {
           id={`panel-${activeYear.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${activeYear.id}`}
+          data-year-theme={activeYear.id}
           className={styles.panel}
         >
           <div className={styles.batchHeader}>
@@ -63,7 +61,7 @@ export default function TeamShowcase() {
 
           {hasBatches ? (
             <div className={styles.alumniGroups}>
-              {activeYear.batches.map((group) => (
+              {activeYear.batches.map((group, batchIndex) => (
                 <section
                   key={group.batch}
                   className={styles.alumniBatchSection}
@@ -78,38 +76,23 @@ export default function TeamShowcase() {
                     <span className={styles.subBatchLine} aria-hidden="true" />
                   </div>
 
-                  <div className={styles.galleryStage}>
-                    <div className={styles.suspensionRail} aria-hidden="true" />
-                    <div className={styles.teamGrid}>
-                      {group.members.map((member, index) => (
-                        <HangingMemberCard
-                          key={`${group.batch}-${member.name}`}
-                          member={member}
-                          index={index}
-                          batchLabel={group.batch}
-                          onPreviewPhoto={handlePreviewPhoto}
-                        />
-                      ))}
-                    </div>
-                  </div>
+                  <TeamGrid
+                    members={group.members}
+                    keyPrefix={group.batch}
+                    batchLabel={group.batch}
+                    onPreviewPhoto={handlePreviewPhoto}
+                    autoRevealFirstRow={batchIndex === 0}
+                  />
                 </section>
               ))}
             </div>
           ) : hasMembers ? (
-            <div className={styles.galleryStage}>
-              <div className={styles.suspensionRail} aria-hidden="true" />
-              <div className={styles.teamGrid}>
-                {activeYear.members.map((member, index) => (
-                  <HangingMemberCard
-                    key={`${activeYear.id}-${member.name}`}
-                    member={member}
-                    index={index}
-                    batchLabel={batchShort}
-                    onPreviewPhoto={handlePreviewPhoto}
-                  />
-                ))}
-              </div>
-            </div>
+            <TeamGrid
+              members={activeYear.members}
+              keyPrefix={activeYear.id}
+              batchLabel={batchShort}
+              onPreviewPhoto={handlePreviewPhoto}
+            />
           ) : (
             <div className={styles.emptyState}>
               <div className={styles.emptyCard}>
@@ -132,6 +115,7 @@ export default function TeamShowcase() {
       <PhotoLightbox
         member={preview?.member || null}
         batchLabel={preview?.batchLabel || ""}
+        yearId={activeYear.id}
         onClose={handleClosePreview}
       />
     </div>
