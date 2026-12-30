@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./page.module.css";
 import FloatingImage from "../components/FloatingImage";
 import GlobalBackground from "../components/GlobalBackground";
+import RegisterButton from "../components/RegisterButton";
 
 /* =========================================
    ANIMATED SVG HEADING
@@ -532,6 +533,10 @@ export default function HomePage() {
       <GlobalBackground />
       {/* HERO SECTION */}
       <section className={styles.hero} id="home">
+        <div className={styles.registerButtonPosition}>
+          <RegisterButton />
+        </div>
+
         <div className={styles.heroContent}>
           <div className={styles.heroText}>
             <AnimatedHeading level="h1" imageReveal>
