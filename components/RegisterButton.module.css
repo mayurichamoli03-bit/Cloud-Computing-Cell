@@ -1,0 +1,243 @@
+/*
+From Uiverse.io by Navarog21 - [https://uiverse.io/Navarog21/ordinary-rat-19](https://uiverse.io/Navarog21/ordinary-rat-19)
+MIT License, Copyright (c) Navarog21 (Arkiweez)
+*/
+
+.registerButton {
+  position: relative;
+  display: inline-flex;
+  width: 11em;
+  height: 4em;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  transition: 0.1s;
+  background-color: transparent;
+  border: none;
+  color: #ddebf0;
+  font-size: inherit;
+  font-weight: bold;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.registerButton:focus-visible {
+  outline: 2px solid #27c39f;
+  outline-offset: 4px;
+}
+
+.registerLabel {
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.08em;
+}
+
+.registerClip {
+  --color: #2761c3;
+  position: absolute;
+  top: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border: 5px double var(--color);
+  box-shadow: inset 0 0 15px #195480;
+  clip-path: polygon(
+    30% 0%,
+    70% 0%,
+    100% 30%,
+    100% 70%,
+    70% 100%,
+    30% 100%,
+    0% 70%,
+    0% 30%
+  );
+  -webkit-clip-path: polygon(
+    30% 0%,
+    70% 0%,
+    100% 30%,
+    100% 70%,
+    70% 100%,
+    30% 100%,
+    0% 70%,
+    0% 30%
+  );
+}
+
+.registerArrow {
+  position: absolute;
+  top: 35%;
+  width: 11%;
+  height: 30%;
+  transition: 0.2s;
+  background-color: #2761c3;
+}
+
+.leftArrow {
+  left: -13.5%;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  -webkit-clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+
+.rightArrow {
+  left: 102%;
+  clip-path: polygon(100% 49%, 0 0, 0 100%);
+  -webkit-clip-path: polygon(100% 49%, 0 0, 0 100%);
+}
+
+.registerButton:hover .rightArrow,
+.registerButton:focus-visible .rightArrow {
+  left: -15%;
+  background-color: #27c39f;
+  animation: 0.6s ease-in-out both infinite alternate rightArrow8;
+}
+
+.registerButton:hover .leftArrow,
+.registerButton:focus-visible .leftArrow {
+  left: 103%;
+  background-color: #27c39f;
+  animation: 0.6s ease-in-out both infinite alternate leftArrow8;
+}
+
+.registerCorner {
+  position: absolute;
+  width: 4em;
+  height: 4em;
+  background-color: #2761c3;
+  box-shadow: inset 1px 1px 8px #2781c3;
+  transform: scale(1) rotate(45deg);
+  transition: 0.2s;
+}
+
+.rightTop {
+  top: -1.98em;
+  left: 91%;
+}
+
+.leftTop {
+  top: -1.96em;
+  left: -3em;
+}
+
+.leftBottom {
+  top: 2.1em;
+  left: -2.15em;
+}
+
+.rightBottom {
+  top: 45%;
+  left: 88%;
+}
+
+.registerButton:hover .leftTop,
+.registerButton:focus-visible .leftTop {
+  animation:
+    0.1s ease-in-out 0.05s both changeColor8,
+    0.2s linear 0.4s both lightEffect8;
+}
+
+.registerButton:hover .rightTop,
+.registerButton:focus-visible .rightTop {
+  animation:
+    0.1s ease-in-out 0.15s both changeColor8,
+    0.2s linear 0.4s both lightEffect8;
+}
+
+.registerButton:hover .rightBottom,
+.registerButton:focus-visible .rightBottom {
+  animation:
+    0.1s ease-in-out 0.25s both changeColor8,
+    0.2s linear 0.4s both lightEffect8;
+}
+
+.registerButton:hover .leftBottom,
+.registerButton:focus-visible .leftBottom {
+  animation:
+    0.1s ease-in-out 0.35s both changeColor8,
+    0.2s linear 0.4s both lightEffect8;
+}
+
+.registerButton:hover .registerCorner,
+.registerButton:focus-visible .registerCorner {
+  transform: scale(1.25) rotate(45deg);
+}
+
+.registerButton:hover .registerClip,
+.registerButton:focus-visible .registerClip {
+  --color: #27c39f;
+  animation: 0.2s ease-in-out 0.55s both greenLight8;
+}
+
+@keyframes changeColor8 {
+  from {
+    background-color: #2781c3;
+  }
+
+  to {
+    background-color: #27c39f;
+  }
+}
+
+@keyframes lightEffect8 {
+  from {
+    box-shadow: 1px 1px 5px #27c39f;
+  }
+
+  to {
+    box-shadow: 0 0 2px #27c39f;
+  }
+}
+
+@keyframes greenLight8 {
+  from {
+  }
+
+  to {
+    box-shadow: inset 0 0 32px #27c39f;
+  }
+}
+
+@keyframes leftArrow8 {
+  from {
+    transform: translate(0);
+  }
+
+  to {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes rightArrow8 {
+  from {
+    transform: translate(0);
+  }
+
+  to {
+    transform: translateX(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registerButton,
+  .registerArrow,
+  .registerCorner {
+    transition-duration: 0.01ms;
+  }
+
+  .registerButton:hover .rightArrow,
+  .registerButton:focus-visible .rightArrow,
+  .registerButton:hover .leftArrow,
+  .registerButton:focus-visible .leftArrow,
+  .registerButton:hover .leftTop,
+  .registerButton:focus-visible .leftTop,
+  .registerButton:hover .rightTop,
+  .registerButton:focus-visible .rightTop,
+  .registerButton:hover .rightBottom,
+  .registerButton:focus-visible .rightBottom,
+  .registerButton:hover .leftBottom,
+  .registerButton:focus-visible .leftBottom,
+  .registerButton:hover .registerClip,
+  .registerButton:focus-visible .registerClip {
+    animation: none;
+  }
+}
