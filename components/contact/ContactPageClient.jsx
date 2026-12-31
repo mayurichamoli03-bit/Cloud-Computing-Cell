@@ -1,4 +1,3 @@
-import GlobalBackground from "../GlobalBackground";
 import ContactForm from "./ContactForm";
 import ContactHeader from "./ContactHeader";
 import ContactInfoCards from "./ContactInfoCards";
@@ -12,7 +11,6 @@ const MAPS_EMBED_URL =
 export default function ContactPageClient() {
   return (
     <div className={styles.wrapper}>
-      <GlobalBackground />
 
       <main className={styles.main}>
         <ContactHeader />

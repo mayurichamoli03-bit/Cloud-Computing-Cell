@@ -1,7 +1,6 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --social-sidebar-width: 68px;
   --mobile-header-height: 64px;
 }
 
@@ -14,6 +13,7 @@
 
 html {
   height: 100%;
+  background: #050812;
 }
 
 html,
@@ -28,22 +28,21 @@ body {
   display: flex;
   flex-direction: column;
   color: var(--foreground);
-  background: var(--background);
+  background: transparent;
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .site-content {
-  width: calc(100% - 206px - var(--social-sidebar-width));
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 206px);
   min-width: 0;
   min-height: 100%;
   flex: 1;
   margin-left: 206px;
-  margin-right: var(--social-sidebar-width);
-  transition:
-    filter 450ms ease,
-    transform 450ms ease;
+  transition: transform 450ms ease;
 }
 
 .site-content > main {
@@ -54,7 +53,6 @@ body {
 }
 
 body.elevator-is-moving .site-content {
-  filter: blur(1.5px);
   transform: translateY(5px);
 }
 
@@ -83,8 +81,7 @@ a {
   .site-content {
     width: 100%;
     margin-left: 0;
-    margin-right: 0;
-    padding-top: 0;
+    padding-top: var(--mobile-header-height, 64px);
   }
 }
 

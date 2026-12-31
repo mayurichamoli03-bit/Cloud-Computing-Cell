@@ -1,10 +1,12 @@
 import TeamShowcase from "../../components/team/TeamShowcase";
+import { createPageMetadata } from "../../config/siteMetadata";
 
-export const metadata = {
-  title: "Team Members | Illuminate — Cloud Computing Cell, AKGEC",
+export const metadata = createPageMetadata({
+  title: "Team",
   description:
-    "Meet the developers, cloud engineers, ML practitioners, and designers behind Illuminate Society.",
-};
+    "Meet current and past members of Cloud Computing Cell (CCC), the student-led technical community at AKGEC.",
+  path: "/team",
+});
 
 export default function TeamPage() {
   return <TeamShowcase />;

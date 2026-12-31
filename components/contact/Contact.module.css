@@ -5,7 +5,7 @@
   min-height: 100vh;
   min-height: 100svh;
   overflow: clip;
-  background: #050812;
+  background: transparent;
   color: #f1f5f9;
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
@@ -78,7 +78,6 @@
   width: min(100%, 560px);
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.38));
 }
 
 .titleText {
@@ -114,8 +113,6 @@
   stroke: url(#ccc-contact-heading-hover-stroke);
   stroke-width: 2.6;
   stroke-opacity: 1;
-  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.65))
-    drop-shadow(0 0 10px rgba(167, 139, 250, 0.5));
 }
 
 .subtitle {
@@ -789,6 +786,19 @@
 @container (min-width: 48rem) {
   .infoGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .input {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .submitBtn,
+  .secondaryBtn,
+  .copyBtn {
+    min-height: 44px;
   }
 }
 

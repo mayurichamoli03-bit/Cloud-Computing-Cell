@@ -1,7 +1,15 @@
 import Link from "next/link";
 import EventsCarousel from "../../components/events/EventsCarousel";
+import { createPageMetadata } from "../../config/siteMetadata";
 import GlobalBackground from "../../components/GlobalBackground";
 import styles from "./events.module.css";
+
+export const metadata = createPageMetadata({
+  title: "Events",
+  description:
+    "Explore Cloud Computing Cell events at AKGEC, including workshops, hackathons, technical sessions, and competitions.",
+  path: "/events",
+});
 
 const pastEvents = [
   {

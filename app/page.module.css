@@ -97,7 +97,6 @@
 
 .animatedHeading:hover .headingText {
   stroke: #75dff0;
-  filter: drop-shadow(0 0 7px rgba(83, 225, 237, 0.55));
 }
 
 .heroRevealHeading:hover .headingText {
@@ -1311,7 +1310,7 @@
   .heroContent {
     grid-template-columns: 1fr;
     gap: 40px;
-    padding-top: 45px;
+    padding-top: 28px;
   }
 
   .heroText .headingText {

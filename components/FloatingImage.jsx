@@ -2,6 +2,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import styles from "./FloatingImage.module.css";
 
 export default function FloatingImage({ src, alt, className = "" }) {
@@ -47,7 +48,12 @@ export default function FloatingImage({ src, alt, className = "" }) {
       onMouseLeave={handleMouseLeave}
     >
       <div ref={imageRef} className={styles.floatingImageInner}>
-        <img src={src} alt={alt} />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 40vw"
+        />
       </div>
     </div>
   );

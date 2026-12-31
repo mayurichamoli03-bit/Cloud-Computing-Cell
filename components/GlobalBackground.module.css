@@ -1,12 +1,10 @@
 .backdrop {
-  position: sticky;
-  top: 0;
-  width: 100%;
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100vw;
   height: 100vh;
   height: 100svh;
-  margin-bottom: -100vh;
-  margin-bottom: -100svh;
-  z-index: 0;
   overflow: hidden;
   pointer-events: none;
   background: #050812;
@@ -19,7 +17,7 @@
 }
 
 .ambientWash {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
