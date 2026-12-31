@@ -21,7 +21,7 @@ export default function MobileHeader({
         >
           <Image
             className="mobile-brand-logo"
-            src="/cloud-computing-cell-logo.png"
+            src="/cloud-computing-cell-logo.webp"
             alt="Cloud Computing Cell logo"
             width={868}
             height={768}
