@@ -224,7 +224,7 @@
 .activeCard {
   width: clamp(195px, 25vw, 255px);
   height: 310px;
-  border: 1px solid var(--cyan);
+  border: 1px solid #4978ff;
 
   box-shadow:
     0 0 0 1px rgba(81, 217, 237, 0.14),
@@ -374,10 +374,10 @@
 .pastCard:hover {
   z-index: 2;
   transform: translateY(-9px);
-  border-color: rgba(81, 217, 237, 0.55);
+  border-color: #4978ff;
   box-shadow:
     0 15px 35px rgba(0, 0, 0, 0.32),
-    0 0 22px rgba(81, 217, 237, 0.1);
+    0 0 22px rgba(73, 120, 255, 0.1);
 }
 
 .pastImage {
@@ -449,7 +449,7 @@
 }
 
 .eventMeta {
-  color: var(--cyan);
+  color: #4978ff;
   font-family: monospace;
   font-size: 9px;
   letter-spacing: 0.08em;
@@ -510,7 +510,7 @@
   content: "";
   background: radial-gradient(
     circle at 50% 0%,
-    rgba(81, 217, 237, 0.15),
+    rgba(73, 120, 255, 0.15),
     transparent 70%
   );
   opacity: 0;
@@ -519,11 +519,11 @@
 
 .category:hover {
   transform: translateY(-7px);
-  border-color: rgba(81, 217, 237, 0.55);
+  border-color: rgba(73, 120, 255, 0.55);
   background: linear-gradient(145deg, #222b40, #171d2b);
   box-shadow:
     0 12px 25px rgba(0, 0, 0, 0.28),
-    0 0 18px rgba(81, 217, 237, 0.1);
+    0 0 18px rgba(73, 120, 255, 0.1);
 }
 
 .category:hover::before {
@@ -532,7 +532,7 @@
 
 .categoryIcon {
   position: relative;
-  color: var(--cyan);
+  color: #4978ff;
   font-size: 25px;
   transition:
     transform 300ms ease,
@@ -541,7 +541,7 @@
 
 .category:hover .categoryIcon {
   transform: scale(1.2) translateY(-2px);
-  filter: drop-shadow(0 0 8px rgba(81, 217, 237, 0.65));
+  filter: drop-shadow(0 0 8px rgba(73, 120, 255, 0.65));
 }
 
 .categoryName {

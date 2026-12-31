@@ -22,8 +22,7 @@
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
-.heroText .headingText,
-.heroText .heroImageText {
+.heroText .headingText {
   font-size: 78px;
 }
 
@@ -90,33 +89,19 @@
 }
 
 .heroText .heroRevealHeading .headingText {
-  animation: heroHeadingReveal 9.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-}
-
-.heroText .heroImageText {
-  font-family: var(--font-geist-sans), Arial, sans-serif;
-  font-size: 70px;
-  font-weight: 650;
-  letter-spacing: -2px;
-  paint-order: stroke fill;
-  opacity: 0;
-  animation: heroImageReveal 9.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-}
-
-.heroText .heroRevealMask {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: heroMaskReveal 9.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-}
-
-.heroHeadingImage {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: heroImagePan 9.6s ease-in-out infinite;
+  animation: none;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  transition: none;
 }
 
 .animatedHeading:hover .headingText {
   stroke: #75dff0;
+}
+
+.heroRevealHeading:hover .headingText {
+  stroke: rgba(220, 236, 255, 0.82);
+  filter: none;
 }
 
 @keyframes headingStrokeDraw {
@@ -133,80 +118,6 @@
   to {
     fill: #f1f5f9;
     stroke: transparent;
-  }
-}
-
-@keyframes heroHeadingReveal {
-  0% {
-    fill: transparent;
-    stroke: #53e1ed;
-    stroke-dasharray: 2400;
-    stroke-dashoffset: 2400;
-  }
-  20% {
-    fill: transparent;
-    stroke-dashoffset: 0;
-  }
-  31% {
-    fill: #f1f5f9;
-    stroke: transparent;
-  }
-  82% {
-    fill: #f1f5f9;
-    stroke: transparent;
-  }
-  92% {
-    fill: transparent;
-    stroke: #53e1ed;
-    stroke-dashoffset: 0;
-  }
-  100% {
-    fill: transparent;
-    stroke-dashoffset: 2400;
-  }
-}
-
-@keyframes heroMaskReveal {
-  0%,
-  12% {
-    transform: scaleX(0);
-  }
-  31%,
-  82% {
-    transform: scaleX(1);
-  }
-  92%,
-  100% {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes heroImageReveal {
-  0%,
-  20% {
-    opacity: 0;
-  }
-  31%,
-  82% {
-    opacity: 0.95;
-  }
-  92%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes heroImagePan {
-  0%,
-  12% {
-    transform: translateX(-70px) scale(1.04);
-  }
-  31%,
-  82% {
-    transform: translateX(34px) scale(1.04);
-  }
-  100% {
-    transform: translateX(-70px) scale(1.04);
   }
 }
 
@@ -1227,7 +1138,7 @@
   position: relative;
   padding: 26px 15px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid #4978ff;
   border-radius: 15px;
   background: linear-gradient(145deg, #1c202d, #191c27);
   text-align: center;
@@ -1243,7 +1154,7 @@
   left: 50%;
   width: 45%;
   height: 2px;
-  background: var(--cyan);
+  background: #4978ff;
   content: "";
   transform: translateX(-50%);
   opacity: 0;
@@ -1251,7 +1162,7 @@
 }
 
 .statCard:hover {
-  border-color: rgba(72, 217, 233, 0.45);
+  border-color: rgba(73, 120, 255, 0.45);
   transform: translateY(-5px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
 }
@@ -1262,11 +1173,51 @@
 
 .statCard h2 {
   margin: 0;
-  color: var(--cyan);
+  color: #4978ff;
   font-family: var(--font-geist-mono), monospace;
   font-size: 29px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+.counterNumber {
+  display: inline-flex;
+  height: 1em;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.counterDigitWindow {
+  display: inline-block;
+  width: 1ch;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1em;
+  vertical-align: top;
+}
+
+.counterDigitTrack {
+  display: block;
+  line-height: 1em;
+  will-change: transform;
+}
+
+.counterDigitCell {
+  display: block;
+  width: 1ch;
+  height: 1em;
+  line-height: 1em;
+  text-align: center;
+}
+
+.counterSeparator {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.counterSuffix {
+  display: inline-block;
 }
 
 .statCard p {
@@ -1290,10 +1241,6 @@
   }
 
   .heroText .headingText {
-    font-size: 62px;
-  }
-
-  .heroText .heroImageText {
     font-size: 62px;
   }
 
@@ -1367,11 +1314,6 @@
   }
 
   .heroText .headingText {
-    font-size: 57px;
-    letter-spacing: -1.3px;
-  }
-
-  .heroText .heroImageText {
     font-size: 57px;
     letter-spacing: -1.3px;
   }
@@ -1578,10 +1520,6 @@
     font-size: 49px;
   }
 
-  .heroText .heroImageText {
-    font-size: 49px;
-  }
-
   .heroButtons {
     flex-direction: column;
   }
@@ -1648,20 +1586,6 @@
 
   .headingInView .headingText {
     animation: none;
-  }
-
-  .heroHeadingImage,
-  .heroRevealMask,
-  .heroImageText {
-    animation: none;
-  }
-
-  .heroRevealMask {
-    transform: scaleX(1);
-  }
-
-  .heroImageText {
-    opacity: 0.95;
   }
 
   .domainOverlay,
