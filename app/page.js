@@ -71,7 +71,6 @@ function AnimatedHeading({
               height="112"
             >
               <image
-                className={styles.heroHeadingImage}
                 href="/images/HomeHero.png"
                 x="-180"
                 y="-22"
@@ -81,26 +80,6 @@ function AnimatedHeading({
               />
             </pattern>
           )}
-
-          {imageReveal && (
-            <mask
-              id={`${gradientId}-hero-mask`}
-              maskUnits="userSpaceOnUse"
-              x="0"
-              y="-12"
-              width={viewWidth}
-              height="132"
-            >
-              <rect
-                className={styles.heroRevealMask}
-                x="0"
-                y="-12"
-                width={viewWidth}
-                height="132"
-                fill="white"
-              />
-            </mask>
-          )}
         </defs>
 
         <text
@@ -109,31 +88,27 @@ function AnimatedHeading({
           y="86"
           textLength={imageReveal ? viewWidth - 4 : undefined}
           lengthAdjust={imageReveal ? "spacingAndGlyphs" : undefined}
-          fill="transparent"
-          stroke={`url(#${gradientId}-stroke)`}
-          strokeWidth="1.5"
+          fill={
+            imageReveal
+              ? `url(#${gradientId}-hero-image)`
+              : "transparent"
+          }
+          stroke={
+            imageReveal
+              ? "rgba(220, 236, 255, 0.82)"
+              : `url(#${gradientId}-stroke)`
+          }
+          strokeWidth={imageReveal ? "0.8" : "1.5"}
           strokeLinecap="round"
           strokeLinejoin="round"
+          style={
+            imageReveal
+              ? { fill: `url(#${gradientId}-hero-image)` }
+              : undefined
+          }
         >
           {text}
         </text>
-
-        {imageReveal && (
-          <text
-            className={styles.heroImageText}
-            x="2"
-            y="86"
-            textLength={imageReveal ? viewWidth - 4 : undefined}
-            lengthAdjust={imageReveal ? "spacingAndGlyphs" : undefined}
-            fill={`url(#${gradientId}-hero-image)`}
-            stroke="rgba(83, 225, 237, 0.72)"
-            strokeWidth="0.7"
-            mask={`url(#${gradientId}-hero-mask)`}
-            aria-hidden="true"
-          >
-            {text}
-          </text>
-        )}
       </svg>
     </HeadingTag>
   );
@@ -149,7 +124,7 @@ const missionCards = [
     title: "Innovation",
     description:
       "Exploring emerging cloud-native patterns, AI models, and modern software architectures through hands-on experimentation.",
-    color: "#54D5ED",
+    color: "#2761c3",
   },
   {
     number: "02",
@@ -271,6 +246,84 @@ const statistics = [
   { label: "Society Members", target: 40 },
   { label: "Events Organized", target: 30 },
 ];
+
+function updateCounterRollers(element, value) {
+  const target = Number(element.dataset.count);
+
+  element.querySelectorAll("[data-digit-place]").forEach((digitWindow) => {
+    const place = Number(digitWindow.dataset.digitPlace);
+    const maxPosition = Math.floor(target / place);
+    const position = Math.min(value / place, maxPosition);
+    const digitTrack = digitWindow.firstElementChild;
+    const isVisible = place === 1 || value >= place;
+
+    digitTrack.style.transform = `translateY(-${position % 10}em)`;
+    digitWindow.style.visibility = isVisible ? "visible" : "hidden";
+    digitWindow.style.width = isVisible ? "1ch" : "0";
+  });
+
+  element.querySelectorAll("[data-separator-threshold]").forEach((separator) => {
+    const isVisible = value >= Number(separator.dataset.separatorThreshold);
+
+    separator.style.visibility = isVisible ? "visible" : "hidden";
+    separator.style.width = isVisible ? "auto" : "0";
+  });
+}
+
+function RollingCounter({ target }) {
+  const formattedTarget = target.toLocaleString("en-IN");
+  const digitCount = String(target).length;
+  let digitIndex = 0;
+
+  return (
+    <h2 data-count={target} aria-label={`${formattedTarget}+`}>
+      <span className={styles.counterNumber} aria-hidden="true">
+        {Array.from(formattedTarget).map((character, index) => {
+          if (character === ",") {
+            const threshold = 10 ** (digitCount - digitIndex);
+
+            return (
+              <span
+                key={`separator-${index}`}
+                className={styles.counterSeparator}
+                data-separator-threshold={threshold}
+                style={{ visibility: "hidden", width: 0 }}
+              >
+                {character}
+              </span>
+            );
+          }
+
+          const place = 10 ** (digitCount - digitIndex - 1);
+          const isUnits = place === 1;
+          digitIndex += 1;
+
+          return (
+            <span
+              key={`digit-${index}`}
+              className={styles.counterDigitWindow}
+              data-digit-place={place}
+              style={
+                isUnits
+                  ? undefined
+                  : { visibility: "hidden", width: 0 }
+              }
+            >
+              <span className={styles.counterDigitTrack}>
+                {Array.from({ length: 20 }, (_, row) => (
+                  <span className={styles.counterDigitCell} key={row}>
+                    {row % 10}
+                  </span>
+                ))}
+              </span>
+            </span>
+          );
+        })}
+        <span className={styles.counterSuffix}>+</span>
+      </span>
+    </h2>
+  );
+}
 
 export default function HomePage() {
   const pageRef = useRef(null);
@@ -496,30 +549,39 @@ export default function HomePage() {
     ).matches;
 
     const ctx = gsap.context(() => {
+      elements.forEach((element) => updateCounterRollers(element, 0));
+
+      if (prefersReducedMotion) {
+        elements.forEach((element) =>
+          updateCounterRollers(element, Number(element.dataset.count))
+        );
+        return;
+      }
+
+      const timeline = gsap.timeline({ paused: true });
+
       elements.forEach((element) => {
         const target = Number(element.dataset.count);
         const counter = { value: 0 };
 
-        if (prefersReducedMotion) {
-          element.textContent = `${target.toLocaleString("en-IN")}+`;
-          return;
-        }
-
-        gsap.to(counter, {
+        timeline.to(counter, {
           value: target,
-          duration: 2.4,
+          duration: 3.2,
           ease: "power2.out",
-          roundProps: "value",
           onUpdate: () => {
-            element.textContent =
-              `${Math.round(counter.value).toLocaleString("en-IN")}+`;
+            updateCounterRollers(element, counter.value);
           },
-          scrollTrigger: {
-            trigger: statsRef.current,
-            start: "top 85%",
-            once: true,
+          onComplete: () => {
+            updateCounterRollers(element, target);
           },
-        });
+        }, 0);
+      });
+
+      ScrollTrigger.create({
+        trigger: statsRef.current,
+        start: "top 85%",
+        once: true,
+        onEnter: () => timeline.play(),
       });
     }, statsRef);
 
@@ -727,7 +789,7 @@ It offers a platform for managing and deploying cloud services, helping students
           <div className={styles.statsGrid}>
             {statistics.map((stat) => (
               <div className={styles.statCard} key={stat.label}>
-                <h2 data-count={stat.target}>0+</h2>
+                <RollingCounter target={stat.target} />
                 <p>{stat.label}</p>
               </div>
             ))}
