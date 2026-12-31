@@ -99,11 +99,12 @@ function createShader(gl, type, source) {
   return shader;
 }
 
-export default function FooterBackdrop() {
+export default function FooterBackdrop({ className = "footer-backdrop" }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (canvas) canvas.style.display = "block";
     const gl = canvas?.getContext("webgl", {
       alpha: false,
       antialias: false,
@@ -112,6 +113,7 @@ export default function FooterBackdrop() {
 
     if (!gl) {
       console.error("WebGL is unavailable; the footer uses its static fallback.");
+      if (canvas) canvas.style.display = "none";
       return undefined;
     }
 
@@ -148,6 +150,7 @@ export default function FooterBackdrop() {
       }
     } catch (error) {
       console.error("Could not initialize the footer background.", error);
+      if (canvas) canvas.style.display = "none";
       return undefined;
     }
 
@@ -244,5 +247,5 @@ export default function FooterBackdrop() {
     };
   }, []);
 
-  return <canvas className="footer-backdrop" ref={canvasRef} aria-hidden="true" />;
+  return <canvas className={className} ref={canvasRef} aria-hidden="true" />;
 }
