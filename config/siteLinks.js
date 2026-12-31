@@ -23,7 +23,7 @@ export const socialLinks = [
   {
     id: "linkedin",
     name: "LinkedIn",
-    href: "https://www.linkedin.com/company/cloud-computing-cell-akgec/",
+    href: "https://www.linkedin.com/company/cloud-computing-cell-ccc-akgec/",
   },
   {
     id: "instagram",

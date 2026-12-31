@@ -118,7 +118,7 @@ export default function HangingMemberCard({
                   src={member.profile}
                   alt={member.name}
                   fill
-                  sizes="(max-width: 480px) 72vw, (max-width: 740px) 42vw, (max-width: 980px) 28vw, 204px"
+                  sizes="(max-width: 440px) 228px, (max-width: 740px) 42vw, (max-width: 980px) 28vw, 204px"
                   unoptimized
                   className={styles.photoImg}
                   style={photoStyle}

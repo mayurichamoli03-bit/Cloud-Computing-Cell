@@ -40,7 +40,7 @@ export default function Footer() {
             <div className="footer-brand-lockup">
               <Image
                 className="footer-logo"
-                src="/cloud-computing-cell-logo.png"
+                src="/cloud-computing-cell-logo.webp"
                 alt="Cloud Computing Cell logo"
                 width={868}
                 height={768}

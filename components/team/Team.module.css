@@ -1286,10 +1286,6 @@
     max-width: min(228px, 92%);
   }
 
-  .photoImg {
-    object-fit: contain;
-  }
-
   .eyebrowLine {
     width: 14px;
   }

@@ -164,7 +164,7 @@
   gap: clamp(0.2rem, 0.8cqw, 0.65rem)
     clamp(0.6rem, 1.55cqw, 1.4rem);
   width: 100%;
-  color: #512bff;
+  color: #38bdf8;
   font-family: var(--font-geist-sans), Arial, sans-serif;
   font-size: clamp(0.9rem, 6.8cqw, 7rem);
   font-weight: 850;
@@ -193,10 +193,10 @@
 .footer-title-letter-fill {
   display: inline-block;
   background-image: linear-gradient(
-    110deg,
-    #512bff 0%,
-    #f594f5 50%,
-    #b39acd 100%
+    90deg,
+    #075985 0%,
+    #38bdf8 24%,
+    #0284c7 100%
   );
   background-position: 0% 50%;
   background-size: 220% 100%;
@@ -206,6 +206,9 @@
   color: transparent;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  text-shadow:
+    0 0 10px rgba(56, 189, 248, 0.18),
+    0 0 22px rgba(2, 132, 199, 0.1);
   will-change: background-position;
 }
 
