@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Volume2, VolumeX, X } from "lucide-react";
 import { navigationLinks } from "../config/siteLinks";
 import MobileHeader from "./MobileHeader";
+import FooterBackdrop from "./FooterBackdrop";
 import "./ElevatorSidebar.css";
 
 const COMPACT_MEDIA_QUERY = "(max-width: 1023px)";
@@ -345,6 +346,8 @@ export default function ElevatorSidebar() {
         <div
           className={`elevator-panel${isTransitioning ? " is-moving" : ""}`}
         >
+          <div className="elevator-header-fallback" aria-hidden="true" />
+          <FooterBackdrop className="elevator-header-backdrop" />
           <div className="elevator-drawer-header">
             <span className="elevator-drawer-title">NAVIGATION</span>
             <button
@@ -373,26 +376,23 @@ export default function ElevatorSidebar() {
                 Think Develop Deploy
               </span>
             </div>
-            <span className="elevator-brand-light" aria-hidden="true" />
           </div>
 
           <section
             className="elevator-display"
-            aria-label={`Floor ${displayedFloor.floor}, ${displayedFloor.name}, ${status}`}
+            aria-label={`Floor ${displayedFloor.floor}, ${displayedFloor.name}${status === "STANDBY" ? "" : `, ${status}`}`}
             aria-live="polite"
           >
             <div className="elevator-display-heading">
               <span>FLOOR</span>
-              <span className="elevator-signal" aria-hidden="true" />
             </div>
             <span className="elevator-floor-number" ref={displayNumberRef}>
               {displayedFloor.floor}
             </span>
             <span className="elevator-floor-name">{displayedFloor.name}</span>
-            <span className="elevator-status">
-              <span className="elevator-status-light" aria-hidden="true" />
-              {status}
-            </span>
+            {status !== "STANDBY" && (
+              <span className="elevator-status">{status}</span>
+            )}
           </section>
 
           <div className="elevator-divider" aria-hidden="true">

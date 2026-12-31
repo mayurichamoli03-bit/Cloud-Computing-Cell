@@ -16,13 +16,6 @@
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
-.footer-social-gradient-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 .footer-backdrop {
   position: absolute;
   z-index: -1;
@@ -150,15 +143,7 @@
   width: 17px;
   height: 17px;
   flex: 0 0 17px;
-  fill: url(#footer-social-gradient);
-}
-
-.footer-social a:hover svg {
-  fill: url(#footer-social-hover-gradient);
-}
-
-.footer-social a:focus-visible svg {
-  fill: url(#footer-social-focus-gradient);
+  color: #c9a1ff;
 }
 
 .footer-social-unavailable {
@@ -179,7 +164,7 @@
   gap: clamp(0.2rem, 0.8cqw, 0.65rem)
     clamp(0.6rem, 1.55cqw, 1.4rem);
   width: 100%;
-  color: #38bdf8;
+  color: #512bff;
   font-family: var(--font-geist-sans), Arial, sans-serif;
   font-size: clamp(0.9rem, 6.8cqw, 7rem);
   font-weight: 850;
@@ -208,10 +193,10 @@
 .footer-title-letter-fill {
   display: inline-block;
   background-image: linear-gradient(
-    90deg,
-    #075985 0%,
-    #38bdf8 24%,
-    #0284c7 100%
+    110deg,
+    #512bff 0%,
+    #f594f5 50%,
+    #b39acd 100%
   );
   background-position: 0% 50%;
   background-size: 220% 100%;
@@ -222,8 +207,8 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow:
-    0 0 10px rgba(56, 189, 248, 0.18),
-    0 0 22px rgba(2, 132, 199, 0.1);
+    0 0 10px rgba(245, 148, 245, 0.16),
+    0 0 22px rgba(81, 43, 255, 0.14);
   will-change: background-position;
 }
 

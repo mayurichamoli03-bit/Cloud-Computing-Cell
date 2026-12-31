@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import FooterBackdrop from "./FooterBackdrop";
 import "./MobileHeader.css";
 
 export default function MobileHeader({
@@ -13,6 +14,7 @@ export default function MobileHeader({
   return (
     <header className="mobile-header">
       <div className="mobile-header-bar">
+        <FooterBackdrop className="mobile-header-backdrop" />
         <Link
           className="mobile-brand"
           href="/"
