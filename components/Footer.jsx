@@ -33,6 +33,48 @@ const footerSocial = footerSocialIds.map((id) =>
 export default function Footer() {
   return (
     <footer className="site-footer">
+      <svg
+        className="footer-social-gradient-defs"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient
+            id="footer-social-gradient"
+            gradientUnits="objectBoundingBox"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="0%"
+          >
+            <stop offset="0%" stopColor="#075985" />
+            <stop offset="24%" stopColor="#38bdf8" />
+            <stop offset="100%" stopColor="#0284c7" />
+          </linearGradient>
+          <linearGradient
+            id="footer-social-hover-gradient"
+            gradientUnits="objectBoundingBox"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="0%"
+          >
+            <stop offset="0%" stopColor="#d3aaff" />
+            <stop offset="100%" stopColor="#d3aaff" />
+          </linearGradient>
+          <linearGradient
+            id="footer-social-focus-gradient"
+            gradientUnits="objectBoundingBox"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="0%"
+          >
+            <stop offset="0%" stopColor="#fff" />
+            <stop offset="100%" stopColor="#fff" />
+          </linearGradient>
+        </defs>
+      </svg>
       <FooterBackdrop />
       <div className="footer-content">
         <div className="footer-columns">
