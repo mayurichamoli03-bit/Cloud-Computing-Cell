@@ -382,7 +382,7 @@
 
 .batchHeader {
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: clamp(1.35rem, 2.2vw, 1.65rem);
 }
 
 .batchPill {
@@ -401,7 +401,7 @@
 }
 
 .batchTitle {
-  margin-top: 8px;
+  margin-top: 0.75rem;
   color: #f8fafc;
   font-size: clamp(1.18rem, 2cqw, 1.54rem);
   font-weight: 800;
@@ -410,10 +410,10 @@
 
 .batchDescription {
   max-width: 34rem;
-  margin: 5px auto 0;
+  margin: 0.55rem auto 0;
   color: #aab8cc;
   font-size: 0.86rem;
-  line-height: 1.48;
+  line-height: 1.55;
 }
 
 /* ---------- Alumni Sub-Batch Sections ---------- */
@@ -1240,18 +1240,54 @@
 
   .yearTabs {
     width: 100%;
-    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
   }
 
   .yearTab {
-    flex: 1 1 calc(50% - 0.5rem);
+    width: 100%;
+    flex: none;
     min-width: 0;
-    height: 40px;
+    height: 44px;
   }
 
   .yearTabInner {
     padding-inline: 0.65rem;
-    font-size: 0.78rem;
+    font-size: clamp(0.72rem, 3.2vw, 0.82rem);
+    letter-spacing: 0.02em;
+  }
+
+  .titleText {
+    font-size: clamp(62px, 17.5vw, 72px);
+    letter-spacing: 0.035em;
+  }
+
+  .batchHeader {
+    margin-bottom: 1.65rem;
+  }
+
+  .batchPill {
+    min-height: 28px;
+  }
+
+  .batchTitle {
+    margin-top: 0.85rem;
+    font-size: clamp(1.15rem, 5vw, 1.35rem);
+  }
+
+  .batchDescription {
+    margin-top: 0.65rem;
+    font-size: clamp(0.82rem, 3.6vw, 0.88rem);
+    line-height: 1.55;
+  }
+
+  .cardColumn {
+    max-width: min(228px, 92%);
+  }
+
+  .photoImg {
+    object-fit: contain;
   }
 
   .eyebrowLine {

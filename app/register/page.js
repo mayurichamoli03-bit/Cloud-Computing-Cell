@@ -26,6 +26,7 @@ export default function RegisterPage() {
           src={NIMBUS_REGISTER_URL}
           title="Nimbus 3.0 registration"
           loading="eager"
+          scrolling="yes"
         />
       </main>
     </div>

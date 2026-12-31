@@ -789,6 +789,19 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .input {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .submitBtn,
+  .secondaryBtn,
+  .copyBtn {
+    min-height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .header,
   .infoGrid,

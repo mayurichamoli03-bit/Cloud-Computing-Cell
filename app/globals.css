@@ -81,7 +81,7 @@ a {
   .site-content {
     width: 100%;
     margin-left: 0;
-    padding-top: 0;
+    padding-top: var(--mobile-header-height, 64px);
   }
 }
 
