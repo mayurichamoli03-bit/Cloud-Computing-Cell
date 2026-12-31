@@ -32,6 +32,7 @@ const events = [
 
 export default function EventsCarousel() {
   const [activeIndex, setActiveIndex] = useState(2);
+  const [touchStartX, setTouchStartX] = useState(null);
 
   function showPrevious() {
     setActiveIndex(
@@ -43,10 +44,30 @@ export default function EventsCarousel() {
     setActiveIndex((current) => (current + 1) % events.length);
   }
 
+  function handleTouchEnd(event) {
+    if (touchStartX === null) return;
+    const touchEndX = event.changedTouches[0]?.clientX;
+    if (typeof touchEndX !== "number") return;
+    const distance = touchStartX - touchEndX;
+
+    if (Math.abs(distance) >= 45) {
+      if (distance > 0) showNext();
+      else showPrevious();
+    }
+    setTouchStartX(null);
+  }
+
   return (
     <section className={styles.featuredSection}>
       <div className={styles.carousel}>
-        <div className={styles.arcStage}>
+        <div
+          className={styles.arcStage}
+          onTouchStart={(event) =>
+            setTouchStartX(event.touches[0]?.clientX ?? null)
+          }
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={() => setTouchStartX(null)}
+        >
           {events.map((event, index) => {
             let offset = index - activeIndex;
 

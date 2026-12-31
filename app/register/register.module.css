@@ -5,7 +5,7 @@
   min-height: 100vh;
   min-height: 100svh;
   flex-direction: column;
-  overflow: clip;
+  overflow: visible;
   background-color: transparent;
   color: #f3f6fa;
 }
@@ -52,12 +52,15 @@
 .registrationFrame {
   display: block;
   width: 100%;
+  max-width: 100%;
   min-width: 0;
-  height: max(72svh, 38rem);
-  flex: 1 0 auto;
+  height: clamp(38rem, 78svh, 68rem);
+  min-height: 38rem;
+  flex: 1 1 auto;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.75rem;
   background-color: transparent;
+  overflow: auto;
 }
 
 @media (max-width: 1023px) {
@@ -72,7 +75,9 @@
   }
 
   .registrationFrame {
-    height: max(72svh, 34rem);
+    height: max(38rem, calc(100svh - 6.75rem));
+    min-height: 38rem;
+    max-width: 100%;
   }
 }
 

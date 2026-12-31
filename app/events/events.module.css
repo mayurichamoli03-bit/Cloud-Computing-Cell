@@ -702,6 +702,7 @@
 
   .arcStage {
     height: 340px;
+    touch-action: pan-y;
   }
 
   .eventCard {
