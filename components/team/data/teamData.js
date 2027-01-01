@@ -641,8 +641,7 @@ export const TEAM_YEARS = [
     id: "2ndyear",
     label: "2nd Year",
     heading: "Second Year Team",
-    batch: "Batch Configurable",
-    showBatchPill: false,
+    batch: "Batch 2025–2029",
     description:
       "Emerging members exploring cloud computing, design, and software craft.",
     members: secondYearMembers,
